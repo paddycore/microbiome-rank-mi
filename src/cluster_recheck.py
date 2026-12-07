@@ -4,7 +4,10 @@ For each comparison the script writes the published sample-level CI (recomputed 
 summaries) next to the subject-level CI, and flags every claim whose verdict changes.
 
     python src/cluster_recheck.py                # needs data/subjects/{hmp2,hv}_subjects.csv (src/link_subjects.py)
+    python src/cluster_recheck.py --cohorts hv   # only the cohorts listed (e.g. while HMP2 has no subject table)
     python src/cluster_recheck.py --sample-only  # sample-level only: reproduces the published CIs, no subject IDs needed
+
+Halfvarson's table can come from src/link_subjects_qiita.py (Qiita study 1629) when Tataru's files are unavailable.
 
 Outputs: results/cluster_ci.csv, results/cluster_ci_summary.md.
 
@@ -99,10 +102,13 @@ def comparisons():
                     pope[f"{c}_p"].mean(0)[ep.index(e)]
 
 
-def run(sample_only):
-    groups = {} if sample_only else {c: cb.load_groups(c) for c in COHORTS}
+def run(sample_only, cohorts=None):
+    cohorts = list(cohorts or COHORTS)
+    groups = {} if sample_only else {c: cb.load_groups(c) for c in cohorts}
     rows = []
     for sec, label, c, kind, y, a, b in comparisons():
+        if c not in cohorts:
+            continue
         f = (lambda g: cb.auroc_ci(y, a, g, N_BOOT, SEED)) if kind == "auroc" else \
             (lambda g: cb.delta_auroc_ci(y, a, b, g, N_BOOT, SEED))
         null = 0.5 if kind == "auroc" else 0.0
@@ -123,11 +129,11 @@ def run(sample_only):
     out = RESULTS / ("cluster_ci_sample_only.csv" if sample_only else "cluster_ci.csv")
     df.round(4).to_csv(out, index=False)
     if not sample_only:
-        write_summary(df, groups)
+        write_summary(df, groups, [c for c in COHORTS if c not in cohorts])
     return df
 
 
-def write_summary(df, groups):
+def write_summary(df, groups, skipped=()):
     fmt = lambda e, lo, hi: f"{e:+.3f} [{lo:+.3f}, {hi:+.3f}]"
     L = ["# Subject-clustered bootstrap: re-check of cross-study CIs\n",
          f"_Generated {datetime.now():%Y-%m-%d %H:%M} by `src/cluster_recheck.py`._\n",
@@ -137,6 +143,8 @@ def write_summary(df, groups):
     for c, g in groups.items():
         d = cb.design_effect(g)
         L.append(f"| {COHORTS[c]} | {d['n']} | {d['subjects']} | {d['mean_per_subject']:.2f} | {d['max_per_subject']} |")
+    for c in skipped:
+        L.append(f"| {COHORTS[c]} | not re-checked: no subject table (data/subjects/{c}_subjects.csv) | | | |")
     ch = df[df.changed]
     L += [f"\n**{len(ch)} of {len(df)} verdicts change**; {int((df.sample_verdict != 'includes').sum())} sample-level "
           f"CIs excluded the null, {int((df.cluster_verdict != 'includes').sum())} still do. Median CI width ratio "
@@ -153,4 +161,6 @@ def write_summary(df, groups):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample-only", action="store_true")
-    run(ap.parse_args().sample_only)
+    ap.add_argument("--cohorts", nargs="+", choices=list(COHORTS), help="re-check only these cohorts (default: all)")
+    a = ap.parse_args()
+    run(a.sample_only, a.cohorts)
