@@ -21,7 +21,6 @@ import re
 import time
 from pathlib import Path
 
-import pope_model as pm
 
 K = 31
 PROBE_STRIDE = 8
@@ -146,6 +145,7 @@ def main():
     out_dir = Path(args.out).expanduser()
     jobs = [(*s, out_dir) for s in samples(args.root)][:args.limit]
     t0 = time.time()
+    import pope_model as pm                       # late: the mapping helpers above need no torch (src/c1_v4_map.py)
     INDEX = build_index(load_vocab(pm.path("vocab_embeddings").with_name("seqs_.07_embed.fasta")))
     print(f"{len(jobs)} samples, index of {len(INDEX):,} {K}-mers built in {time.time() - t0:.0f}s", flush=True)
     with mp.get_context("fork").Pool(args.jobs) as pool:

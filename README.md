@@ -66,6 +66,7 @@ All cross-study numbers are AUROC for IBD, trained on AGP-IBD (n = 8,571; 5% IBD
 | E8 | What does the IBD score do in a cohort without IBD? | `e8_metagenome_v4.py`, `e8_t2d_analysis.py`, `e8_progress.py` | `e8.csv` (aggregates only) |
 | E9 | Does E5b replicate on Micro16S? | `e9_micro16s_embed.py`, `e9_micro16s_heads.py` | [`e9_summary.md`](results/e9_summary.md) |
 | E10 | Does disease-direction alignment predict transfer? | `e10_alignment.py` | [`e10_summary.md`](results/e10_summary.md) |
+| C1 (planned) | Do the E5b and E10 findings hold on new cohorts? Pre-registered, leave one study out | `c1_cohorts.py`, `c1_v4_map.py` | [`prereg/confirmatory_plan.md`](prereg/confirmatory_plan.md) |
 
 ## Reproduce
 
