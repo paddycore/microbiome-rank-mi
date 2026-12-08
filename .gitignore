@@ -31,3 +31,6 @@ results/logs/handson_solutions_run.log
 # kept local only
 reports/
 docs/
+
+# Tataru & David per-sample tables (src/link_subjects.py), if obtained
+data/tataru/

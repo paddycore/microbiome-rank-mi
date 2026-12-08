@@ -5,6 +5,7 @@ summaries) next to the subject-level CI, and flags every claim whose verdict cha
 
     python src/cluster_recheck.py                # needs data/subjects/{hmp2,hv}_subjects.csv (src/link_subjects.py)
     python src/cluster_recheck.py --sample-only  # sample-level only: reproduces the published CIs, no subject IDs needed
+    python src/cluster_recheck.py --inferred calibrated   # clusters from src/infer_clusters.py (sensitivity only)
 
 Outputs: results/cluster_ci.csv, results/cluster_ci_summary.md.
 
@@ -99,8 +100,9 @@ def comparisons():
                     pope[f"{c}_p"].mean(0)[ep.index(e)]
 
 
-def run(sample_only):
-    groups = {} if sample_only else {c: cb.load_groups(c) for c in COHORTS}
+def run(sample_only, inferred=None):
+    path = lambda c: cb.SUBJECTS / "inferred" / f"{c}_subjects_{inferred}.csv" if inferred else None
+    groups = {} if sample_only else {c: cb.load_groups(c, path=path(c)) for c in COHORTS}
     rows = []
     for sec, label, c, kind, y, a, b in comparisons():
         f = (lambda g: cb.auroc_ci(y, a, g, N_BOOT, SEED)) if kind == "auroc" else \
@@ -120,19 +122,21 @@ def run(sample_only):
         print(f"{sec:7s} {COHORTS[c]:10s} {label:40s} {est:+.3f} [{slo:+.3f}, {shi:+.3f}]"
               + ("" if sample_only else f" -> [{clo:+.3f}, {chi:+.3f}] {'CHANGED' if r['changed'] else ''}"), flush=True)
     df = pd.DataFrame(rows)
-    out = RESULTS / ("cluster_ci_sample_only.csv" if sample_only else "cluster_ci.csv")
-    df.round(4).to_csv(out, index=False)
+    tag = "_sample_only" if sample_only else f"_inferred_{inferred}" if inferred else ""
+    df.round(4).to_csv(RESULTS / f"cluster_ci{tag}.csv", index=False)
     if not sample_only:
-        write_summary(df, groups)
+        write_summary(df, groups, tag, inferred)
     return df
 
 
-def write_summary(df, groups):
+def write_summary(df, groups, tag="", inferred=None):
     fmt = lambda e, lo, hi: f"{e:+.3f} [{lo:+.3f}, {hi:+.3f}]"
     L = ["# Subject-clustered bootstrap: re-check of cross-study CIs\n",
          f"_Generated {datetime.now():%Y-%m-%d %H:%M} by `src/cluster_recheck.py`._\n",
          f"{N_BOOT} resamples of subjects with replacement (all of a drawn subject's samples kept), seed {SEED}, "
          "percentile 95% CI; draws with one class are skipped. Sample-level column = the method used so far.\n",
+         *([f"**Sensitivity analysis: clusters are INFERRED from taxa similarity (level `{inferred}`, "
+            "src/infer_clusters.py), not patient IDs.**\n"] if inferred else []),
          "| Cohort | Samples | Subjects | Mean samples/subject | Max |", "|---|---|---|---|---|"]
     for c, g in groups.items():
         d = cb.design_effect(g)
@@ -147,10 +151,12 @@ def write_summary(df, groups):
         for r in sub.itertuples():
             L.append(f"| {r.section} | {r.comparison} | {r.cohort} | {fmt(r.estimate, r.sample_lo, r.sample_hi)} | "
                      f"[{r.cluster_lo:+.3f}, {r.cluster_hi:+.3f}] | {r.sample_verdict} → {r.cluster_verdict} |")
-    (RESULTS / "cluster_ci_summary.md").write_text("\n".join(L) + "\n")
+    (RESULTS / f"cluster_ci{tag}_summary.md").write_text("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample-only", action="store_true")
-    run(ap.parse_args().sample_only)
+    ap.add_argument("--inferred", help="level from src/infer_clusters.py, e.g. calibrated")
+    a = ap.parse_args()
+    run(a.sample_only, a.inferred)
