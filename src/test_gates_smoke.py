@@ -324,3 +324,23 @@ def test_w3_zhou_states(root, tmp_path):
     z = np.load(work / "features/e5_ens3_zhou2018.npz")
     assert z["cls"].shape[:2] == (len(arr), 6) and "y" not in z.files
     assert len((root / "results/w3/zhou_digests.txt").read_text().splitlines()) == 3 + 12
+
+
+def test_w3_shortcut(root):
+    """Week-3 richness/depth check on w1's T0/pope/paired heads; residualising removes the covariates exactly."""
+    _run(root, "src/w3_shortcut.py", "--n-boot", "50")
+    out = root / "results/mech"
+    d = pd.read_csv(out / "w3s_d.csv")
+    assert set(d.scores) == {"raw", "residualised"} and len(pd.read_csv(out / "w3s_m.csv")) == 4
+    assert (out / "w3s_summary.md").exists()
+    import importlib
+    sys.path.insert(0, str(root / "src"))
+    try:
+        sys.modules.pop("w3_shortcut", None)
+        ws = importlib.import_module("w3_shortcut")
+        X = np.random.default_rng(0).normal(size=(30, 2))
+        p = 1 / (1 + np.exp(-(0.3 + X @ [1.0, -2.0])))
+        assert np.allclose(ws.residualise(p[None, None], X), 0, atol=1e-8)
+    finally:
+        sys.path.remove(str(root / "src"))
+        sys.modules.pop("w3_shortcut", None)
