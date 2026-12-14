@@ -194,3 +194,30 @@ def test_w1_mechanism(root):
         sys.path.remove(str(root / "src"))
         for mod in ("gates_common", "g2_heads", "w1_mechanism", "e5b_head", "pope_model", "tokens"):
             sys.modules.pop(mod, None)
+
+
+def test_w1_speed(root):
+    """Week-1 close-out: 60-epoch curves and disease-direction geometry; epochs 1 and 10 are w1's T0/pope heads."""
+    _run(root, "src/w1_speed.py", "--train", "--analyze", "--jobs", "2", "--seeds", "2", "--epochs", "12")
+    out = root / "results/mech"
+    for f in ("w1s_summary.md", "w1s_curves.csv", "w1s_direction.csv", "w1s_correlations.csv"):
+        assert (out / f).exists(), f
+    assert (root / "figures/fig_w1s_curves.png").exists()
+    geo = pd.read_csv(out / "w1s_direction.csv")
+    assert len(geo) == 11 and (geo.share_pc1.between(0, 1)).all()
+    import importlib
+    sys.path.insert(0, str(root / "src"))
+    mods = ("gates_common", "w1_mechanism", "w1_speed", "e5b_head", "pope_model", "tokens")
+    try:
+        for mod in mods:
+            sys.modules.pop(mod, None)
+        w1 = importlib.import_module("w1_mechanism")
+        ws = importlib.import_module("w1_speed")
+        ref = w1.run_head("ens3", 1, "T0", "pope", "paired")
+        z = np.load(ws.score_file())
+        i = [k for k, (b, s) in enumerate(zip(z["bodies"], z["seeds"])) if b == "ens3" and s == 1][0]
+        assert np.allclose(z["risk_ileum"][i][[1, 10]], ref["risk_ileum"], atol=1e-6)
+    finally:
+        sys.path.remove(str(root / "src"))
+        for mod in mods:
+            sys.modules.pop(mod, None)
