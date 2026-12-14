@@ -33,6 +33,10 @@ mean Δ(IBD-adapted)):
    only axis-aligned part of the head (the N(0, 0.02) init is rotation invariant in distribution), so without
    dropout R and T1 differ only by noise: a built-in check.
 
+4  Is it the speed of learning? T1v removes D by scaling up the variation the head sees, which acts like a larger
+   learning rate. Direct test on raw features (T0): Pope's head with lr x3 (pope_lr3x) and x10 (pope_lr10x), nothing
+   else changed. If D shrinks as lr grows, the epoch-1-vs-10 flip depends on how fast the head learns.
+
     python src/w1_mechanism.py --train --jobs 6     # about 15-25 min on an 8-core laptop; scores -> heavy dir
     python src/w1_mechanism.py --analyze            # -> results/mech/w1_*, figures/fig_w1_transforms.png
 --seeds, --heads, --transforms and --n-boot exist for the smoke test.
@@ -59,6 +63,9 @@ HEADS = {"pope": replace(POPE, epochs=EPOCHS),
          "mlp_nodrop": replace(POPE, epochs=EPOCHS, dropout=0.0),
          "linear": replace(POPE, epochs=EPOCHS, kind="linear"),
          "linear_nodrop": replace(POPE, epochs=EPOCHS, kind="linear", dropout=0.0)}
+LR_HEADS = {"pope_lr3x": replace(POPE, epochs=EPOCHS, lr=3 * POPE.lr),     # trained on T0 only
+            "pope_lr10x": replace(POPE, epochs=EPOCHS, lr=10 * POPE.lr)}
+ALL_HEADS = {**HEADS, **LR_HEADS}
 TRANSFORMS = ["T0", "T1", "T1c", "T1v", "T2", "T3", "R", "RZ"]
 SCALE_MATCHED = ["T1", "T2", "T3", "R", "RZ"]
 TEST_SETS = ["hmp2", "risk_ileum", "risk_rectum", "hv"]
@@ -172,13 +179,15 @@ def run_head(body, seed, tname, head, seeding):
             for k, v in sets.items():
                 scores[k][int(epoch == E10)] = predict_ibd(h, v)
 
-    train_head(Xtr, ytr, HEADS[head], torch_seed(body, seed, seeding), on_epoch=record)
+    train_head(Xtr, ytr, ALL_HEADS[head], torch_seed(body, seed, seeding), on_epoch=record)
     return scores
 
 
 def cells(transforms, heads):
-    """(transform, head, seeding): every transform x head with paired seeds, plus T0/pope with offset seeds."""
-    c = [(t, h, "paired") for t in transforms for h in heads]
+    """(transform, head, seeding): every transform x head with paired seeds, the lr heads on T0 only, plus T0/pope
+    with offset seeds."""
+    c = [(t, h, "paired") for t in transforms for h in heads if h in HEADS]
+    c += [("T0", h, "paired") for h in heads if h in LR_HEADS and "T0" in transforms]
     if "T0" in transforms and "pope" in heads:
         c.append(("T0", "pope", "offset"))
     return c
@@ -205,7 +214,7 @@ def train(transforms, heads, seeds, jobs):
         np.savez_compressed(path, **arrays)
         print(f"{datetime.now():%H:%M:%S} {t} {h} {s}: {len(grid)} heads", flush=True)
     out("w1_config.json").write_text(json.dumps({
-        "exploratory": True, "heads": {k: asdict(v) for k, v in HEADS.items()}, "transforms": transforms,
+        "exploratory": True, "heads": {k: asdict(v) for k, v in ALL_HEADS.items()}, "transforms": transforms,
         "bodies": BODIES, "seeds": list(seeds), "delta_epochs": [E1, E10], "layer": gc.G["g2"]["layer"],
         "torch_seed": {"paired": "seed", "offset": "1000 * index(body in e5b_head.ALL_MODELS) + seed"},
         "rotation_seed": "500 + seed", "zca_eps": "1e-3 x mean eigenvalue", "target_rms_norm": "sqrt(d)"}, indent=2))
@@ -282,11 +291,13 @@ def analyze(transforms, heads, n_boot):
         rows += r
         boots.update(b)
     d = pd.DataFrame(rows)
-    # validity: in-domain (AGP hold-out) patient AUROC at epoch 10 against T0 with the same head, per model
+    # validity: in-domain (AGP hold-out) patient AUROC at epoch 10 against T0 with the same head (lr heads: against
+    # T0 with Pope's head), per model
     dom = d[(d["set"] == "agp_holdout") & (d["estimand"] == "perhead") & (d["seeding"] == "paired")].copy()
-    base = dom[dom["transform"] == "T0"].set_index("head")
-    dom["drop_pre"] = dom["head"].map(base.auroc_e10_pre) - dom.auroc_e10_pre
-    dom["drop_ibd"] = dom["head"].map(base.auroc_e10_ibd) - dom.auroc_e10_ibd
+    base = dom[(dom["transform"] == "T0") & dom["head"].isin(list(HEADS))].set_index("head")
+    ref = dom["head"].where(~dom["head"].isin(list(LR_HEADS)), "pope")
+    dom["drop_pre"] = ref.map(base.auroc_e10_pre) - dom.auroc_e10_pre
+    dom["drop_ibd"] = ref.map(base.auroc_e10_ibd) - dom.auroc_e10_ibd
     dom["valid"] = dom[["drop_pre", "drop_ibd"]].max(axis=1).fillna(0) <= 0.05
     valid = dom.set_index(["transform", "head"]).valid.to_dict()
     d["valid"] = [bool(valid.get((t, h), True)) for t, h in zip(d["transform"], d["head"])]
@@ -296,15 +307,16 @@ def analyze(transforms, heads, n_boot):
     dom.to_csv(out("w1_validity.csv"), index=False)
     key = lambda t, h, st: d[(d["transform"] == t) & (d["head"] == h) & (d["seeding"] == "paired") &
                              (d["estimand"] == "perhead") & (d["set"] == st)].D.iloc[0]
+    pairs = [(h, f"D({a}) - D({b})", (a, h), (b, h)) for h in heads if h in HEADS for a, b in CONTRASTS]
+    pairs += [(h, f"D(T0, {h}) - D(T0, pope)", ("T0", h), ("T0", "pope")) for h in heads if h in LR_HEADS]
     con = []
-    for h in heads:
-        for a, b in CONTRASTS:
-            for st in TEST_SETS:
-                ka, kb = (a, h, "paired", "perhead", st), (b, h, "paired", "perhead", st)
-                if ka in boots and kb in boots:      # same patient draws for every cell: a paired bootstrap
-                    lo, hi = np.percentile(boots[ka] - boots[kb], [2.5, 97.5])
-                    con.append({"head": h, "contrast": f"D({a}) - D({b})", "set": st,
-                                "diff": key(a, h, st) - key(b, h, st), "ci_lo": lo, "ci_hi": hi})
+    for h, label, (ta, ha), (tb, hb) in pairs:
+        for st in TEST_SETS:
+            ka, kb = (ta, ha, "paired", "perhead", st), (tb, hb, "paired", "perhead", st)
+            if ka in boots and kb in boots:      # same patient draws for every cell: a paired bootstrap
+                lo, hi = np.percentile(boots[ka] - boots[kb], [2.5, 97.5])
+                con.append({"head": h, "contrast": label, "set": st, "diff": key(ta, ha, st) - key(tb, hb, st),
+                            "ci_lo": lo, "ci_hi": hi})
     con = pd.DataFrame(con, columns=["head", "contrast", "set", "diff", "ci_lo", "ci_hi"])
     con.to_csv(out("w1_contrasts.csv"), index=False)
     geo = geometry()
@@ -395,6 +407,22 @@ def summary(d, dom, con, geo, n_boot):
                      f"{v.auroc_e10_pre:.3f} / {v.auroc_e10_ibd:.3f} ({-v.drop_pre:+.3f} / {-v.drop_ibd:+.3f}) | "
                      f"{'yes' if v.valid else 'NO'} |")
         L.append("")
+    lr = q[(q["transform"] == "T0") & q["head"].isin(["pope", *LR_HEADS])]
+    if lr["head"].isin(list(LR_HEADS)).any():
+        L += ["**Learning rate (T0, Pope's head, nothing else changed)**", "",
+              "| head | lr | HMP2 | RISK ileum | RISK rectum | Halfvarson | HMP2 AUROC e1→e10 Pre / IBD | "
+              "AGP hold-out e10 Pre / IBD (change vs pope T0) | valid |", "|---|---|---|---|---|---|---|---|---|"]
+        for h in ["pope", *LR_HEADS]:
+            g = lr[lr["head"] == h].set_index("set")
+            if not len(g):
+                continue
+            v = dom[(dom["head"] == h) & (dom["transform"] == "T0")].iloc[0]
+            m = g.loc["hmp2"]
+            L.append(f"| {h} | {ALL_HEADS[h].lr:g} | " + " | ".join(fmt(g.loc[k]) for k in TEST_SETS) +
+                     f" | {m.auroc_e1_pre:.3f}→{m.auroc_e10_pre:.3f} / {m.auroc_e1_ibd:.3f}→{m.auroc_e10_ibd:.3f} | "
+                     f"{v.auroc_e10_pre:.3f} / {v.auroc_e10_ibd:.3f} ({-v.drop_pre:+.3f} / {-v.drop_ibd:+.3f}) | "
+                     f"{'yes' if v.valid else 'NO'} |")
+        L.append("")
     L += ["## 3. Contrasts (paired seeds, per-head estimand, paired bootstrap)", "",
           "| head | contrast | HMP2 | RISK ileum | RISK rectum | Halfvarson |", "|---|---|---|---|---|---|"]
     for (h, c), g in con.groupby(["head", "contrast"], sort=False):
@@ -421,7 +449,7 @@ def main():
     ap.add_argument("--analyze", action="store_true")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--seeds", type=int, default=len(gc.G["g2"]["seeds"]))
-    ap.add_argument("--heads", nargs="+", default=list(HEADS), choices=list(HEADS))
+    ap.add_argument("--heads", nargs="+", default=list(ALL_HEADS), choices=list(ALL_HEADS))
     ap.add_argument("--transforms", nargs="+", default=TRANSFORMS, choices=TRANSFORMS)
     ap.add_argument("--n-boot", type=int, default=gc.G["n_boot"])
     a = ap.parse_args()

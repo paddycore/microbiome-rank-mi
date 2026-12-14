@@ -167,7 +167,7 @@ def test_gates_end_to_end(root):
 def test_w1_mechanism(root):
     """Week-1 exploratory script: trains, analyses, and paired/single on T0 reproduces G2's primary Δ exactly."""
     _run(root, "src/w1_mechanism.py", "--train", "--analyze", "--jobs", "2", "--seeds", "2", "--heads", "pope",
-         "linear_nodrop", "--transforms", "T0", "T1v", "T2", "RZ", "--n-boot", "50")
+         "linear_nodrop", "pope_lr10x", "--transforms", "T0", "T1v", "T2", "RZ", "--n-boot", "50")
     out = root / "results/mech"
     d = pd.read_csv(out / "w1_d.csv")
     assert set(d.estimand) == {"single", "perhead", "ensemble"} and set(d.seeding) == {"paired", "offset"}
@@ -176,7 +176,8 @@ def test_w1_mechanism(root):
     rms = geo[geo["transform"].isin(["T1", "T2", "T3", "R", "RZ"])].rms_norm.to_numpy()   # sqrt(hidden size)
     assert np.allclose(rms, rms[0], rtol=1e-4) and abs(rms[0] ** 2 - round(rms[0] ** 2)) < 1e-3
     con = pd.read_csv(out / "w1_contrasts.csv")
-    assert {"D(T2) - D(T0)", "D(RZ) - D(T2)"} <= set(con.contrast)
+    assert {"D(T2) - D(T0)", "D(RZ) - D(T2)", "D(T0, pope_lr10x) - D(T0, pope)"} <= set(con.contrast)
+    assert set(d[d["head"] == "pope_lr10x"]["transform"]) == {"T0"}                    # lr heads: raw only
     # the T0 / pope / paired heads are G2's heads (same seed, same data, epochs 1 and 10 unaffected by the length)
     import importlib
     sys.path.insert(0, str(root / "src"))
