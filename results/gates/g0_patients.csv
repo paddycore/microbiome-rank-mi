@@ -1,0 +1,6 @@
+cohort,id_source,samples,patients,max_samples_per_patient,mean_samples_per_patient,labels_constant_within_patient
+agp_ibd,inferred (t=0.687),8571,6039,519,1.42,True
+hmp2,inferred (calibrated t=0.687),197,81,12,2.43,True
+hv,real (Qiita 1629),564,118,11,4.78,True
+risk,real (Qiita 1939 host_subject_id),1357,985,16,1.38,True
+agp_ibd split 80/20,inferred,6856 / 1715,4910 / 1129,IBD 348 / 87,,patients on both sides: 0
