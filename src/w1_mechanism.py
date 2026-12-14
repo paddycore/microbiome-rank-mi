@@ -20,6 +20,9 @@ mean Δ(IBD-adapted)):
    geometry table gives the exact values):
      T0 raw (unchanged)   T1 centre + one scalar   T2 z-score   T3 ZCA, eps = 1e-3 x mean eigenvalue
      R  centre + random rotation (Haar, seed 500 + s)            RZ random rotation, then z-score
+   T1 does two things at once: it removes the mean and it scales the centred variation up by c = sqrt(d) / RMS of
+   the centred rows. Two follow-ups split them (not scale matched, by design):
+     T1c centre only (x - mu)                                    T1v keep the mean, scale the variation: mu + c (x - mu)
    Validity (the plan's rule): if a transform lowers the in-domain (AGP hold-out) patient AUROC at epoch 10 by more
    than 0.05 against T0 with the same head, for either model, its D is marked inconclusive. The mean AUROC at epochs
    1 and 10 is reported too, so a D that vanishes because both models fall to chance is visible.
@@ -56,10 +59,12 @@ HEADS = {"pope": replace(POPE, epochs=EPOCHS),
          "mlp_nodrop": replace(POPE, epochs=EPOCHS, dropout=0.0),
          "linear": replace(POPE, epochs=EPOCHS, kind="linear"),
          "linear_nodrop": replace(POPE, epochs=EPOCHS, kind="linear", dropout=0.0)}
-TRANSFORMS = ["T0", "T1", "T2", "T3", "R", "RZ"]
+TRANSFORMS = ["T0", "T1", "T1c", "T1v", "T2", "T3", "R", "RZ"]
+SCALE_MATCHED = ["T1", "T2", "T3", "R", "RZ"]
 TEST_SETS = ["hmp2", "risk_ileum", "risk_rectum", "hv"]
 ESTIMANDS = ["single", "perhead", "ensemble"]
-CONTRASTS = [("T1", "T0"), ("T2", "T0"), ("T3", "T0"), ("T2", "T3"), ("RZ", "T2"), ("R", "T1")]
+CONTRASTS = [("T1", "T0"), ("T2", "T0"), ("T3", "T0"), ("T2", "T3"), ("RZ", "T2"), ("R", "T1"), ("T1c", "T0"),
+             ("T1v", "T0"), ("T1", "T1c")]
 OUT = gc.ROOT / "results" / "mech"
 
 
@@ -94,7 +99,8 @@ def haar(d, seed):
 
 
 def transform(name, seed):
-    """None for T0, else fit(X_train) -> apply, every output rescaled to RMS norm sqrt(d) on the training rows."""
+    """None for T0, else fit(X_train) -> apply. Outputs of SCALE_MATCHED transforms have RMS norm sqrt(d) on the
+    training rows; T1c and T1v are the two halves of T1 (see the module docstring)."""
     if name == "T0":
         return None
 
@@ -103,7 +109,7 @@ def transform(name, seed):
         d = Xtr.shape[1]
         mu = Xtr.mean(0)
         W = haar(d, 500 + seed) if name in ("R", "RZ") else np.eye(d)
-        if name in ("T1", "R"):
+        if name in ("T1", "T1c", "T1v", "R"):
             sd = np.ones(d)
         elif name in ("T2", "RZ"):
             sd = ((Xtr - mu) @ W).std(0)
@@ -116,6 +122,10 @@ def transform(name, seed):
             raise ValueError(name)
         g = lambda X: ((X.astype(np.float64) - mu) @ W) / sd
         scale = np.sqrt(d) / np.sqrt((g(Xtr) ** 2).sum(1).mean())
+        if name == "T1c":
+            return g
+        if name == "T1v":
+            return lambda X: mu + g(X) * scale
         return lambda X: g(X) * scale
     return fit
 
@@ -129,7 +139,8 @@ def apply(tname, seed, Xtr, sets):
 
 
 def geometry():
-    """RMS norm, participation ratio and top-eigenvalue share of each transform's training features (seed 0)."""
+    """RMS norm, norm of the mean, participation ratio and top-eigenvalue share of each transform's training
+    features (seed 0)."""
     rows = []
     for b in BODIES:
         Xtr, _, _ = body_sets(b)
@@ -138,6 +149,7 @@ def geometry():
             Z = Z.astype(np.float64)
             lam = np.clip(np.linalg.eigvalsh(np.cov(Z, rowvar=False)), 0, None)
             rows.append({"body": b, "transform": t, "rms_norm": float(np.sqrt((Z ** 2).sum(1).mean())),
+                         "mean_norm": float(np.linalg.norm(Z.mean(0))),
                          "participation_ratio": float(lam.sum() ** 2 / (lam ** 2).sum()),
                          "top_eigenvalue_frac": float(lam.max() / lam.sum())})
     return pd.DataFrame(rows)
@@ -317,7 +329,7 @@ def figure(d, n_boot):
     sets = [s for s in ("hmp2", "risk_ileum", "risk_rectum") if s in set(q["set"])]
     ts = [t for t in TRANSFORMS if t in set(q["transform"])]
     hs = [h for h in HEADS if h in set(q["head"])]
-    fig, axes = plt.subplots(1, len(sets), figsize=(4.4 * len(sets), 4.0), sharey=True, facecolor=SURFACE,
+    fig, axes = plt.subplots(1, len(sets), figsize=(max(4.4, 0.75 * len(ts)) * len(sets), 4.0), sharey=True, facecolor=SURFACE,
                              squeeze=False)
     for ax, s in zip(axes[0], sets):
         ax.set_facecolor(SURFACE)
@@ -344,7 +356,8 @@ def figure(d, n_boot):
                labelcolor=INK, handletextpad=0.3, columnspacing=1.6)
     fig.suptitle("Week 1 (exploratory): D under scale-matched transforms, four heads", x=0.01, ha="left",
                  fontsize=11.5, color=INK, fontweight="bold")
-    fig.text(0.01, 0.015, "T1-RZ rescaled to RMS norm sqrt(d) on the AGP training rows (T0 raw). Bars: 95% CI, "
+    fig.text(0.01, 0.015, "T1, T2, T3, R, RZ rescaled to RMS norm sqrt(d) on the AGP training rows; T0 raw; T1c, T1v "
+             "are T1's halves. Bars: 95% CI, "
              f"{n_boot:,} patient resamples. x: AGP hold-out AUROC fell > 0.05 against T0 (inconclusive).", fontsize=7.5,
              color=INK2)
     fig.tight_layout(rect=(0, 0.05, 1, 0.9))
@@ -390,12 +403,13 @@ def summary(d, dom, con, geo, n_boot):
             f"{g.loc[k, 'diff']:+.3f} [{g.loc[k, 'ci_lo']:+.3f}, {g.loc[k, 'ci_hi']:+.3f}]" if k in g.index else ""
             for k in TEST_SETS) + " |")
     L += ["", "## 4. Geometry of the training features after each transform", "",
-          "| transform | RMS norm (mean over bodies) | participation ratio: pre120 / ens mean | "
-          "top eigenvalue share: pre120 / ens mean |", "|---|---|---|---|"]
+          "| transform | RMS norm (mean over bodies) | norm of the mean: pre120 / ens mean | "
+          "participation ratio: pre120 / ens mean | top eigenvalue share: pre120 / ens mean |", "|---|---|---|---|---|"]
     for t in [x for x in TRANSFORMS if x in set(geo["transform"])]:
         g = geo[geo["transform"] == t]
         p, e = g[g.body == gc.PRETRAINED].iloc[0], g[g.body != gc.PRETRAINED]
-        L.append(f"| {t} | {g.rms_norm.mean():.2f} | {p.participation_ratio:.1f} / {e.participation_ratio.mean():.1f} | "
+        L.append(f"| {t} | {g.rms_norm.mean():.2f} | {p.mean_norm:.2f} / {e.mean_norm.mean():.2f} | "
+                 f"{p.participation_ratio:.1f} / {e.participation_ratio.mean():.1f} | "
                  f"{p.top_eigenvalue_frac:.3f} / {e.top_eigenvalue_frac.mean():.3f} |")
     L += ["", "![Week 1](../../figures/fig_w1_transforms.png)", ""]
     out("w1_summary.md").write_text("\n".join(L) + "\n")
