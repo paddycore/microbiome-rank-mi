@@ -133,10 +133,18 @@ def _run(root, *args):
     return r.stdout
 
 
-def test_gates_end_to_end(tmp_path):
-    build(tmp_path)
+@pytest.fixture(scope="module")
+def root(tmp_path_factory):
+    """The synthetic layout, with G0 already run (it writes the AGP and RISK subject tables the others need)."""
+    r = tmp_path_factory.mktemp("gates")
+    build(r)
+    _run(r, "src/g0_infra.py")
+    return r
+
+
+def test_gates_end_to_end(root):
+    tmp_path = root
     out = tmp_path / "results/gates"
-    _run(tmp_path, "src/g0_infra.py")
     g0 = json.loads((out / "g0_summary.json").read_text())
     assert g0["item1_hash"]["pass"] is False                       # epoch0 == epoch105 is caught
     assert ["5head5layer_epoch0_disc", "5head5layer_epoch105_disc"] in g0["item1_hash"]["duplicate_groups"]
@@ -154,3 +162,34 @@ def test_gates_end_to_end(tmp_path):
     g3 = json.loads((out / "g3_summary.json").read_text())
     assert len(g3["part_a"]) == 11
     assert "verdict" in g3 and "part_c" in g3
+
+
+def test_w1_mechanism(root):
+    """Week-1 exploratory script: trains, analyses, and paired/single on T0 reproduces G2's primary Δ exactly."""
+    _run(root, "src/w1_mechanism.py", "--train", "--analyze", "--jobs", "2", "--seeds", "2", "--heads", "pope",
+         "linear_nodrop", "--transforms", "T0", "T2", "RZ", "--n-boot", "50")
+    out = root / "results/mech"
+    d = pd.read_csv(out / "w1_d.csv")
+    assert set(d.estimand) == {"single", "perhead", "ensemble"} and set(d.seeding) == {"paired", "offset"}
+    assert (out / "w1_summary.md").exists() and (root / "figures/fig_w1_transforms.png").exists()
+    geo = pd.read_csv(out / "w1_geometry.csv")
+    rms = geo[geo["transform"] != "T0"].rms_norm.to_numpy()                # scale matched: sqrt(hidden size)
+    assert np.allclose(rms, rms[0], rtol=1e-4) and abs(rms[0] ** 2 - round(rms[0] ** 2)) < 1e-3
+    con = pd.read_csv(out / "w1_contrasts.csv")
+    assert {"D(T2) - D(T0)", "D(RZ) - D(T2)"} <= set(con.contrast)
+    # the T0 / pope / paired heads are G2's heads (same seed, same data, epochs 1 and 10 unaffected by the length)
+    import importlib
+    sys.path.insert(0, str(root / "src"))
+    try:
+        for mod in ("gates_common", "g2_heads", "w1_mechanism", "e5b_head", "pope_model", "tokens"):
+            sys.modules.pop(mod, None)
+        g2 = importlib.import_module("g2_heads")
+        w1 = importlib.import_module("w1_mechanism")
+        ref, _, _ = g2.run_head("ens1", 0, keep_weights=False)
+        z = np.load(w1.score_file("T0", "pope", "paired"))
+        i = [k for k, (b, s) in enumerate(zip(z["bodies"], z["seeds"])) if b == "ens1" and s == 0][0]
+        assert np.allclose(z["hmp2"][i], ref["hmp2"][[1, 10]], atol=1e-6)
+    finally:
+        sys.path.remove(str(root / "src"))
+        for mod in ("gates_common", "g2_heads", "w1_mechanism", "e5b_head", "pope_model", "tokens"):
+            sys.modules.pop(mod, None)
