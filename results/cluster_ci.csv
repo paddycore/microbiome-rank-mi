@@ -1,0 +1,109 @@
+section,comparison,cohort,kind,estimate,sample_lo,sample_hi,sample_verdict,cluster_lo,cluster_hi,cluster_verdict,width_ratio,changed
+repro,Pope's ensemble (sorted),Halfvarson,auroc,0.8297,0.7692,0.8859,above,0.7028,0.9223,above,1.8809,False
+phase0,pa − ra (RF balanced),Halfvarson,delta,0.0199,-0.0115,0.0522,includes,-0.0422,0.0777,includes,1.8814,False
+phase0,rank_within − ra (RF balanced),Halfvarson,delta,-0.029,-0.0723,0.0118,includes,-0.1014,0.0318,includes,1.5845,False
+phase0,clr − ra (RF balanced),Halfvarson,delta,-0.2061,-0.2998,-0.1101,below,-0.3869,-0.0278,below,1.8932,False
+phase0,rank_raw − ra (RF balanced),Halfvarson,delta,-0.0195,-0.0648,0.0278,includes,-0.0961,0.0482,includes,1.5593,False
+phase0,pa − ra (RF unweighted),Halfvarson,delta,0.0422,-0.0117,0.0956,includes,-0.0176,0.1098,includes,1.1871,False
+phase0,rank_within − ra (RF unweighted),Halfvarson,delta,0.005,-0.0501,0.0612,includes,-0.0613,0.0698,includes,1.1792,False
+phase0,clr − ra (RF unweighted),Halfvarson,delta,0.0921,0.0646,0.1221,above,0.0506,0.1317,above,1.4104,False
+phase0,rank_raw − ra (RF unweighted),Halfvarson,delta,0.0218,-0.0326,0.0769,includes,-0.0393,0.082,includes,1.1064,False
+e4,ties − sorted,Halfvarson,delta,0.0003,-0.0005,0.001,includes,-0.0005,0.001,includes,0.9777,False
+e4,shuffle − sorted,Halfvarson,delta,-0.0017,-0.0047,0.0013,includes,-0.0069,0.0027,includes,1.6295,False
+e4,reverse − sorted,Halfvarson,delta,-0.0017,-0.0077,0.0038,includes,-0.012,0.0054,includes,1.4947,False
+e4,pope_dropout − sorted,Halfvarson,delta,-0.0053,-0.0116,0.0002,includes,-0.01,-0.0004,below,0.8042,True
+e4,top16 − sorted,Halfvarson,delta,-0.2167,-0.2959,-0.1317,below,-0.3851,-0.0813,below,1.8502,False
+e4,top32 − sorted,Halfvarson,delta,-0.2085,-0.2831,-0.1344,below,-0.351,-0.0911,below,1.7476,False
+e4,top64 − sorted,Halfvarson,delta,-0.1397,-0.2035,-0.0803,below,-0.2544,-0.0291,below,1.8294,False
+e4,top128 − sorted,Halfvarson,delta,-0.0448,-0.091,-0.001,below,-0.1329,0.0303,includes,1.8122,True
+e4,top256 − sorted,Halfvarson,delta,-0.0045,-0.0288,0.023,includes,-0.0349,0.0333,includes,1.3172,False
+e4,rand16 − sorted,Halfvarson,delta,-0.2646,-0.3237,-0.2034,below,-0.3706,-0.1463,below,1.8648,False
+e4,rand16 − top16,Halfvarson,delta,-0.0479,-0.1262,0.0256,includes,-0.1671,0.0954,includes,1.7296,False
+e4,rand32 − sorted,Halfvarson,delta,-0.2106,-0.2612,-0.1547,below,-0.2886,-0.1272,below,1.5159,False
+e4,rand32 − top32,Halfvarson,delta,-0.0021,-0.0722,0.0681,includes,-0.082,0.0909,includes,1.2325,False
+e4,rand64 − sorted,Halfvarson,delta,-0.1337,-0.1814,-0.0796,below,-0.2143,-0.0609,below,1.5059,False
+e4,rand64 − top64,Halfvarson,delta,0.006,-0.0519,0.0664,includes,-0.0791,0.0821,includes,1.3623,False
+e4,rand128 − sorted,Halfvarson,delta,-0.101,-0.1451,-0.0548,below,-0.1716,-0.036,below,1.5012,False
+e4,rand128 − top128,Halfvarson,delta,-0.0562,-0.1052,-0.0066,below,-0.1276,0.0067,includes,1.3633,True
+e4,rand256 − sorted,Halfvarson,delta,-0.0163,-0.0436,0.0139,includes,-0.0561,0.02,includes,1.3234,False
+e4,rand256 − top256,Halfvarson,delta,-0.0118,-0.0422,0.0157,includes,-0.0558,0.0256,includes,1.4059,False
+e4b,cls_None_shuffled-shuffled seed 0,Halfvarson,auroc,0.6498,0.5721,0.7255,above,0.497,0.7889,includes,1.9034,True
+e4b,cls_None_shuffled-shuffled seed 1,Halfvarson,auroc,0.6407,0.5661,0.7163,above,0.4895,0.7676,includes,1.8514,True
+e4b,cls_None_shuffled-shuffled seed 2,Halfvarson,auroc,0.6512,0.5762,0.7272,above,0.5046,0.7754,above,1.7936,False
+e4b,cls_None_shuffled-shuffled seed 3,Halfvarson,auroc,0.6481,0.5706,0.7242,above,0.491,0.7769,includes,1.8605,True
+e4b,cls_None_shuffled-shuffled seed 4,Halfvarson,auroc,0.6553,0.5796,0.73,above,0.5063,0.7787,above,1.8117,False
+e4b,cls_None_shuffled-sorted seed 0,Halfvarson,auroc,0.6576,0.5829,0.7322,above,0.5115,0.7854,above,1.8354,False
+e4b,cls_None_shuffled-sorted seed 1,Halfvarson,auroc,0.6566,0.5841,0.7299,above,0.5109,0.7777,above,1.8291,False
+e4b,cls_None_shuffled-sorted seed 2,Halfvarson,auroc,0.6634,0.5899,0.736,above,0.5275,0.7827,above,1.7464,False
+e4b,cls_None_shuffled-sorted seed 3,Halfvarson,auroc,0.6539,0.5793,0.7293,above,0.507,0.7761,above,1.7938,False
+e4b,cls_None_shuffled-sorted seed 4,Halfvarson,auroc,0.6572,0.5806,0.7328,above,0.5137,0.7773,above,1.7314,False
+e4b,cls_None_sorted-shuffled seed 0,Halfvarson,auroc,0.6581,0.5804,0.7335,above,0.5177,0.7858,above,1.7514,False
+e4b,cls_None_sorted-shuffled seed 1,Halfvarson,auroc,0.6569,0.5827,0.731,above,0.514,0.7782,above,1.7822,False
+e4b,cls_None_sorted-shuffled seed 2,Halfvarson,auroc,0.658,0.5835,0.7321,above,0.5162,0.7791,above,1.7692,False
+e4b,cls_None_sorted-shuffled seed 3,Halfvarson,auroc,0.6653,0.5876,0.7414,above,0.5254,0.7884,above,1.71,False
+e4b,cls_None_sorted-shuffled seed 4,Halfvarson,auroc,0.6665,0.5877,0.7403,above,0.5248,0.7891,above,1.7307,False
+e4b,cls_None_sorted-sorted seed 0,Halfvarson,auroc,0.6659,0.5907,0.739,above,0.5317,0.7815,above,1.6845,False
+e4b,cls_balanced_shuffled-shuffled seed 0,Halfvarson,auroc,0.6038,0.5345,0.6752,above,0.4799,0.7197,includes,1.7047,True
+e4b,cls_balanced_shuffled-shuffled seed 1,Halfvarson,auroc,0.6081,0.5414,0.6734,above,0.4935,0.7158,includes,1.6835,True
+e4b,cls_balanced_shuffled-shuffled seed 2,Halfvarson,auroc,0.613,0.5488,0.6787,above,0.5015,0.7256,above,1.7251,False
+e4b,cls_balanced_shuffled-shuffled seed 3,Halfvarson,auroc,0.606,0.5375,0.6756,above,0.4883,0.712,includes,1.6199,True
+e4b,cls_balanced_shuffled-shuffled seed 4,Halfvarson,auroc,0.5995,0.5322,0.6681,above,0.4861,0.7196,includes,1.7192,True
+e4b,cls_balanced_shuffled-sorted seed 0,Halfvarson,auroc,0.613,0.5475,0.678,above,0.4971,0.722,includes,1.7232,True
+e4b,cls_balanced_shuffled-sorted seed 1,Halfvarson,auroc,0.6238,0.5589,0.6869,above,0.5128,0.727,above,1.673,False
+e4b,cls_balanced_shuffled-sorted seed 2,Halfvarson,auroc,0.6288,0.5648,0.693,above,0.5217,0.7326,above,1.644,False
+e4b,cls_balanced_shuffled-sorted seed 3,Halfvarson,auroc,0.6151,0.5475,0.6811,above,0.5038,0.7179,above,1.6029,False
+e4b,cls_balanced_shuffled-sorted seed 4,Halfvarson,auroc,0.6073,0.5419,0.6732,above,0.5001,0.7121,above,1.6151,False
+e4b,cls_balanced_sorted-shuffled seed 0,Halfvarson,auroc,0.6343,0.5667,0.6989,above,0.528,0.736,above,1.5729,False
+e4b,cls_balanced_sorted-shuffled seed 1,Halfvarson,auroc,0.635,0.57,0.7,above,0.5307,0.7314,above,1.5437,False
+e4b,cls_balanced_sorted-shuffled seed 2,Halfvarson,auroc,0.6305,0.5652,0.6952,above,0.5254,0.7289,above,1.566,False
+e4b,cls_balanced_sorted-shuffled seed 3,Halfvarson,auroc,0.6423,0.575,0.7069,above,0.5347,0.7399,above,1.5558,False
+e4b,cls_balanced_sorted-shuffled seed 4,Halfvarson,auroc,0.6374,0.5707,0.7003,above,0.5307,0.7374,above,1.5957,False
+e4b,cls_balanced_sorted-sorted seed 0,Halfvarson,auroc,0.6443,0.5776,0.705,above,0.5449,0.7366,above,1.5047,False
+e4b,mean_None_shuffled-shuffled seed 0,Halfvarson,auroc,0.4513,0.3932,0.5163,includes,0.3518,0.5512,includes,1.6195,False
+e4b,mean_None_shuffled-shuffled seed 1,Halfvarson,auroc,0.428,0.3706,0.4919,below,0.3311,0.5295,includes,1.6363,True
+e4b,mean_None_shuffled-shuffled seed 2,Halfvarson,auroc,0.4728,0.4106,0.5367,includes,0.3747,0.5695,includes,1.5451,False
+e4b,mean_None_shuffled-shuffled seed 3,Halfvarson,auroc,0.4492,0.3894,0.5124,includes,0.3538,0.5444,includes,1.5502,False
+e4b,mean_None_shuffled-shuffled seed 4,Halfvarson,auroc,0.4349,0.3767,0.5006,includes,0.3428,0.5328,includes,1.5338,False
+e4b,mean_None_shuffled-sorted seed 0,Halfvarson,auroc,0.453,0.3943,0.5182,includes,0.3561,0.5526,includes,1.5862,False
+e4b,mean_None_shuffled-sorted seed 1,Halfvarson,auroc,0.4329,0.3745,0.4971,below,0.3386,0.5328,includes,1.5832,True
+e4b,mean_None_shuffled-sorted seed 2,Halfvarson,auroc,0.4701,0.4077,0.535,includes,0.3707,0.5705,includes,1.5696,False
+e4b,mean_None_shuffled-sorted seed 3,Halfvarson,auroc,0.4491,0.388,0.5129,includes,0.3544,0.5439,includes,1.517,False
+e4b,mean_None_shuffled-sorted seed 4,Halfvarson,auroc,0.4375,0.3789,0.5035,includes,0.3431,0.5377,includes,1.5621,False
+e4b,mean_None_sorted-shuffled seed 0,Halfvarson,auroc,0.4673,0.4073,0.5347,includes,0.3675,0.5703,includes,1.5912,False
+e4b,mean_None_sorted-shuffled seed 1,Halfvarson,auroc,0.4639,0.4034,0.5319,includes,0.3642,0.5668,includes,1.5756,False
+e4b,mean_None_sorted-shuffled seed 2,Halfvarson,auroc,0.4664,0.4072,0.5345,includes,0.3673,0.5661,includes,1.5621,False
+e4b,mean_None_sorted-shuffled seed 3,Halfvarson,auroc,0.47,0.4098,0.5361,includes,0.3705,0.5676,includes,1.56,False
+e4b,mean_None_sorted-shuffled seed 4,Halfvarson,auroc,0.4655,0.4046,0.5342,includes,0.3687,0.5634,includes,1.5025,False
+e4b,mean_None_sorted-sorted seed 0,Halfvarson,auroc,0.4696,0.4096,0.5385,includes,0.3704,0.5678,includes,1.5304,False
+e4b,mean_balanced_shuffled-shuffled seed 0,Halfvarson,auroc,0.3551,0.2952,0.4229,below,0.2521,0.4649,below,1.6666,False
+e4b,mean_balanced_shuffled-shuffled seed 1,Halfvarson,auroc,0.3387,0.2795,0.4035,below,0.2314,0.453,below,1.7875,False
+e4b,mean_balanced_shuffled-shuffled seed 2,Halfvarson,auroc,0.3971,0.3348,0.4636,below,0.2962,0.5029,includes,1.6046,True
+e4b,mean_balanced_shuffled-shuffled seed 3,Halfvarson,auroc,0.3728,0.3129,0.4379,below,0.2734,0.4823,below,1.671,False
+e4b,mean_balanced_shuffled-shuffled seed 4,Halfvarson,auroc,0.349,0.2862,0.4158,below,0.2386,0.4682,below,1.7714,False
+e4b,mean_balanced_shuffled-sorted seed 0,Halfvarson,auroc,0.3554,0.2947,0.4222,below,0.2484,0.4675,below,1.7192,False
+e4b,mean_balanced_shuffled-sorted seed 1,Halfvarson,auroc,0.3383,0.2781,0.4023,below,0.2332,0.4507,below,1.7514,False
+e4b,mean_balanced_shuffled-sorted seed 2,Halfvarson,auroc,0.3951,0.3318,0.4613,below,0.2905,0.5016,includes,1.6307,True
+e4b,mean_balanced_shuffled-sorted seed 3,Halfvarson,auroc,0.3741,0.3153,0.4396,below,0.2755,0.4823,below,1.6642,False
+e4b,mean_balanced_shuffled-sorted seed 4,Halfvarson,auroc,0.3515,0.2888,0.42,below,0.2388,0.4728,below,1.7843,False
+e4b,mean_balanced_sorted-shuffled seed 0,Halfvarson,auroc,0.4145,0.3492,0.4838,below,0.3024,0.529,includes,1.6841,True
+e4b,mean_balanced_sorted-shuffled seed 1,Halfvarson,auroc,0.4138,0.3493,0.4839,below,0.2998,0.5274,includes,1.6924,True
+e4b,mean_balanced_sorted-shuffled seed 2,Halfvarson,auroc,0.4119,0.3476,0.4789,below,0.2993,0.5226,includes,1.6995,True
+e4b,mean_balanced_sorted-shuffled seed 3,Halfvarson,auroc,0.4134,0.348,0.4822,below,0.2979,0.5264,includes,1.7024,True
+e4b,mean_balanced_sorted-shuffled seed 4,Halfvarson,auroc,0.4099,0.3445,0.479,below,0.2981,0.5202,includes,1.6511,True
+e4b,mean_balanced_sorted-sorted seed 0,Halfvarson,auroc,0.4158,0.3504,0.4848,below,0.3033,0.5253,includes,1.6516,True
+e5b,"pope ensemble, epoch 1",Halfvarson,auroc,0.8076,0.7408,0.8665,above,0.6713,0.9098,above,1.8966,False
+e5b,"pope ensemble, epoch 50",Halfvarson,auroc,0.7771,0.7078,0.8426,above,0.6167,0.884,above,1.9844,False
+e5b,pope epoch 5 − epoch 1,Halfvarson,delta,-0.0153,-0.027,-0.0026,below,-0.0414,0.0054,includes,1.9176,True
+e5b,pope epoch 10 − epoch 1,Halfvarson,delta,-0.0426,-0.0645,-0.018,below,-0.0951,-0.0005,below,2.0342,False
+e5b,pope epoch 20 − epoch 1,Halfvarson,delta,-0.0531,-0.0861,-0.0182,below,-0.1279,0.0089,includes,2.0136,True
+e5b,pope epoch 50 − epoch 1,Halfvarson,delta,-0.0305,-0.0558,-0.0003,below,-0.0926,0.0219,includes,2.0647,True
+e5b,"ce − pope, epoch 1",Halfvarson,delta,-0.0161,-0.0241,-0.0081,below,-0.0329,-0.0039,below,1.8107,False
+e5b,"ce − pope, epoch 50",Halfvarson,delta,0.0119,-0.0069,0.03,includes,-0.011,0.038,includes,1.3273,False
+e5b,"class_weight − pope, epoch 1",Halfvarson,delta,-0.0019,-0.0091,0.0051,includes,-0.0129,0.0103,includes,1.6377,False
+e5b,"class_weight − pope, epoch 50",Halfvarson,delta,-0.0018,-0.0121,0.0077,includes,-0.0111,0.0084,includes,0.9841,False
+e5b,"default_init − pope, epoch 1",Halfvarson,delta,-0.0009,-0.0044,0.0026,includes,-0.0055,0.0039,includes,1.3475,False
+e5b,"default_init − pope, epoch 50",Halfvarson,delta,0.0041,-0.001,0.0098,includes,-0.0042,0.0139,includes,1.6708,False
+e5b,"linear − pope, epoch 1",Halfvarson,delta,-0.0421,-0.0612,-0.0237,below,-0.0704,-0.0177,below,1.4069,False
+e5b,"linear − pope, epoch 50",Halfvarson,delta,-0.0541,-0.0898,-0.021,below,-0.117,0.0073,includes,1.8082,True
+e5b,"no_dropout − pope, epoch 1",Halfvarson,delta,-0.0042,-0.0081,-0.0004,below,-0.0101,0.001,includes,1.4462,True
+e5b,"no_dropout − pope, epoch 50",Halfvarson,delta,-0.0916,-0.1244,-0.0576,below,-0.1643,-0.0377,below,1.894,False
