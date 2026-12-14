@@ -17,7 +17,8 @@ BIG = ROOT / "data" / "gates"                   # git-ignored: features, head we
 PATIENTS = ROOT / "data" / "subjects" / "gates"
 COHORTS = ("agp_ibd", "hmp2", "hv", "risk")
 NAMES = {"agp_ibd": "AGP-IBD", "hmp2": "HMP2", "hv": "Halfvarson", "risk": "RISK", "agp_holdout": "AGP-IBD hold-out",
-         "risk_ileum": "RISK ileum"}
+         "risk_ileum": "RISK ileum", "agp_holdout_ex": "AGP-IBD hold-out excl. giant cluster (post hoc)"}
+GIANT = "agp_0:1702"   # the 519-sample inferred control "patient" that landed in the hold-out (see summary: deviations)
 N_BOOT, BOOT_SEED = 2000, 0
 for d in (RESULTS, BIG):
     d.mkdir(parents=True, exist_ok=True)

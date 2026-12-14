@@ -1,0 +1,1159 @@
+condition,seed,model,pooling,layer,target,r2,rows,n
+C1,,C1,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C1,,C1,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C1,,C1,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C1,,C1,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C1,,C1,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C1,,C1,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C1,,C1,cls,1,log_ntaxa,0.9037952192454217,pooled (E5 rows),2761
+C1,,C1,cls,1,log_depth,0.7990212004543963,pooled (E5 rows),2761
+C1,,C1,cls,1,log_depth_resid,0.7593246616817568,pooled (E5 rows),2761
+C1,,C1,cls,1,log_ntaxa,0.9032433860994423,AGP only,2000
+C1,,C1,cls,1,log_depth,0.7843721629331577,AGP only,2000
+C1,,C1,cls,1,log_depth_resid,0.42891799179173973,AGP only,2000
+C1,,C1,cls,2,log_ntaxa,0.9379335539499062,pooled (E5 rows),2761
+C1,,C1,cls,2,log_depth,0.8354149350303726,pooled (E5 rows),2761
+C1,,C1,cls,2,log_depth_resid,0.7931739362005749,pooled (E5 rows),2761
+C1,,C1,cls,2,log_ntaxa,0.9384182489671234,AGP only,2000
+C1,,C1,cls,2,log_depth,0.8129482294340399,AGP only,2000
+C1,,C1,cls,2,log_depth_resid,0.4494488656615336,AGP only,2000
+C1,,C1,cls,3,log_ntaxa,0.9370911766799057,pooled (E5 rows),2761
+C1,,C1,cls,3,log_depth,0.8361353368183266,pooled (E5 rows),2761
+C1,,C1,cls,3,log_depth_resid,0.7930392277107332,pooled (E5 rows),2761
+C1,,C1,cls,3,log_ntaxa,0.9382012432748231,AGP only,2000
+C1,,C1,cls,3,log_depth,0.8101805627728446,AGP only,2000
+C1,,C1,cls,3,log_depth_resid,0.45720978231578774,AGP only,2000
+C1,,C1,cls,4,log_ntaxa,0.9714547211261293,pooled (E5 rows),2761
+C1,,C1,cls,4,log_depth,0.845951909948717,pooled (E5 rows),2761
+C1,,C1,cls,4,log_depth_resid,0.8003982308369775,pooled (E5 rows),2761
+C1,,C1,cls,4,log_ntaxa,0.9678966138846354,AGP only,2000
+C1,,C1,cls,4,log_depth,0.8376516122432529,AGP only,2000
+C1,,C1,cls,4,log_depth_resid,0.4555344706357384,AGP only,2000
+C1,,C1,cls,5,log_ntaxa,0.9768231326030318,pooled (E5 rows),2761
+C1,,C1,cls,5,log_depth,0.8502106023338868,pooled (E5 rows),2761
+C1,,C1,cls,5,log_depth_resid,0.8041087059533842,pooled (E5 rows),2761
+C1,,C1,cls,5,log_ntaxa,0.9764547535302832,AGP only,2000
+C1,,C1,cls,5,log_depth,0.84516153412612,AGP only,2000
+C1,,C1,cls,5,log_depth_resid,0.45975750379049185,AGP only,2000
+C1,,C1,mean,0,log_ntaxa,0.8783478520690242,pooled (E5 rows),2761
+C1,,C1,mean,0,log_depth,0.7632110411888469,pooled (E5 rows),2761
+C1,,C1,mean,0,log_depth_resid,0.7323061693450685,pooled (E5 rows),2761
+C1,,C1,mean,0,log_ntaxa,0.8689677392338909,AGP only,2000
+C1,,C1,mean,0,log_depth,0.7556208728326579,AGP only,2000
+C1,,C1,mean,0,log_depth_resid,0.43607743400491755,AGP only,2000
+C1,,C1,mean,1,log_ntaxa,0.9070181804598139,pooled (E5 rows),2761
+C1,,C1,mean,1,log_depth,0.8212518988128823,pooled (E5 rows),2761
+C1,,C1,mean,1,log_depth_resid,0.7921570027848919,pooled (E5 rows),2761
+C1,,C1,mean,1,log_ntaxa,0.9077420456378749,AGP only,2000
+C1,,C1,mean,1,log_depth,0.8005015336875339,AGP only,2000
+C1,,C1,mean,1,log_depth_resid,0.44928636796549287,AGP only,2000
+C1,,C1,mean,2,log_ntaxa,0.9195712457138295,pooled (E5 rows),2761
+C1,,C1,mean,2,log_depth,0.8388854873024627,pooled (E5 rows),2761
+C1,,C1,mean,2,log_depth_resid,0.7976337390387767,pooled (E5 rows),2761
+C1,,C1,mean,2,log_ntaxa,0.9329874104244915,AGP only,2000
+C1,,C1,mean,2,log_depth,0.823230237041263,AGP only,2000
+C1,,C1,mean,2,log_depth_resid,0.4873243415965652,AGP only,2000
+C1,,C1,mean,3,log_ntaxa,0.9228843849075676,pooled (E5 rows),2761
+C1,,C1,mean,3,log_depth,0.8408993816968108,pooled (E5 rows),2761
+C1,,C1,mean,3,log_depth_resid,0.7993774438468219,pooled (E5 rows),2761
+C1,,C1,mean,3,log_ntaxa,0.9310917612017956,AGP only,2000
+C1,,C1,mean,3,log_depth,0.8237707661937808,AGP only,2000
+C1,,C1,mean,3,log_depth_resid,0.4919805235012463,AGP only,2000
+C1,,C1,mean,4,log_ntaxa,0.9582825415826599,pooled (E5 rows),2761
+C1,,C1,mean,4,log_depth,0.842678464066654,pooled (E5 rows),2761
+C1,,C1,mean,4,log_depth_resid,0.8061414187209888,pooled (E5 rows),2761
+C1,,C1,mean,4,log_ntaxa,0.9736010064207692,AGP only,2000
+C1,,C1,mean,4,log_depth,0.8570474801153036,AGP only,2000
+C1,,C1,mean,4,log_depth_resid,0.48500472551273727,AGP only,2000
+C1,,C1,mean,5,log_ntaxa,0.9707063622131569,pooled (E5 rows),2761
+C1,,C1,mean,5,log_depth,0.8481692228533568,pooled (E5 rows),2761
+C1,,C1,mean,5,log_depth_resid,0.8066713190562276,pooled (E5 rows),2761
+C1,,C1,mean,5,log_ntaxa,0.9788572142653649,AGP only,2000
+C1,,C1,mean,5,log_depth,0.8570162712475546,AGP only,2000
+C1,,C1,mean,5,log_depth_resid,0.4812057322461422,AGP only,2000
+C2,0,C2_s0,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C2,0,C2_s0,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C2,0,C2_s0,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C2,0,C2_s0,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C2,0,C2_s0,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C2,0,C2_s0,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C2,0,C2_s0,cls,1,log_ntaxa,0.7895822409201458,pooled (E5 rows),2761
+C2,0,C2_s0,cls,1,log_depth,0.760124888687576,pooled (E5 rows),2761
+C2,0,C2_s0,cls,1,log_depth_resid,0.7320236009544199,pooled (E5 rows),2761
+C2,0,C2_s0,cls,1,log_ntaxa,0.8063779404052503,AGP only,2000
+C2,0,C2_s0,cls,1,log_depth,0.7485451121379546,AGP only,2000
+C2,0,C2_s0,cls,1,log_depth_resid,0.40730344504499677,AGP only,2000
+C2,0,C2_s0,cls,2,log_ntaxa,0.8143233363628279,pooled (E5 rows),2761
+C2,0,C2_s0,cls,2,log_depth,0.7833677839519285,pooled (E5 rows),2761
+C2,0,C2_s0,cls,2,log_depth_resid,0.7691280343731532,pooled (E5 rows),2761
+C2,0,C2_s0,cls,2,log_ntaxa,0.8328541349696795,AGP only,2000
+C2,0,C2_s0,cls,2,log_depth,0.763321630333046,AGP only,2000
+C2,0,C2_s0,cls,2,log_depth_resid,0.4098022056060781,AGP only,2000
+C2,0,C2_s0,cls,3,log_ntaxa,0.8318528703465577,pooled (E5 rows),2761
+C2,0,C2_s0,cls,3,log_depth,0.7851843486345051,pooled (E5 rows),2761
+C2,0,C2_s0,cls,3,log_depth_resid,0.7690088474076451,pooled (E5 rows),2761
+C2,0,C2_s0,cls,3,log_ntaxa,0.8501675209575705,AGP only,2000
+C2,0,C2_s0,cls,3,log_depth,0.7693432918742937,AGP only,2000
+C2,0,C2_s0,cls,3,log_depth_resid,0.4102541967962076,AGP only,2000
+C2,0,C2_s0,cls,4,log_ntaxa,0.838828662988945,pooled (E5 rows),2761
+C2,0,C2_s0,cls,4,log_depth,0.7849553579287666,pooled (E5 rows),2761
+C2,0,C2_s0,cls,4,log_depth_resid,0.7675734493446587,pooled (E5 rows),2761
+C2,0,C2_s0,cls,4,log_ntaxa,0.8556031595835261,AGP only,2000
+C2,0,C2_s0,cls,4,log_depth,0.7711705408373329,AGP only,2000
+C2,0,C2_s0,cls,4,log_depth_resid,0.4108066611250004,AGP only,2000
+C2,0,C2_s0,cls,5,log_ntaxa,0.8438618001324183,pooled (E5 rows),2761
+C2,0,C2_s0,cls,5,log_depth,0.7860330766409469,pooled (E5 rows),2761
+C2,0,C2_s0,cls,5,log_depth_resid,0.7666086060034049,pooled (E5 rows),2761
+C2,0,C2_s0,cls,5,log_ntaxa,0.8559183263567469,AGP only,2000
+C2,0,C2_s0,cls,5,log_depth,0.7704757573930271,AGP only,2000
+C2,0,C2_s0,cls,5,log_depth_resid,0.41473656767701755,AGP only,2000
+C2,0,C2_s0,mean,0,log_ntaxa,0.7774443972621541,pooled (E5 rows),2761
+C2,0,C2_s0,mean,0,log_depth,0.7447179754981652,pooled (E5 rows),2761
+C2,0,C2_s0,mean,0,log_depth_resid,0.7301037430259061,pooled (E5 rows),2761
+C2,0,C2_s0,mean,0,log_ntaxa,0.7840827517315405,AGP only,2000
+C2,0,C2_s0,mean,0,log_depth,0.7259182843386044,AGP only,2000
+C2,0,C2_s0,mean,0,log_depth_resid,0.41229742985596723,AGP only,2000
+C2,0,C2_s0,mean,1,log_ntaxa,0.8126179114823007,pooled (E5 rows),2761
+C2,0,C2_s0,mean,1,log_depth,0.7790538630027938,pooled (E5 rows),2761
+C2,0,C2_s0,mean,1,log_depth_resid,0.765837352723526,pooled (E5 rows),2761
+C2,0,C2_s0,mean,1,log_ntaxa,0.8168243905356624,AGP only,2000
+C2,0,C2_s0,mean,1,log_depth,0.7445536599670115,AGP only,2000
+C2,0,C2_s0,mean,1,log_depth_resid,0.43401215528805503,AGP only,2000
+C2,0,C2_s0,mean,2,log_ntaxa,0.8070219024627289,pooled (E5 rows),2761
+C2,0,C2_s0,mean,2,log_depth,0.7800216310163897,pooled (E5 rows),2761
+C2,0,C2_s0,mean,2,log_depth_resid,0.7756975963036117,pooled (E5 rows),2761
+C2,0,C2_s0,mean,2,log_ntaxa,0.8143556809596142,AGP only,2000
+C2,0,C2_s0,mean,2,log_depth,0.7344498070254349,AGP only,2000
+C2,0,C2_s0,mean,2,log_depth_resid,0.4101328699585749,AGP only,2000
+C2,0,C2_s0,mean,3,log_ntaxa,0.8054392928836579,pooled (E5 rows),2761
+C2,0,C2_s0,mean,3,log_depth,0.7793847617461449,pooled (E5 rows),2761
+C2,0,C2_s0,mean,3,log_depth_resid,0.7804450924532567,pooled (E5 rows),2761
+C2,0,C2_s0,mean,3,log_ntaxa,0.8069286251018164,AGP only,2000
+C2,0,C2_s0,mean,3,log_depth,0.7241128311147202,AGP only,2000
+C2,0,C2_s0,mean,3,log_depth_resid,0.41065200006488267,AGP only,2000
+C2,0,C2_s0,mean,4,log_ntaxa,0.805618692522384,pooled (E5 rows),2761
+C2,0,C2_s0,mean,4,log_depth,0.787083996662947,pooled (E5 rows),2761
+C2,0,C2_s0,mean,4,log_depth_resid,0.7854710822367186,pooled (E5 rows),2761
+C2,0,C2_s0,mean,4,log_ntaxa,0.797311190617094,AGP only,2000
+C2,0,C2_s0,mean,4,log_depth,0.7273703110357,AGP only,2000
+C2,0,C2_s0,mean,4,log_depth_resid,0.4140491867141499,AGP only,2000
+C2,0,C2_s0,mean,5,log_ntaxa,0.8101065217711343,pooled (E5 rows),2761
+C2,0,C2_s0,mean,5,log_depth,0.7807261224132672,pooled (E5 rows),2761
+C2,0,C2_s0,mean,5,log_depth_resid,0.7727187478320392,pooled (E5 rows),2761
+C2,0,C2_s0,mean,5,log_ntaxa,0.8073090768939319,AGP only,2000
+C2,0,C2_s0,mean,5,log_depth,0.7269696623637663,AGP only,2000
+C2,0,C2_s0,mean,5,log_depth_resid,0.40980895721516963,AGP only,2000
+C2,1,C2_s1,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C2,1,C2_s1,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C2,1,C2_s1,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C2,1,C2_s1,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C2,1,C2_s1,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C2,1,C2_s1,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C2,1,C2_s1,cls,1,log_ntaxa,0.78792512482564,pooled (E5 rows),2761
+C2,1,C2_s1,cls,1,log_depth,0.7565157754497296,pooled (E5 rows),2761
+C2,1,C2_s1,cls,1,log_depth_resid,0.7330257013610173,pooled (E5 rows),2761
+C2,1,C2_s1,cls,1,log_ntaxa,0.8030002763200728,AGP only,2000
+C2,1,C2_s1,cls,1,log_depth,0.7475502182475887,AGP only,2000
+C2,1,C2_s1,cls,1,log_depth_resid,0.40414230195116624,AGP only,2000
+C2,1,C2_s1,cls,2,log_ntaxa,0.8280734082197165,pooled (E5 rows),2761
+C2,1,C2_s1,cls,2,log_depth,0.7943070008797399,pooled (E5 rows),2761
+C2,1,C2_s1,cls,2,log_depth_resid,0.775570806072481,pooled (E5 rows),2761
+C2,1,C2_s1,cls,2,log_ntaxa,0.857133093509675,AGP only,2000
+C2,1,C2_s1,cls,2,log_depth,0.7625989404268403,AGP only,2000
+C2,1,C2_s1,cls,2,log_depth_resid,0.4088467445712759,AGP only,2000
+C2,1,C2_s1,cls,3,log_ntaxa,0.836466348052921,pooled (E5 rows),2761
+C2,1,C2_s1,cls,3,log_depth,0.7921418069536446,pooled (E5 rows),2761
+C2,1,C2_s1,cls,3,log_depth_resid,0.7704276173056226,pooled (E5 rows),2761
+C2,1,C2_s1,cls,3,log_ntaxa,0.8525882445524189,AGP only,2000
+C2,1,C2_s1,cls,3,log_depth,0.7667428109919443,AGP only,2000
+C2,1,C2_s1,cls,3,log_depth_resid,0.40854009523991375,AGP only,2000
+C2,1,C2_s1,cls,4,log_ntaxa,0.8439201080034398,pooled (E5 rows),2761
+C2,1,C2_s1,cls,4,log_depth,0.8006498537508857,pooled (E5 rows),2761
+C2,1,C2_s1,cls,4,log_depth_resid,0.7748282257573214,pooled (E5 rows),2761
+C2,1,C2_s1,cls,4,log_ntaxa,0.8650716364085975,AGP only,2000
+C2,1,C2_s1,cls,4,log_depth,0.7719117766234153,AGP only,2000
+C2,1,C2_s1,cls,4,log_depth_resid,0.4195175486548176,AGP only,2000
+C2,1,C2_s1,cls,5,log_ntaxa,0.8418920965376572,pooled (E5 rows),2761
+C2,1,C2_s1,cls,5,log_depth,0.7972247194097289,pooled (E5 rows),2761
+C2,1,C2_s1,cls,5,log_depth_resid,0.7781510256344927,pooled (E5 rows),2761
+C2,1,C2_s1,cls,5,log_ntaxa,0.8669998097076647,AGP only,2000
+C2,1,C2_s1,cls,5,log_depth,0.7700181242065772,AGP only,2000
+C2,1,C2_s1,cls,5,log_depth_resid,0.41562744971506654,AGP only,2000
+C2,1,C2_s1,mean,0,log_ntaxa,0.7780165391494851,pooled (E5 rows),2761
+C2,1,C2_s1,mean,0,log_depth,0.7472160950867216,pooled (E5 rows),2761
+C2,1,C2_s1,mean,0,log_depth_resid,0.7338748773326109,pooled (E5 rows),2761
+C2,1,C2_s1,mean,0,log_ntaxa,0.7828510432824881,AGP only,2000
+C2,1,C2_s1,mean,0,log_depth,0.719604727563133,AGP only,2000
+C2,1,C2_s1,mean,0,log_depth_resid,0.406271776523877,AGP only,2000
+C2,1,C2_s1,mean,1,log_ntaxa,0.8201618816845198,pooled (E5 rows),2761
+C2,1,C2_s1,mean,1,log_depth,0.7712324845765048,pooled (E5 rows),2761
+C2,1,C2_s1,mean,1,log_depth_resid,0.7647355489578608,pooled (E5 rows),2761
+C2,1,C2_s1,mean,1,log_ntaxa,0.812972333136796,AGP only,2000
+C2,1,C2_s1,mean,1,log_depth,0.7389602864178461,AGP only,2000
+C2,1,C2_s1,mean,1,log_depth_resid,0.4011268251572141,AGP only,2000
+C2,1,C2_s1,mean,2,log_ntaxa,0.8256900434048274,pooled (E5 rows),2761
+C2,1,C2_s1,mean,2,log_depth,0.7691758005428394,pooled (E5 rows),2761
+C2,1,C2_s1,mean,2,log_depth_resid,0.761404567426069,pooled (E5 rows),2761
+C2,1,C2_s1,mean,2,log_ntaxa,0.8182663240868658,AGP only,2000
+C2,1,C2_s1,mean,2,log_depth,0.7488937061532664,AGP only,2000
+C2,1,C2_s1,mean,2,log_depth_resid,0.4267870906126679,AGP only,2000
+C2,1,C2_s1,mean,3,log_ntaxa,0.8166273937109333,pooled (E5 rows),2761
+C2,1,C2_s1,mean,3,log_depth,0.757904498486405,pooled (E5 rows),2761
+C2,1,C2_s1,mean,3,log_depth_resid,0.7570686143255938,pooled (E5 rows),2761
+C2,1,C2_s1,mean,3,log_ntaxa,0.8104528432117041,AGP only,2000
+C2,1,C2_s1,mean,3,log_depth,0.7465554815414656,AGP only,2000
+C2,1,C2_s1,mean,3,log_depth_resid,0.4213700474151961,AGP only,2000
+C2,1,C2_s1,mean,4,log_ntaxa,0.8157549237757772,pooled (E5 rows),2761
+C2,1,C2_s1,mean,4,log_depth,0.7640738948155212,pooled (E5 rows),2761
+C2,1,C2_s1,mean,4,log_depth_resid,0.7612728773405835,pooled (E5 rows),2761
+C2,1,C2_s1,mean,4,log_ntaxa,0.8084291211962686,AGP only,2000
+C2,1,C2_s1,mean,4,log_depth,0.7470671253700383,AGP only,2000
+C2,1,C2_s1,mean,4,log_depth_resid,0.4185673117465978,AGP only,2000
+C2,1,C2_s1,mean,5,log_ntaxa,0.8172563989285242,pooled (E5 rows),2761
+C2,1,C2_s1,mean,5,log_depth,0.7611761804640714,pooled (E5 rows),2761
+C2,1,C2_s1,mean,5,log_depth_resid,0.7580458686497463,pooled (E5 rows),2761
+C2,1,C2_s1,mean,5,log_ntaxa,0.8056519972536178,AGP only,2000
+C2,1,C2_s1,mean,5,log_depth,0.7472520535540156,AGP only,2000
+C2,1,C2_s1,mean,5,log_depth_resid,0.421057301352489,AGP only,2000
+C2,2,C2_s2,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C2,2,C2_s2,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C2,2,C2_s2,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C2,2,C2_s2,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C2,2,C2_s2,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C2,2,C2_s2,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C2,2,C2_s2,cls,1,log_ntaxa,0.7834478096332029,pooled (E5 rows),2761
+C2,2,C2_s2,cls,1,log_depth,0.7547680235027668,pooled (E5 rows),2761
+C2,2,C2_s2,cls,1,log_depth_resid,0.7309320977026271,pooled (E5 rows),2761
+C2,2,C2_s2,cls,1,log_ntaxa,0.7991538566601136,AGP only,2000
+C2,2,C2_s2,cls,1,log_depth,0.7473104499799421,AGP only,2000
+C2,2,C2_s2,cls,1,log_depth_resid,0.4117018540605746,AGP only,2000
+C2,2,C2_s2,cls,2,log_ntaxa,0.8120502452295956,pooled (E5 rows),2761
+C2,2,C2_s2,cls,2,log_depth,0.7856172520588386,pooled (E5 rows),2761
+C2,2,C2_s2,cls,2,log_depth_resid,0.7660812253243605,pooled (E5 rows),2761
+C2,2,C2_s2,cls,2,log_ntaxa,0.8340980879942409,AGP only,2000
+C2,2,C2_s2,cls,2,log_depth,0.7634578463148519,AGP only,2000
+C2,2,C2_s2,cls,2,log_depth_resid,0.40936318105437913,AGP only,2000
+C2,2,C2_s2,cls,3,log_ntaxa,0.8398676476658056,pooled (E5 rows),2761
+C2,2,C2_s2,cls,3,log_depth,0.7977562865215797,pooled (E5 rows),2761
+C2,2,C2_s2,cls,3,log_depth_resid,0.7687952192198855,pooled (E5 rows),2761
+C2,2,C2_s2,cls,3,log_ntaxa,0.8590480762482416,AGP only,2000
+C2,2,C2_s2,cls,3,log_depth,0.771345285837188,AGP only,2000
+C2,2,C2_s2,cls,3,log_depth_resid,0.40764290263956626,AGP only,2000
+C2,2,C2_s2,cls,4,log_ntaxa,0.8359298480007377,pooled (E5 rows),2761
+C2,2,C2_s2,cls,4,log_depth,0.801761557897135,pooled (E5 rows),2761
+C2,2,C2_s2,cls,4,log_depth_resid,0.7743233942399798,pooled (E5 rows),2761
+C2,2,C2_s2,cls,4,log_ntaxa,0.8551141658251572,AGP only,2000
+C2,2,C2_s2,cls,4,log_depth,0.7715162606488978,AGP only,2000
+C2,2,C2_s2,cls,4,log_depth_resid,0.4060808490895706,AGP only,2000
+C2,2,C2_s2,cls,5,log_ntaxa,0.842291540703324,pooled (E5 rows),2761
+C2,2,C2_s2,cls,5,log_depth,0.799251311366788,pooled (E5 rows),2761
+C2,2,C2_s2,cls,5,log_depth_resid,0.7729879437304025,pooled (E5 rows),2761
+C2,2,C2_s2,cls,5,log_ntaxa,0.8614618129067846,AGP only,2000
+C2,2,C2_s2,cls,5,log_depth,0.7685890351597656,AGP only,2000
+C2,2,C2_s2,cls,5,log_depth_resid,0.41372551526834334,AGP only,2000
+C2,2,C2_s2,mean,0,log_ntaxa,0.7703798630727358,pooled (E5 rows),2761
+C2,2,C2_s2,mean,0,log_depth,0.7465092889459483,pooled (E5 rows),2761
+C2,2,C2_s2,mean,0,log_depth_resid,0.7303835367602614,pooled (E5 rows),2761
+C2,2,C2_s2,mean,0,log_ntaxa,0.7759588807139751,AGP only,2000
+C2,2,C2_s2,mean,0,log_depth,0.718368765757129,AGP only,2000
+C2,2,C2_s2,mean,0,log_depth_resid,0.40378849325335137,AGP only,2000
+C2,2,C2_s2,mean,1,log_ntaxa,0.7993072309219095,pooled (E5 rows),2761
+C2,2,C2_s2,mean,1,log_depth,0.7644801735033595,pooled (E5 rows),2761
+C2,2,C2_s2,mean,1,log_depth_resid,0.7677235355212262,pooled (E5 rows),2761
+C2,2,C2_s2,mean,1,log_ntaxa,0.7969274393106008,AGP only,2000
+C2,2,C2_s2,mean,1,log_depth,0.7237010717941652,AGP only,2000
+C2,2,C2_s2,mean,1,log_depth_resid,0.4038270627099312,AGP only,2000
+C2,2,C2_s2,mean,2,log_ntaxa,0.7911716573484698,pooled (E5 rows),2761
+C2,2,C2_s2,mean,2,log_depth,0.7693517363811917,pooled (E5 rows),2761
+C2,2,C2_s2,mean,2,log_depth_resid,0.7590474137578409,pooled (E5 rows),2761
+C2,2,C2_s2,mean,2,log_ntaxa,0.7861855185820097,AGP only,2000
+C2,2,C2_s2,mean,2,log_depth,0.7298777381996306,AGP only,2000
+C2,2,C2_s2,mean,2,log_depth_resid,0.42125894822875587,AGP only,2000
+C2,2,C2_s2,mean,3,log_ntaxa,0.7978462988505998,pooled (E5 rows),2761
+C2,2,C2_s2,mean,3,log_depth,0.7651321329625776,pooled (E5 rows),2761
+C2,2,C2_s2,mean,3,log_depth_resid,0.7591304701465356,pooled (E5 rows),2761
+C2,2,C2_s2,mean,3,log_ntaxa,0.7885878684349193,AGP only,2000
+C2,2,C2_s2,mean,3,log_depth,0.7219119732364427,AGP only,2000
+C2,2,C2_s2,mean,3,log_depth_resid,0.4048656042124442,AGP only,2000
+C2,2,C2_s2,mean,4,log_ntaxa,0.7995396822169736,pooled (E5 rows),2761
+C2,2,C2_s2,mean,4,log_depth,0.7594503540216082,pooled (E5 rows),2761
+C2,2,C2_s2,mean,4,log_depth_resid,0.7571328947678453,pooled (E5 rows),2761
+C2,2,C2_s2,mean,4,log_ntaxa,0.7846558212115908,AGP only,2000
+C2,2,C2_s2,mean,4,log_depth,0.7250121730345624,AGP only,2000
+C2,2,C2_s2,mean,4,log_depth_resid,0.4044111109090827,AGP only,2000
+C2,2,C2_s2,mean,5,log_ntaxa,0.796936283726916,pooled (E5 rows),2761
+C2,2,C2_s2,mean,5,log_depth,0.7666358024030834,pooled (E5 rows),2761
+C2,2,C2_s2,mean,5,log_depth_resid,0.7646680031771749,pooled (E5 rows),2761
+C2,2,C2_s2,mean,5,log_ntaxa,0.7874669150865184,AGP only,2000
+C2,2,C2_s2,mean,5,log_depth,0.7307362775880673,AGP only,2000
+C2,2,C2_s2,mean,5,log_depth_resid,0.3979823022801649,AGP only,2000
+C2,3,C2_s3,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C2,3,C2_s3,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C2,3,C2_s3,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C2,3,C2_s3,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C2,3,C2_s3,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C2,3,C2_s3,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C2,3,C2_s3,cls,1,log_ntaxa,0.7754611396926606,pooled (E5 rows),2761
+C2,3,C2_s3,cls,1,log_depth,0.7536475697228386,pooled (E5 rows),2761
+C2,3,C2_s3,cls,1,log_depth_resid,0.732021605233219,pooled (E5 rows),2761
+C2,3,C2_s3,cls,1,log_ntaxa,0.800649688317755,AGP only,2000
+C2,3,C2_s3,cls,1,log_depth,0.745038196283301,AGP only,2000
+C2,3,C2_s3,cls,1,log_depth_resid,0.4142945606111711,AGP only,2000
+C2,3,C2_s3,cls,2,log_ntaxa,0.8207262472423263,pooled (E5 rows),2761
+C2,3,C2_s3,cls,2,log_depth,0.7870693820134945,pooled (E5 rows),2761
+C2,3,C2_s3,cls,2,log_depth_resid,0.7634470001637587,pooled (E5 rows),2761
+C2,3,C2_s3,cls,2,log_ntaxa,0.845906233476415,AGP only,2000
+C2,3,C2_s3,cls,2,log_depth,0.7676348505830294,AGP only,2000
+C2,3,C2_s3,cls,2,log_depth_resid,0.4181809798997205,AGP only,2000
+C2,3,C2_s3,cls,3,log_ntaxa,0.8246379280437406,pooled (E5 rows),2761
+C2,3,C2_s3,cls,3,log_depth,0.7927306427319529,pooled (E5 rows),2761
+C2,3,C2_s3,cls,3,log_depth_resid,0.7798864739112791,pooled (E5 rows),2761
+C2,3,C2_s3,cls,3,log_ntaxa,0.8532562125885155,AGP only,2000
+C2,3,C2_s3,cls,3,log_depth,0.7655206476115225,AGP only,2000
+C2,3,C2_s3,cls,3,log_depth_resid,0.416579230701038,AGP only,2000
+C2,3,C2_s3,cls,4,log_ntaxa,0.8313114102176764,pooled (E5 rows),2761
+C2,3,C2_s3,cls,4,log_depth,0.7957688835154199,pooled (E5 rows),2761
+C2,3,C2_s3,cls,4,log_depth_resid,0.7768809100500929,pooled (E5 rows),2761
+C2,3,C2_s3,cls,4,log_ntaxa,0.853480640112364,AGP only,2000
+C2,3,C2_s3,cls,4,log_depth,0.7658485852189166,AGP only,2000
+C2,3,C2_s3,cls,4,log_depth_resid,0.4207202217514364,AGP only,2000
+C2,3,C2_s3,cls,5,log_ntaxa,0.8339553350672988,pooled (E5 rows),2761
+C2,3,C2_s3,cls,5,log_depth,0.7949710427667701,pooled (E5 rows),2761
+C2,3,C2_s3,cls,5,log_depth_resid,0.7697468525945492,pooled (E5 rows),2761
+C2,3,C2_s3,cls,5,log_ntaxa,0.8576403411711098,AGP only,2000
+C2,3,C2_s3,cls,5,log_depth,0.7686035271362082,AGP only,2000
+C2,3,C2_s3,cls,5,log_depth_resid,0.41667995846638445,AGP only,2000
+C2,3,C2_s3,mean,0,log_ntaxa,0.7626920543769867,pooled (E5 rows),2761
+C2,3,C2_s3,mean,0,log_depth,0.7394138114612856,pooled (E5 rows),2761
+C2,3,C2_s3,mean,0,log_depth_resid,0.7289523850360868,pooled (E5 rows),2761
+C2,3,C2_s3,mean,0,log_ntaxa,0.7777268017688593,AGP only,2000
+C2,3,C2_s3,mean,0,log_depth,0.7195485183220557,AGP only,2000
+C2,3,C2_s3,mean,0,log_depth_resid,0.4148431250642539,AGP only,2000
+C2,3,C2_s3,mean,1,log_ntaxa,0.7994689315284293,pooled (E5 rows),2761
+C2,3,C2_s3,mean,1,log_depth,0.7650366517660843,pooled (E5 rows),2761
+C2,3,C2_s3,mean,1,log_depth_resid,0.7684895970059151,pooled (E5 rows),2761
+C2,3,C2_s3,mean,1,log_ntaxa,0.7822769380374038,AGP only,2000
+C2,3,C2_s3,mean,1,log_depth,0.7211371897940425,AGP only,2000
+C2,3,C2_s3,mean,1,log_depth_resid,0.41650222092066114,AGP only,2000
+C2,3,C2_s3,mean,2,log_ntaxa,0.7992989499681165,pooled (E5 rows),2761
+C2,3,C2_s3,mean,2,log_depth,0.764047213006479,pooled (E5 rows),2761
+C2,3,C2_s3,mean,2,log_depth_resid,0.7655452405820531,pooled (E5 rows),2761
+C2,3,C2_s3,mean,2,log_ntaxa,0.7987719258386596,AGP only,2000
+C2,3,C2_s3,mean,2,log_depth,0.7233933046266368,AGP only,2000
+C2,3,C2_s3,mean,2,log_depth_resid,0.4196494841660307,AGP only,2000
+C2,3,C2_s3,mean,3,log_ntaxa,0.807743550354864,pooled (E5 rows),2761
+C2,3,C2_s3,mean,3,log_depth,0.7618902864406542,pooled (E5 rows),2761
+C2,3,C2_s3,mean,3,log_depth_resid,0.761881882209226,pooled (E5 rows),2761
+C2,3,C2_s3,mean,3,log_ntaxa,0.8030657743276469,AGP only,2000
+C2,3,C2_s3,mean,3,log_depth,0.7205191000602467,AGP only,2000
+C2,3,C2_s3,mean,3,log_depth_resid,0.4165267434548608,AGP only,2000
+C2,3,C2_s3,mean,4,log_ntaxa,0.8113646578072601,pooled (E5 rows),2761
+C2,3,C2_s3,mean,4,log_depth,0.7661360058683631,pooled (E5 rows),2761
+C2,3,C2_s3,mean,4,log_depth_resid,0.765929832585368,pooled (E5 rows),2761
+C2,3,C2_s3,mean,4,log_ntaxa,0.7886660414816102,AGP only,2000
+C2,3,C2_s3,mean,4,log_depth,0.7216599179615912,AGP only,2000
+C2,3,C2_s3,mean,4,log_depth_resid,0.4334798072705797,AGP only,2000
+C2,3,C2_s3,mean,5,log_ntaxa,0.8081456931015184,pooled (E5 rows),2761
+C2,3,C2_s3,mean,5,log_depth,0.7700719967765229,pooled (E5 rows),2761
+C2,3,C2_s3,mean,5,log_depth_resid,0.7733704322666324,pooled (E5 rows),2761
+C2,3,C2_s3,mean,5,log_ntaxa,0.791351119031582,AGP only,2000
+C2,3,C2_s3,mean,5,log_depth,0.7211724572482214,AGP only,2000
+C2,3,C2_s3,mean,5,log_depth_resid,0.42591052611900604,AGP only,2000
+C2,4,C2_s4,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C2,4,C2_s4,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C2,4,C2_s4,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C2,4,C2_s4,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C2,4,C2_s4,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C2,4,C2_s4,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C2,4,C2_s4,cls,1,log_ntaxa,0.796177171888134,pooled (E5 rows),2761
+C2,4,C2_s4,cls,1,log_depth,0.7539323238371666,pooled (E5 rows),2761
+C2,4,C2_s4,cls,1,log_depth_resid,0.733318243578364,pooled (E5 rows),2761
+C2,4,C2_s4,cls,1,log_ntaxa,0.8027464999663889,AGP only,2000
+C2,4,C2_s4,cls,1,log_depth,0.7495275572008249,AGP only,2000
+C2,4,C2_s4,cls,1,log_depth_resid,0.39778425785211785,AGP only,2000
+C2,4,C2_s4,cls,2,log_ntaxa,0.8364289506743369,pooled (E5 rows),2761
+C2,4,C2_s4,cls,2,log_depth,0.7806589916851759,pooled (E5 rows),2761
+C2,4,C2_s4,cls,2,log_depth_resid,0.7583442166998335,pooled (E5 rows),2761
+C2,4,C2_s4,cls,2,log_ntaxa,0.8406212684204537,AGP only,2000
+C2,4,C2_s4,cls,2,log_depth,0.762590261115226,AGP only,2000
+C2,4,C2_s4,cls,2,log_depth_resid,0.4036435463141282,AGP only,2000
+C2,4,C2_s4,cls,3,log_ntaxa,0.8418213250796972,pooled (E5 rows),2761
+C2,4,C2_s4,cls,3,log_depth,0.7867104631200961,pooled (E5 rows),2761
+C2,4,C2_s4,cls,3,log_depth_resid,0.7621670778703541,pooled (E5 rows),2761
+C2,4,C2_s4,cls,3,log_ntaxa,0.845607177379582,AGP only,2000
+C2,4,C2_s4,cls,3,log_depth,0.7653308341529075,AGP only,2000
+C2,4,C2_s4,cls,3,log_depth_resid,0.40072306857934387,AGP only,2000
+C2,4,C2_s4,cls,4,log_ntaxa,0.8491617062714223,pooled (E5 rows),2761
+C2,4,C2_s4,cls,4,log_depth,0.7910621769466886,pooled (E5 rows),2761
+C2,4,C2_s4,cls,4,log_depth_resid,0.7679264160783589,pooled (E5 rows),2761
+C2,4,C2_s4,cls,4,log_ntaxa,0.8581656091259149,AGP only,2000
+C2,4,C2_s4,cls,4,log_depth,0.7660515655686977,AGP only,2000
+C2,4,C2_s4,cls,4,log_depth_resid,0.4095102239238587,AGP only,2000
+C2,4,C2_s4,cls,5,log_ntaxa,0.8529233877040434,pooled (E5 rows),2761
+C2,4,C2_s4,cls,5,log_depth,0.7993476356914316,pooled (E5 rows),2761
+C2,4,C2_s4,cls,5,log_depth_resid,0.7756912038716601,pooled (E5 rows),2761
+C2,4,C2_s4,cls,5,log_ntaxa,0.8623159753874393,AGP only,2000
+C2,4,C2_s4,cls,5,log_depth,0.7748838919770341,AGP only,2000
+C2,4,C2_s4,cls,5,log_depth_resid,0.41145285112043295,AGP only,2000
+C2,4,C2_s4,mean,0,log_ntaxa,0.7823439528769545,pooled (E5 rows),2761
+C2,4,C2_s4,mean,0,log_depth,0.7418019594887586,pooled (E5 rows),2761
+C2,4,C2_s4,mean,0,log_depth_resid,0.7313541524515591,pooled (E5 rows),2761
+C2,4,C2_s4,mean,0,log_ntaxa,0.7819278468826774,AGP only,2000
+C2,4,C2_s4,mean,0,log_depth,0.7211890031368907,AGP only,2000
+C2,4,C2_s4,mean,0,log_depth_resid,0.40427632499497584,AGP only,2000
+C2,4,C2_s4,mean,1,log_ntaxa,0.8079816357620399,pooled (E5 rows),2761
+C2,4,C2_s4,mean,1,log_depth,0.7619319152929599,pooled (E5 rows),2761
+C2,4,C2_s4,mean,1,log_depth_resid,0.7612427916018621,pooled (E5 rows),2761
+C2,4,C2_s4,mean,1,log_ntaxa,0.7928610883982982,AGP only,2000
+C2,4,C2_s4,mean,1,log_depth,0.7277046767872354,AGP only,2000
+C2,4,C2_s4,mean,1,log_depth_resid,0.4171855983624521,AGP only,2000
+C2,4,C2_s4,mean,2,log_ntaxa,0.8228013179462161,pooled (E5 rows),2761
+C2,4,C2_s4,mean,2,log_depth,0.7661548166102513,pooled (E5 rows),2761
+C2,4,C2_s4,mean,2,log_depth_resid,0.7717353490913614,pooled (E5 rows),2761
+C2,4,C2_s4,mean,2,log_ntaxa,0.796727268793424,AGP only,2000
+C2,4,C2_s4,mean,2,log_depth,0.7344079494770543,AGP only,2000
+C2,4,C2_s4,mean,2,log_depth_resid,0.41676645280494595,AGP only,2000
+C2,4,C2_s4,mean,3,log_ntaxa,0.8114050386794757,pooled (E5 rows),2761
+C2,4,C2_s4,mean,3,log_depth,0.7560476188609184,pooled (E5 rows),2761
+C2,4,C2_s4,mean,3,log_depth_resid,0.764293490991278,pooled (E5 rows),2761
+C2,4,C2_s4,mean,3,log_ntaxa,0.8003713286922259,AGP only,2000
+C2,4,C2_s4,mean,3,log_depth,0.7321503860194717,AGP only,2000
+C2,4,C2_s4,mean,3,log_depth_resid,0.41370758389877926,AGP only,2000
+C2,4,C2_s4,mean,4,log_ntaxa,0.808849550213267,pooled (E5 rows),2761
+C2,4,C2_s4,mean,4,log_depth,0.7584451646618907,pooled (E5 rows),2761
+C2,4,C2_s4,mean,4,log_depth_resid,0.7645918079754707,pooled (E5 rows),2761
+C2,4,C2_s4,mean,4,log_ntaxa,0.7982318001890052,AGP only,2000
+C2,4,C2_s4,mean,4,log_depth,0.7301371397383387,AGP only,2000
+C2,4,C2_s4,mean,4,log_depth_resid,0.41348904827430444,AGP only,2000
+C2,4,C2_s4,mean,5,log_ntaxa,0.809997074492278,pooled (E5 rows),2761
+C2,4,C2_s4,mean,5,log_depth,0.7645391233128681,pooled (E5 rows),2761
+C2,4,C2_s4,mean,5,log_depth_resid,0.7772074209584694,pooled (E5 rows),2761
+C2,4,C2_s4,mean,5,log_ntaxa,0.7996345363112731,AGP only,2000
+C2,4,C2_s4,mean,5,log_depth,0.7352418785124849,AGP only,2000
+C2,4,C2_s4,mean,5,log_depth_resid,0.4286341737398396,AGP only,2000
+C3,0,C3_s0,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C3,0,C3_s0,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C3,0,C3_s0,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C3,0,C3_s0,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C3,0,C3_s0,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C3,0,C3_s0,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C3,0,C3_s0,cls,1,log_ntaxa,0.6540210721928611,pooled (E5 rows),2761
+C3,0,C3_s0,cls,1,log_depth,0.6723311428502721,pooled (E5 rows),2761
+C3,0,C3_s0,cls,1,log_depth_resid,0.6859683180876149,pooled (E5 rows),2761
+C3,0,C3_s0,cls,1,log_ntaxa,0.5744776431182407,AGP only,2000
+C3,0,C3_s0,cls,1,log_depth,0.48048027669705606,AGP only,2000
+C3,0,C3_s0,cls,1,log_depth_resid,0.1731512920160653,AGP only,2000
+C3,0,C3_s0,cls,2,log_ntaxa,0.7192463030652134,pooled (E5 rows),2761
+C3,0,C3_s0,cls,2,log_depth,0.7086337606352744,pooled (E5 rows),2761
+C3,0,C3_s0,cls,2,log_depth_resid,0.7227318127168649,pooled (E5 rows),2761
+C3,0,C3_s0,cls,2,log_ntaxa,0.6507289383195035,AGP only,2000
+C3,0,C3_s0,cls,2,log_depth,0.5552809337107876,AGP only,2000
+C3,0,C3_s0,cls,2,log_depth_resid,0.18638784132199104,AGP only,2000
+C3,0,C3_s0,cls,3,log_ntaxa,0.7440572236970937,pooled (E5 rows),2761
+C3,0,C3_s0,cls,3,log_depth,0.716662613402173,pooled (E5 rows),2761
+C3,0,C3_s0,cls,3,log_depth_resid,0.7195472098825937,pooled (E5 rows),2761
+C3,0,C3_s0,cls,3,log_ntaxa,0.6928573536760001,AGP only,2000
+C3,0,C3_s0,cls,3,log_depth,0.6036155251638224,AGP only,2000
+C3,0,C3_s0,cls,3,log_depth_resid,0.2233453546350881,AGP only,2000
+C3,0,C3_s0,cls,4,log_ntaxa,0.7528595343688039,pooled (E5 rows),2761
+C3,0,C3_s0,cls,4,log_depth,0.7301556574563135,pooled (E5 rows),2761
+C3,0,C3_s0,cls,4,log_depth_resid,0.7322058252483301,pooled (E5 rows),2761
+C3,0,C3_s0,cls,4,log_ntaxa,0.6973311847542891,AGP only,2000
+C3,0,C3_s0,cls,4,log_depth,0.5898153011630696,AGP only,2000
+C3,0,C3_s0,cls,4,log_depth_resid,0.20418269302056075,AGP only,2000
+C3,0,C3_s0,cls,5,log_ntaxa,0.7581104187617432,pooled (E5 rows),2761
+C3,0,C3_s0,cls,5,log_depth,0.7240372708653323,pooled (E5 rows),2761
+C3,0,C3_s0,cls,5,log_depth_resid,0.7275793382436742,pooled (E5 rows),2761
+C3,0,C3_s0,cls,5,log_ntaxa,0.709210938812446,AGP only,2000
+C3,0,C3_s0,cls,5,log_depth,0.6063252561171508,AGP only,2000
+C3,0,C3_s0,cls,5,log_depth_resid,0.23023848010869563,AGP only,2000
+C3,0,C3_s0,mean,0,log_ntaxa,0.6469525925473667,pooled (E5 rows),2761
+C3,0,C3_s0,mean,0,log_depth,0.6746863845890411,pooled (E5 rows),2761
+C3,0,C3_s0,mean,0,log_depth_resid,0.6853307321315402,pooled (E5 rows),2761
+C3,0,C3_s0,mean,0,log_ntaxa,0.5778877459133469,AGP only,2000
+C3,0,C3_s0,mean,0,log_depth,0.4879419264792211,AGP only,2000
+C3,0,C3_s0,mean,0,log_depth_resid,0.1833653568591283,AGP only,2000
+C3,0,C3_s0,mean,1,log_ntaxa,0.7278833965082079,pooled (E5 rows),2761
+C3,0,C3_s0,mean,1,log_depth,0.7233849053569891,pooled (E5 rows),2761
+C3,0,C3_s0,mean,1,log_depth_resid,0.7320959571508553,pooled (E5 rows),2761
+C3,0,C3_s0,mean,1,log_ntaxa,0.6608446524591683,AGP only,2000
+C3,0,C3_s0,mean,1,log_depth,0.5831765174629698,AGP only,2000
+C3,0,C3_s0,mean,1,log_depth_resid,0.2048055945929998,AGP only,2000
+C3,0,C3_s0,mean,2,log_ntaxa,0.7203681859933596,pooled (E5 rows),2761
+C3,0,C3_s0,mean,2,log_depth,0.7125477909092939,pooled (E5 rows),2761
+C3,0,C3_s0,mean,2,log_depth_resid,0.728003082349914,pooled (E5 rows),2761
+C3,0,C3_s0,mean,2,log_ntaxa,0.6504800757829947,AGP only,2000
+C3,0,C3_s0,mean,2,log_depth,0.5660652769433634,AGP only,2000
+C3,0,C3_s0,mean,2,log_depth_resid,0.2326591042816056,AGP only,2000
+C3,0,C3_s0,mean,3,log_ntaxa,0.7249728579362236,pooled (E5 rows),2761
+C3,0,C3_s0,mean,3,log_depth,0.7197958305717861,pooled (E5 rows),2761
+C3,0,C3_s0,mean,3,log_depth_resid,0.7362549216393232,pooled (E5 rows),2761
+C3,0,C3_s0,mean,3,log_ntaxa,0.6533512699349491,AGP only,2000
+C3,0,C3_s0,mean,3,log_depth,0.5674224747325802,AGP only,2000
+C3,0,C3_s0,mean,3,log_depth_resid,0.22780669539037618,AGP only,2000
+C3,0,C3_s0,mean,4,log_ntaxa,0.7165657871391534,pooled (E5 rows),2761
+C3,0,C3_s0,mean,4,log_depth,0.7198647804420519,pooled (E5 rows),2761
+C3,0,C3_s0,mean,4,log_depth_resid,0.7400820427265067,pooled (E5 rows),2761
+C3,0,C3_s0,mean,4,log_ntaxa,0.6547999317039114,AGP only,2000
+C3,0,C3_s0,mean,4,log_depth,0.5651538953218499,AGP only,2000
+C3,0,C3_s0,mean,4,log_depth_resid,0.22109455643801018,AGP only,2000
+C3,0,C3_s0,mean,5,log_ntaxa,0.7153995691046008,pooled (E5 rows),2761
+C3,0,C3_s0,mean,5,log_depth,0.7158555131260471,pooled (E5 rows),2761
+C3,0,C3_s0,mean,5,log_depth_resid,0.7413220312448658,pooled (E5 rows),2761
+C3,0,C3_s0,mean,5,log_ntaxa,0.6516937792981433,AGP only,2000
+C3,0,C3_s0,mean,5,log_depth,0.5593092901550138,AGP only,2000
+C3,0,C3_s0,mean,5,log_depth_resid,0.1922462312392127,AGP only,2000
+C3,1,C3_s1,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C3,1,C3_s1,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C3,1,C3_s1,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C3,1,C3_s1,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C3,1,C3_s1,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C3,1,C3_s1,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C3,1,C3_s1,cls,1,log_ntaxa,0.6511565889919829,pooled (E5 rows),2761
+C3,1,C3_s1,cls,1,log_depth,0.6380407409617257,pooled (E5 rows),2761
+C3,1,C3_s1,cls,1,log_depth_resid,0.6484453931639931,pooled (E5 rows),2761
+C3,1,C3_s1,cls,1,log_ntaxa,0.544900588403358,AGP only,2000
+C3,1,C3_s1,cls,1,log_depth,0.4524264104747637,AGP only,2000
+C3,1,C3_s1,cls,1,log_depth_resid,0.2272861866486458,AGP only,2000
+C3,1,C3_s1,cls,2,log_ntaxa,0.7106223586211108,pooled (E5 rows),2761
+C3,1,C3_s1,cls,2,log_depth,0.7039055774055458,pooled (E5 rows),2761
+C3,1,C3_s1,cls,2,log_depth_resid,0.6987881496883448,pooled (E5 rows),2761
+C3,1,C3_s1,cls,2,log_ntaxa,0.6376906873753072,AGP only,2000
+C3,1,C3_s1,cls,2,log_depth,0.5515372784192386,AGP only,2000
+C3,1,C3_s1,cls,2,log_depth_resid,0.23744296149377925,AGP only,2000
+C3,1,C3_s1,cls,3,log_ntaxa,0.7192907604776431,pooled (E5 rows),2761
+C3,1,C3_s1,cls,3,log_depth,0.7064190316073496,pooled (E5 rows),2761
+C3,1,C3_s1,cls,3,log_depth_resid,0.7254862624042848,pooled (E5 rows),2761
+C3,1,C3_s1,cls,3,log_ntaxa,0.6410851664538876,AGP only,2000
+C3,1,C3_s1,cls,3,log_depth,0.5364435810290309,AGP only,2000
+C3,1,C3_s1,cls,3,log_depth_resid,0.227848092696949,AGP only,2000
+C3,1,C3_s1,cls,4,log_ntaxa,0.7391886441392405,pooled (E5 rows),2761
+C3,1,C3_s1,cls,4,log_depth,0.7066903410673548,pooled (E5 rows),2761
+C3,1,C3_s1,cls,4,log_depth_resid,0.7162232244381819,pooled (E5 rows),2761
+C3,1,C3_s1,cls,4,log_ntaxa,0.6850083905809468,AGP only,2000
+C3,1,C3_s1,cls,4,log_depth,0.578275681213409,AGP only,2000
+C3,1,C3_s1,cls,4,log_depth_resid,0.2351230047021125,AGP only,2000
+C3,1,C3_s1,cls,5,log_ntaxa,0.7476838944593991,pooled (E5 rows),2761
+C3,1,C3_s1,cls,5,log_depth,0.7140054742295904,pooled (E5 rows),2761
+C3,1,C3_s1,cls,5,log_depth_resid,0.7220731757778662,pooled (E5 rows),2761
+C3,1,C3_s1,cls,5,log_ntaxa,0.7036165854621335,AGP only,2000
+C3,1,C3_s1,cls,5,log_depth,0.5940912806265021,AGP only,2000
+C3,1,C3_s1,cls,5,log_depth_resid,0.2556127549133408,AGP only,2000
+C3,1,C3_s1,mean,0,log_ntaxa,0.6453255103775419,pooled (E5 rows),2761
+C3,1,C3_s1,mean,0,log_depth,0.6420632865660802,pooled (E5 rows),2761
+C3,1,C3_s1,mean,0,log_depth_resid,0.6514908376595032,pooled (E5 rows),2761
+C3,1,C3_s1,mean,0,log_ntaxa,0.5359730613979065,AGP only,2000
+C3,1,C3_s1,mean,0,log_depth,0.4590592143974157,AGP only,2000
+C3,1,C3_s1,mean,0,log_depth_resid,0.23182152033824485,AGP only,2000
+C3,1,C3_s1,mean,1,log_ntaxa,0.7084414788960534,pooled (E5 rows),2761
+C3,1,C3_s1,mean,1,log_depth,0.7082611713552937,pooled (E5 rows),2761
+C3,1,C3_s1,mean,1,log_depth_resid,0.720786272424228,pooled (E5 rows),2761
+C3,1,C3_s1,mean,1,log_ntaxa,0.6386134490672782,AGP only,2000
+C3,1,C3_s1,mean,1,log_depth,0.5493701653588495,AGP only,2000
+C3,1,C3_s1,mean,1,log_depth_resid,0.24289089089299973,AGP only,2000
+C3,1,C3_s1,mean,2,log_ntaxa,0.6967331333939537,pooled (E5 rows),2761
+C3,1,C3_s1,mean,2,log_depth,0.7039860534089855,pooled (E5 rows),2761
+C3,1,C3_s1,mean,2,log_depth_resid,0.7064998227548017,pooled (E5 rows),2761
+C3,1,C3_s1,mean,2,log_ntaxa,0.6272150414344715,AGP only,2000
+C3,1,C3_s1,mean,2,log_depth,0.5535754036874755,AGP only,2000
+C3,1,C3_s1,mean,2,log_depth_resid,0.2305334579005439,AGP only,2000
+C3,1,C3_s1,mean,3,log_ntaxa,0.70761455331608,pooled (E5 rows),2761
+C3,1,C3_s1,mean,3,log_depth,0.7085494694212716,pooled (E5 rows),2761
+C3,1,C3_s1,mean,3,log_depth_resid,0.7207718207372007,pooled (E5 rows),2761
+C3,1,C3_s1,mean,3,log_ntaxa,0.6293348575886412,AGP only,2000
+C3,1,C3_s1,mean,3,log_depth,0.550143661592062,AGP only,2000
+C3,1,C3_s1,mean,3,log_depth_resid,0.22508812240029186,AGP only,2000
+C3,1,C3_s1,mean,4,log_ntaxa,0.73302760346235,pooled (E5 rows),2761
+C3,1,C3_s1,mean,4,log_depth,0.7251715175834599,pooled (E5 rows),2761
+C3,1,C3_s1,mean,4,log_depth_resid,0.7242304998311064,pooled (E5 rows),2761
+C3,1,C3_s1,mean,4,log_ntaxa,0.6551510525149651,AGP only,2000
+C3,1,C3_s1,mean,4,log_depth,0.5671841169587681,AGP only,2000
+C3,1,C3_s1,mean,4,log_depth_resid,0.22671463053211385,AGP only,2000
+C3,1,C3_s1,mean,5,log_ntaxa,0.7278428285717942,pooled (E5 rows),2761
+C3,1,C3_s1,mean,5,log_depth,0.7211563834148265,pooled (E5 rows),2761
+C3,1,C3_s1,mean,5,log_depth_resid,0.7283555671662263,pooled (E5 rows),2761
+C3,1,C3_s1,mean,5,log_ntaxa,0.635971893981184,AGP only,2000
+C3,1,C3_s1,mean,5,log_depth,0.5454543975006544,AGP only,2000
+C3,1,C3_s1,mean,5,log_depth_resid,0.2292238298783277,AGP only,2000
+C3,2,C3_s2,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C3,2,C3_s2,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C3,2,C3_s2,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C3,2,C3_s2,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C3,2,C3_s2,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C3,2,C3_s2,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C3,2,C3_s2,cls,1,log_ntaxa,0.6114995983622968,pooled (E5 rows),2761
+C3,2,C3_s2,cls,1,log_depth,0.6606782178457926,pooled (E5 rows),2761
+C3,2,C3_s2,cls,1,log_depth_resid,0.6421481611339181,pooled (E5 rows),2761
+C3,2,C3_s2,cls,1,log_ntaxa,0.507823768917312,AGP only,2000
+C3,2,C3_s2,cls,1,log_depth,0.4850257518010762,AGP only,2000
+C3,2,C3_s2,cls,1,log_depth_resid,0.2193144225357541,AGP only,2000
+C3,2,C3_s2,cls,2,log_ntaxa,0.7048768752793503,pooled (E5 rows),2761
+C3,2,C3_s2,cls,2,log_depth,0.6991738934629879,pooled (E5 rows),2761
+C3,2,C3_s2,cls,2,log_depth_resid,0.6773330824434928,pooled (E5 rows),2761
+C3,2,C3_s2,cls,2,log_ntaxa,0.636901283279124,AGP only,2000
+C3,2,C3_s2,cls,2,log_depth,0.5750560886337892,AGP only,2000
+C3,2,C3_s2,cls,2,log_depth_resid,0.2531467639516638,AGP only,2000
+C3,2,C3_s2,cls,3,log_ntaxa,0.7182466332284327,pooled (E5 rows),2761
+C3,2,C3_s2,cls,3,log_depth,0.7194515233209835,pooled (E5 rows),2761
+C3,2,C3_s2,cls,3,log_depth_resid,0.7091158885744605,pooled (E5 rows),2761
+C3,2,C3_s2,cls,3,log_ntaxa,0.6615170819843241,AGP only,2000
+C3,2,C3_s2,cls,3,log_depth,0.5986023718734204,AGP only,2000
+C3,2,C3_s2,cls,3,log_depth_resid,0.2672360959289256,AGP only,2000
+C3,2,C3_s2,cls,4,log_ntaxa,0.7336868436004148,pooled (E5 rows),2761
+C3,2,C3_s2,cls,4,log_depth,0.7107403740727809,pooled (E5 rows),2761
+C3,2,C3_s2,cls,4,log_depth_resid,0.7150536965334588,pooled (E5 rows),2761
+C3,2,C3_s2,cls,4,log_ntaxa,0.6811253176628285,AGP only,2000
+C3,2,C3_s2,cls,4,log_depth,0.5908451905347045,AGP only,2000
+C3,2,C3_s2,cls,4,log_depth_resid,0.27418887392902114,AGP only,2000
+C3,2,C3_s2,cls,5,log_ntaxa,0.7544595269818294,pooled (E5 rows),2761
+C3,2,C3_s2,cls,5,log_depth,0.7228015589401133,pooled (E5 rows),2761
+C3,2,C3_s2,cls,5,log_depth_resid,0.7244021463275594,pooled (E5 rows),2761
+C3,2,C3_s2,cls,5,log_ntaxa,0.7119435526601776,AGP only,2000
+C3,2,C3_s2,cls,5,log_depth,0.611210262639543,AGP only,2000
+C3,2,C3_s2,cls,5,log_depth_resid,0.2586015777929346,AGP only,2000
+C3,2,C3_s2,mean,0,log_ntaxa,0.595444993153366,pooled (E5 rows),2761
+C3,2,C3_s2,mean,0,log_depth,0.6603572402003406,pooled (E5 rows),2761
+C3,2,C3_s2,mean,0,log_depth_resid,0.6449368606494781,pooled (E5 rows),2761
+C3,2,C3_s2,mean,0,log_ntaxa,0.5072654027377214,AGP only,2000
+C3,2,C3_s2,mean,0,log_depth,0.4855492274990775,AGP only,2000
+C3,2,C3_s2,mean,0,log_depth_resid,0.22256411586966354,AGP only,2000
+C3,2,C3_s2,mean,1,log_ntaxa,0.7024994679921879,pooled (E5 rows),2761
+C3,2,C3_s2,mean,1,log_depth,0.7211228245878628,pooled (E5 rows),2761
+C3,2,C3_s2,mean,1,log_depth_resid,0.7031634027538549,pooled (E5 rows),2761
+C3,2,C3_s2,mean,1,log_ntaxa,0.6626415558046944,AGP only,2000
+C3,2,C3_s2,mean,1,log_depth,0.57368526186683,AGP only,2000
+C3,2,C3_s2,mean,1,log_depth_resid,0.24485000667840948,AGP only,2000
+C3,2,C3_s2,mean,2,log_ntaxa,0.6824410500051996,pooled (E5 rows),2761
+C3,2,C3_s2,mean,2,log_depth,0.7249301118984531,pooled (E5 rows),2761
+C3,2,C3_s2,mean,2,log_depth_resid,0.7072729040365802,pooled (E5 rows),2761
+C3,2,C3_s2,mean,2,log_ntaxa,0.6486262037160935,AGP only,2000
+C3,2,C3_s2,mean,2,log_depth,0.5695254057246176,AGP only,2000
+C3,2,C3_s2,mean,2,log_depth_resid,0.2442662708899989,AGP only,2000
+C3,2,C3_s2,mean,3,log_ntaxa,0.6956682440666209,pooled (E5 rows),2761
+C3,2,C3_s2,mean,3,log_depth,0.7246927224703741,pooled (E5 rows),2761
+C3,2,C3_s2,mean,3,log_depth_resid,0.7138269416859208,pooled (E5 rows),2761
+C3,2,C3_s2,mean,3,log_ntaxa,0.6483966589490623,AGP only,2000
+C3,2,C3_s2,mean,3,log_depth,0.5737077952872929,AGP only,2000
+C3,2,C3_s2,mean,3,log_depth_resid,0.2473665484558576,AGP only,2000
+C3,2,C3_s2,mean,4,log_ntaxa,0.7027138403372634,pooled (E5 rows),2761
+C3,2,C3_s2,mean,4,log_depth,0.7098090547843107,pooled (E5 rows),2761
+C3,2,C3_s2,mean,4,log_depth_resid,0.7075465549185326,pooled (E5 rows),2761
+C3,2,C3_s2,mean,4,log_ntaxa,0.6369596644401526,AGP only,2000
+C3,2,C3_s2,mean,4,log_depth,0.5651394036058947,AGP only,2000
+C3,2,C3_s2,mean,4,log_depth_resid,0.267999345159989,AGP only,2000
+C3,2,C3_s2,mean,5,log_ntaxa,0.6995845329039267,pooled (E5 rows),2761
+C3,2,C3_s2,mean,5,log_depth,0.7130589954775384,pooled (E5 rows),2761
+C3,2,C3_s2,mean,5,log_depth_resid,0.7149396513734627,pooled (E5 rows),2761
+C3,2,C3_s2,mean,5,log_ntaxa,0.6483693528354202,AGP only,2000
+C3,2,C3_s2,mean,5,log_depth,0.5746525805132314,AGP only,2000
+C3,2,C3_s2,mean,5,log_depth_resid,0.24588117485709451,AGP only,2000
+C3,3,C3_s3,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C3,3,C3_s3,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C3,3,C3_s3,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C3,3,C3_s3,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C3,3,C3_s3,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C3,3,C3_s3,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C3,3,C3_s3,cls,1,log_ntaxa,0.6417522768051585,pooled (E5 rows),2761
+C3,3,C3_s3,cls,1,log_depth,0.6411410718070412,pooled (E5 rows),2761
+C3,3,C3_s3,cls,1,log_depth_resid,0.6475377885193649,pooled (E5 rows),2761
+C3,3,C3_s3,cls,1,log_ntaxa,0.5255809677378821,AGP only,2000
+C3,3,C3_s3,cls,1,log_depth,0.4513028365103987,AGP only,2000
+C3,3,C3_s3,cls,1,log_depth_resid,0.2251689481217333,AGP only,2000
+C3,3,C3_s3,cls,2,log_ntaxa,0.7291649452253998,pooled (E5 rows),2761
+C3,3,C3_s3,cls,2,log_depth,0.6775179479756716,pooled (E5 rows),2761
+C3,3,C3_s3,cls,2,log_depth_resid,0.6982915508605596,pooled (E5 rows),2761
+C3,3,C3_s3,cls,2,log_ntaxa,0.6474741314916248,AGP only,2000
+C3,3,C3_s3,cls,2,log_depth,0.5449978932137297,AGP only,2000
+C3,3,C3_s3,cls,2,log_depth_resid,0.22438643671695982,AGP only,2000
+C3,3,C3_s3,cls,3,log_ntaxa,0.7488889686735476,pooled (E5 rows),2761
+C3,3,C3_s3,cls,3,log_depth,0.6923552578331588,pooled (E5 rows),2761
+C3,3,C3_s3,cls,3,log_depth_resid,0.7177203743241339,pooled (E5 rows),2761
+C3,3,C3_s3,cls,3,log_ntaxa,0.6838650417218028,AGP only,2000
+C3,3,C3_s3,cls,3,log_depth,0.5722080956914776,AGP only,2000
+C3,3,C3_s3,cls,3,log_depth_resid,0.22242042475604906,AGP only,2000
+C3,3,C3_s3,cls,4,log_ntaxa,0.7408544665148435,pooled (E5 rows),2761
+C3,3,C3_s3,cls,4,log_depth,0.6919940862893478,pooled (E5 rows),2761
+C3,3,C3_s3,cls,4,log_depth_resid,0.7080491941775757,pooled (E5 rows),2761
+C3,3,C3_s3,cls,4,log_ntaxa,0.6932247101834611,AGP only,2000
+C3,3,C3_s3,cls,4,log_depth,0.5928653588471893,AGP only,2000
+C3,3,C3_s3,cls,4,log_depth_resid,0.26370978882277457,AGP only,2000
+C3,3,C3_s3,cls,5,log_ntaxa,0.7546275954965134,pooled (E5 rows),2761
+C3,3,C3_s3,cls,5,log_depth,0.7025977586301497,pooled (E5 rows),2761
+C3,3,C3_s3,cls,5,log_depth_resid,0.7235867122464705,pooled (E5 rows),2761
+C3,3,C3_s3,cls,5,log_ntaxa,0.7130134022895895,AGP only,2000
+C3,3,C3_s3,cls,5,log_depth,0.5985734846439257,AGP only,2000
+C3,3,C3_s3,cls,5,log_depth_resid,0.2610782560544722,AGP only,2000
+C3,3,C3_s3,mean,0,log_ntaxa,0.6399048799272199,pooled (E5 rows),2761
+C3,3,C3_s3,mean,0,log_depth,0.6425864811896644,pooled (E5 rows),2761
+C3,3,C3_s3,mean,0,log_depth_resid,0.6470836493493632,pooled (E5 rows),2761
+C3,3,C3_s3,mean,0,log_ntaxa,0.5278763866258528,AGP only,2000
+C3,3,C3_s3,mean,0,log_depth,0.4537720181091244,AGP only,2000
+C3,3,C3_s3,mean,0,log_depth_resid,0.22347955553052873,AGP only,2000
+C3,3,C3_s3,mean,1,log_ntaxa,0.7230629081732247,pooled (E5 rows),2761
+C3,3,C3_s3,mean,1,log_depth,0.7102108107858932,pooled (E5 rows),2761
+C3,3,C3_s3,mean,1,log_depth_resid,0.7191110236740508,pooled (E5 rows),2761
+C3,3,C3_s3,mean,1,log_ntaxa,0.6412559959426478,AGP only,2000
+C3,3,C3_s3,mean,1,log_depth,0.5468987085241159,AGP only,2000
+C3,3,C3_s3,mean,1,log_depth_resid,0.2388488396863234,AGP only,2000
+C3,3,C3_s3,mean,2,log_ntaxa,0.7372953536229438,pooled (E5 rows),2761
+C3,3,C3_s3,mean,2,log_depth,0.7084144388317789,pooled (E5 rows),2761
+C3,3,C3_s3,mean,2,log_depth_resid,0.7200783668213466,pooled (E5 rows),2761
+C3,3,C3_s3,mean,2,log_ntaxa,0.6639916051107625,AGP only,2000
+C3,3,C3_s3,mean,2,log_depth,0.5727846398943356,AGP only,2000
+C3,3,C3_s3,mean,2,log_depth_resid,0.2629034778509463,AGP only,2000
+C3,3,C3_s3,mean,3,log_ntaxa,0.7340304754348154,pooled (E5 rows),2761
+C3,3,C3_s3,mean,3,log_depth,0.7124835666573535,pooled (E5 rows),2761
+C3,3,C3_s3,mean,3,log_depth_resid,0.7248170132678414,pooled (E5 rows),2761
+C3,3,C3_s3,mean,3,log_ntaxa,0.6437418270074631,AGP only,2000
+C3,3,C3_s3,mean,3,log_depth,0.5453335786767862,AGP only,2000
+C3,3,C3_s3,mean,3,log_depth_resid,0.23311765901933348,AGP only,2000
+C3,3,C3_s3,mean,4,log_ntaxa,0.7393207511508464,pooled (E5 rows),2761
+C3,3,C3_s3,mean,4,log_depth,0.7202612325748439,pooled (E5 rows),2761
+C3,3,C3_s3,mean,4,log_depth_resid,0.7340812359336223,pooled (E5 rows),2761
+C3,3,C3_s3,mean,4,log_ntaxa,0.647623443385119,AGP only,2000
+C3,3,C3_s3,mean,4,log_depth,0.5601179963309384,AGP only,2000
+C3,3,C3_s3,mean,4,log_depth_resid,0.22404110671919658,AGP only,2000
+C3,3,C3_s3,mean,5,log_ntaxa,0.7423316501378939,pooled (E5 rows),2761
+C3,3,C3_s3,mean,5,log_depth,0.7242048700871994,pooled (E5 rows),2761
+C3,3,C3_s3,mean,5,log_depth_resid,0.7356736414479602,pooled (E5 rows),2761
+C3,3,C3_s3,mean,5,log_ntaxa,0.6474845572555947,AGP only,2000
+C3,3,C3_s3,mean,5,log_depth,0.5613068904281161,AGP only,2000
+C3,3,C3_s3,mean,5,log_depth_resid,0.23900699201551587,AGP only,2000
+C3,4,C3_s4,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C3,4,C3_s4,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C3,4,C3_s4,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C3,4,C3_s4,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C3,4,C3_s4,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C3,4,C3_s4,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C3,4,C3_s4,cls,1,log_ntaxa,0.6190768022098199,pooled (E5 rows),2761
+C3,4,C3_s4,cls,1,log_depth,0.6747264219672398,pooled (E5 rows),2761
+C3,4,C3_s4,cls,1,log_depth_resid,0.6638962345744399,pooled (E5 rows),2761
+C3,4,C3_s4,cls,1,log_ntaxa,0.5469825611775297,AGP only,2000
+C3,4,C3_s4,cls,1,log_depth,0.48004031457236207,AGP only,2000
+C3,4,C3_s4,cls,1,log_depth_resid,0.19424365239668914,AGP only,2000
+C3,4,C3_s4,cls,2,log_ntaxa,0.7102630550432911,pooled (E5 rows),2761
+C3,4,C3_s4,cls,2,log_depth,0.7049475107180585,pooled (E5 rows),2761
+C3,4,C3_s4,cls,2,log_depth_resid,0.7134035641731996,pooled (E5 rows),2761
+C3,4,C3_s4,cls,2,log_ntaxa,0.6383218655072,AGP only,2000
+C3,4,C3_s4,cls,2,log_depth,0.5392286469829929,AGP only,2000
+C3,4,C3_s4,cls,2,log_depth_resid,0.2015750405937829,AGP only,2000
+C3,4,C3_s4,cls,3,log_ntaxa,0.7547906526394736,pooled (E5 rows),2761
+C3,4,C3_s4,cls,3,log_depth,0.7408058354085509,pooled (E5 rows),2761
+C3,4,C3_s4,cls,3,log_depth_resid,0.7310519255041893,pooled (E5 rows),2761
+C3,4,C3_s4,cls,3,log_ntaxa,0.6953242221714745,AGP only,2000
+C3,4,C3_s4,cls,3,log_depth,0.5896912761997724,AGP only,2000
+C3,4,C3_s4,cls,3,log_depth_resid,0.21538468110392808,AGP only,2000
+C3,4,C3_s4,cls,4,log_ntaxa,0.7523791844661121,pooled (E5 rows),2761
+C3,4,C3_s4,cls,4,log_depth,0.7226521406312862,pooled (E5 rows),2761
+C3,4,C3_s4,cls,4,log_depth_resid,0.7250536238989854,pooled (E5 rows),2761
+C3,4,C3_s4,cls,4,log_ntaxa,0.7109722919017917,AGP only,2000
+C3,4,C3_s4,cls,4,log_depth,0.6047703228703168,AGP only,2000
+C3,4,C3_s4,cls,4,log_depth_resid,0.2295382958869255,AGP only,2000
+C3,4,C3_s4,cls,5,log_ntaxa,0.7578697256914495,pooled (E5 rows),2761
+C3,4,C3_s4,cls,5,log_depth,0.7295645612142019,pooled (E5 rows),2761
+C3,4,C3_s4,cls,5,log_depth_resid,0.7339108026591183,pooled (E5 rows),2761
+C3,4,C3_s4,cls,5,log_ntaxa,0.7097587137794685,AGP only,2000
+C3,4,C3_s4,cls,5,log_depth,0.5956614764498026,AGP only,2000
+C3,4,C3_s4,cls,5,log_depth_resid,0.22948772220266594,AGP only,2000
+C3,4,C3_s4,mean,0,log_ntaxa,0.6169118466070895,pooled (E5 rows),2761
+C3,4,C3_s4,mean,0,log_depth,0.6798810297238479,pooled (E5 rows),2761
+C3,4,C3_s4,mean,0,log_depth_resid,0.6643069076914291,pooled (E5 rows),2761
+C3,4,C3_s4,mean,0,log_ntaxa,0.5507324764209132,AGP only,2000
+C3,4,C3_s4,mean,0,log_depth,0.4880659909681859,AGP only,2000
+C3,4,C3_s4,mean,0,log_depth_resid,0.20213292794626833,AGP only,2000
+C3,4,C3_s4,mean,1,log_ntaxa,0.7265715447605705,pooled (E5 rows),2761
+C3,4,C3_s4,mean,1,log_depth,0.727950492400686,pooled (E5 rows),2761
+C3,4,C3_s4,mean,1,log_depth_resid,0.7242970954539162,pooled (E5 rows),2761
+C3,4,C3_s4,mean,1,log_ntaxa,0.6902900801959104,AGP only,2000
+C3,4,C3_s4,mean,1,log_depth,0.601385654353321,AGP only,2000
+C3,4,C3_s4,mean,1,log_depth_resid,0.23156343112801644,AGP only,2000
+C3,4,C3_s4,mean,2,log_ntaxa,0.7164665475467269,pooled (E5 rows),2761
+C3,4,C3_s4,mean,2,log_depth,0.7211506352586725,pooled (E5 rows),2761
+C3,4,C3_s4,mean,2,log_depth_resid,0.7110816738259677,pooled (E5 rows),2761
+C3,4,C3_s4,mean,2,log_ntaxa,0.6789617840855573,AGP only,2000
+C3,4,C3_s4,mean,2,log_depth,0.593289881861141,AGP only,2000
+C3,4,C3_s4,mean,2,log_depth_resid,0.22598656041368495,AGP only,2000
+C3,4,C3_s4,mean,3,log_ntaxa,0.7065246042655471,pooled (E5 rows),2761
+C3,4,C3_s4,mean,3,log_depth,0.7356341301823012,pooled (E5 rows),2761
+C3,4,C3_s4,mean,3,log_depth_resid,0.7134032826036225,pooled (E5 rows),2761
+C3,4,C3_s4,mean,3,log_ntaxa,0.6625604536184655,AGP only,2000
+C3,4,C3_s4,mean,3,log_depth,0.5928035753742236,AGP only,2000
+C3,4,C3_s4,mean,3,log_depth_resid,0.23137385131001395,AGP only,2000
+C3,4,C3_s4,mean,4,log_ntaxa,0.7048651516565723,pooled (E5 rows),2761
+C3,4,C3_s4,mean,4,log_depth,0.7283840489244087,pooled (E5 rows),2761
+C3,4,C3_s4,mean,4,log_depth_resid,0.714063338021183,pooled (E5 rows),2761
+C3,4,C3_s4,mean,4,log_ntaxa,0.6572630269102978,AGP only,2000
+C3,4,C3_s4,mean,4,log_depth,0.5823863654147796,AGP only,2000
+C3,4,C3_s4,mean,4,log_depth_resid,0.24017291888694423,AGP only,2000
+C3,4,C3_s4,mean,5,log_ntaxa,0.7072534982381133,pooled (E5 rows),2761
+C3,4,C3_s4,mean,5,log_depth,0.7181839176192399,pooled (E5 rows),2761
+C3,4,C3_s4,mean,5,log_depth_resid,0.7185566624039306,pooled (E5 rows),2761
+C3,4,C3_s4,mean,5,log_ntaxa,0.650431708861371,AGP only,2000
+C3,4,C3_s4,mean,5,log_depth,0.5747095006632457,AGP only,2000
+C3,4,C3_s4,mean,5,log_depth_resid,0.23778225832368144,AGP only,2000
+C4,0,C4_s0,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C4,0,C4_s0,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C4,0,C4_s0,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C4,0,C4_s0,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C4,0,C4_s0,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C4,0,C4_s0,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C4,0,C4_s0,cls,1,log_ntaxa,0.635020554631821,pooled (E5 rows),2761
+C4,0,C4_s0,cls,1,log_depth,0.6255755266753069,pooled (E5 rows),2761
+C4,0,C4_s0,cls,1,log_depth_resid,0.6463855715328268,pooled (E5 rows),2761
+C4,0,C4_s0,cls,1,log_ntaxa,0.5443665042682574,AGP only,2000
+C4,0,C4_s0,cls,1,log_depth,0.4671298067810178,AGP only,2000
+C4,0,C4_s0,cls,1,log_depth_resid,0.1724141638551253,AGP only,2000
+C4,0,C4_s0,cls,2,log_ntaxa,0.7067164051116144,pooled (E5 rows),2761
+C4,0,C4_s0,cls,2,log_depth,0.6710661404282963,pooled (E5 rows),2761
+C4,0,C4_s0,cls,2,log_depth_resid,0.6807387532689353,pooled (E5 rows),2761
+C4,0,C4_s0,cls,2,log_ntaxa,0.6506216922470516,AGP only,2000
+C4,0,C4_s0,cls,2,log_depth,0.5757071229300192,AGP only,2000
+C4,0,C4_s0,cls,2,log_depth_resid,0.19617847457035265,AGP only,2000
+C4,0,C4_s0,cls,3,log_ntaxa,0.725136736502989,pooled (E5 rows),2761
+C4,0,C4_s0,cls,3,log_depth,0.6892024425933373,pooled (E5 rows),2761
+C4,0,C4_s0,cls,3,log_depth_resid,0.69214333898682,pooled (E5 rows),2761
+C4,0,C4_s0,cls,3,log_ntaxa,0.6822821467530625,AGP only,2000
+C4,0,C4_s0,cls,3,log_depth,0.5894604395775349,AGP only,2000
+C4,0,C4_s0,cls,3,log_depth_resid,0.2000072915064754,AGP only,2000
+C4,0,C4_s0,cls,4,log_ntaxa,0.7427907037671779,pooled (E5 rows),2761
+C4,0,C4_s0,cls,4,log_depth,0.7084013672274578,pooled (E5 rows),2761
+C4,0,C4_s0,cls,4,log_depth_resid,0.7129250707764498,pooled (E5 rows),2761
+C4,0,C4_s0,cls,4,log_ntaxa,0.6838125068443291,AGP only,2000
+C4,0,C4_s0,cls,4,log_depth,0.585855241385979,AGP only,2000
+C4,0,C4_s0,cls,4,log_depth_resid,0.2094258977580004,AGP only,2000
+C4,0,C4_s0,cls,5,log_ntaxa,0.7520478780549137,pooled (E5 rows),2761
+C4,0,C4_s0,cls,5,log_depth,0.6949572461345177,pooled (E5 rows),2761
+C4,0,C4_s0,cls,5,log_depth_resid,0.7078571574320296,pooled (E5 rows),2761
+C4,0,C4_s0,cls,5,log_ntaxa,0.6895055222814866,AGP only,2000
+C4,0,C4_s0,cls,5,log_depth,0.5792265113566597,AGP only,2000
+C4,0,C4_s0,cls,5,log_depth_resid,0.2119094908879159,AGP only,2000
+C4,0,C4_s0,mean,0,log_ntaxa,0.6228999205255787,pooled (E5 rows),2761
+C4,0,C4_s0,mean,0,log_depth,0.6315549818824058,pooled (E5 rows),2761
+C4,0,C4_s0,mean,0,log_depth_resid,0.648849172119543,pooled (E5 rows),2761
+C4,0,C4_s0,mean,0,log_ntaxa,0.5415630006313917,AGP only,2000
+C4,0,C4_s0,mean,0,log_depth,0.47002650953646635,AGP only,2000
+C4,0,C4_s0,mean,0,log_depth_resid,0.18273835015856374,AGP only,2000
+C4,0,C4_s0,mean,1,log_ntaxa,0.6795822591529135,pooled (E5 rows),2761
+C4,0,C4_s0,mean,1,log_depth,0.7142027089426202,pooled (E5 rows),2761
+C4,0,C4_s0,mean,1,log_depth_resid,0.7327599477697487,pooled (E5 rows),2761
+C4,0,C4_s0,mean,1,log_ntaxa,0.6226612966479144,AGP only,2000
+C4,0,C4_s0,mean,1,log_depth,0.5615806965435677,AGP only,2000
+C4,0,C4_s0,mean,1,log_depth_resid,0.21727669734582467,AGP only,2000
+C4,0,C4_s0,mean,2,log_ntaxa,0.6904728654030737,pooled (E5 rows),2761
+C4,0,C4_s0,mean,2,log_depth,0.703679810640375,pooled (E5 rows),2761
+C4,0,C4_s0,mean,2,log_depth_resid,0.7120259658684625,pooled (E5 rows),2761
+C4,0,C4_s0,mean,2,log_ntaxa,0.6221398938247986,AGP only,2000
+C4,0,C4_s0,mean,2,log_depth,0.5616436425726041,AGP only,2000
+C4,0,C4_s0,mean,2,log_depth_resid,0.1930659703452956,AGP only,2000
+C4,0,C4_s0,mean,3,log_ntaxa,0.6872978475490388,pooled (E5 rows),2761
+C4,0,C4_s0,mean,3,log_depth,0.7076718476234151,pooled (E5 rows),2761
+C4,0,C4_s0,mean,3,log_depth_resid,0.7192330138617166,pooled (E5 rows),2761
+C4,0,C4_s0,mean,3,log_ntaxa,0.6153064783727773,AGP only,2000
+C4,0,C4_s0,mean,3,log_depth,0.5528963121089836,AGP only,2000
+C4,0,C4_s0,mean,3,log_depth_resid,0.18318143186626146,AGP only,2000
+C4,0,C4_s0,mean,4,log_ntaxa,0.6791122316350833,pooled (E5 rows),2761
+C4,0,C4_s0,mean,4,log_depth,0.7137935754018774,pooled (E5 rows),2761
+C4,0,C4_s0,mean,4,log_depth_resid,0.7302276983065561,pooled (E5 rows),2761
+C4,0,C4_s0,mean,4,log_ntaxa,0.6213334838792074,AGP only,2000
+C4,0,C4_s0,mean,4,log_depth,0.5504827065290148,AGP only,2000
+C4,0,C4_s0,mean,4,log_depth_resid,0.20347522476617058,AGP only,2000
+C4,0,C4_s0,mean,5,log_ntaxa,0.6635430960872971,pooled (E5 rows),2761
+C4,0,C4_s0,mean,5,log_depth,0.7049744221884772,pooled (E5 rows),2761
+C4,0,C4_s0,mean,5,log_depth_resid,0.7231805751133479,pooled (E5 rows),2761
+C4,0,C4_s0,mean,5,log_ntaxa,0.6103007353617532,AGP only,2000
+C4,0,C4_s0,mean,5,log_depth,0.545884212599199,AGP only,2000
+C4,0,C4_s0,mean,5,log_depth_resid,0.23268677627156667,AGP only,2000
+C4,1,C4_s1,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C4,1,C4_s1,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C4,1,C4_s1,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C4,1,C4_s1,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C4,1,C4_s1,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C4,1,C4_s1,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C4,1,C4_s1,cls,1,log_ntaxa,0.6603712112454682,pooled (E5 rows),2761
+C4,1,C4_s1,cls,1,log_depth,0.6527175182759528,pooled (E5 rows),2761
+C4,1,C4_s1,cls,1,log_depth_resid,0.636825533143352,pooled (E5 rows),2761
+C4,1,C4_s1,cls,1,log_ntaxa,0.5828868565096361,AGP only,2000
+C4,1,C4_s1,cls,1,log_depth,0.5170610331339794,AGP only,2000
+C4,1,C4_s1,cls,1,log_depth_resid,0.18509428562767363,AGP only,2000
+C4,1,C4_s1,cls,2,log_ntaxa,0.728514218239412,pooled (E5 rows),2761
+C4,1,C4_s1,cls,2,log_depth,0.7071476247088075,pooled (E5 rows),2761
+C4,1,C4_s1,cls,2,log_depth_resid,0.6991218194934007,pooled (E5 rows),2761
+C4,1,C4_s1,cls,2,log_ntaxa,0.6565867596960492,AGP only,2000
+C4,1,C4_s1,cls,2,log_depth,0.5679360583911203,AGP only,2000
+C4,1,C4_s1,cls,2,log_depth_resid,0.19616269312040452,AGP only,2000
+C4,1,C4_s1,cls,3,log_ntaxa,0.7433791552836592,pooled (E5 rows),2761
+C4,1,C4_s1,cls,3,log_depth,0.7106095178372257,pooled (E5 rows),2761
+C4,1,C4_s1,cls,3,log_depth_resid,0.7019236578260923,pooled (E5 rows),2761
+C4,1,C4_s1,cls,3,log_ntaxa,0.680374508946523,AGP only,2000
+C4,1,C4_s1,cls,3,log_depth,0.5899402505229665,AGP only,2000
+C4,1,C4_s1,cls,3,log_depth_resid,0.23126455599824286,AGP only,2000
+C4,1,C4_s1,cls,4,log_ntaxa,0.7620242742461182,pooled (E5 rows),2761
+C4,1,C4_s1,cls,4,log_depth,0.7061543643687342,pooled (E5 rows),2761
+C4,1,C4_s1,cls,4,log_depth_resid,0.7014431048098184,pooled (E5 rows),2761
+C4,1,C4_s1,cls,4,log_ntaxa,0.7043744628010005,AGP only,2000
+C4,1,C4_s1,cls,4,log_depth,0.6147635373114655,AGP only,2000
+C4,1,C4_s1,cls,4,log_depth_resid,0.23211336335241847,AGP only,2000
+C4,1,C4_s1,cls,5,log_ntaxa,0.7628488791240814,pooled (E5 rows),2761
+C4,1,C4_s1,cls,5,log_depth,0.7166762363377639,pooled (E5 rows),2761
+C4,1,C4_s1,cls,5,log_depth_resid,0.7094507398671065,pooled (E5 rows),2761
+C4,1,C4_s1,cls,5,log_ntaxa,0.7097687072180877,AGP only,2000
+C4,1,C4_s1,cls,5,log_depth,0.6075586411817782,AGP only,2000
+C4,1,C4_s1,cls,5,log_depth_resid,0.23304536365135586,AGP only,2000
+C4,1,C4_s1,mean,0,log_ntaxa,0.6433515859238447,pooled (E5 rows),2761
+C4,1,C4_s1,mean,0,log_depth,0.6526442974936973,pooled (E5 rows),2761
+C4,1,C4_s1,mean,0,log_depth_resid,0.6378169859038387,pooled (E5 rows),2761
+C4,1,C4_s1,mean,0,log_ntaxa,0.5760321650638112,AGP only,2000
+C4,1,C4_s1,mean,0,log_depth,0.5174912889120298,AGP only,2000
+C4,1,C4_s1,mean,0,log_depth_resid,0.19570057844810332,AGP only,2000
+C4,1,C4_s1,mean,1,log_ntaxa,0.7187959060556077,pooled (E5 rows),2761
+C4,1,C4_s1,mean,1,log_depth,0.7129384704133798,pooled (E5 rows),2761
+C4,1,C4_s1,mean,1,log_depth_resid,0.7116772490573158,pooled (E5 rows),2761
+C4,1,C4_s1,mean,1,log_ntaxa,0.6571603170092697,AGP only,2000
+C4,1,C4_s1,mean,1,log_depth,0.5899420344914148,AGP only,2000
+C4,1,C4_s1,mean,1,log_depth_resid,0.21233112046718627,AGP only,2000
+C4,1,C4_s1,mean,2,log_ntaxa,0.7085245815368382,pooled (E5 rows),2761
+C4,1,C4_s1,mean,2,log_depth,0.705478087955789,pooled (E5 rows),2761
+C4,1,C4_s1,mean,2,log_depth_resid,0.7004472332392704,pooled (E5 rows),2761
+C4,1,C4_s1,mean,2,log_ntaxa,0.6346133128046246,AGP only,2000
+C4,1,C4_s1,mean,2,log_depth,0.5724422574560909,AGP only,2000
+C4,1,C4_s1,mean,2,log_depth_resid,0.24611414674215376,AGP only,2000
+C4,1,C4_s1,mean,3,log_ntaxa,0.7184550720687225,pooled (E5 rows),2761
+C4,1,C4_s1,mean,3,log_depth,0.7027918509017103,pooled (E5 rows),2761
+C4,1,C4_s1,mean,3,log_depth_resid,0.7014852077960929,pooled (E5 rows),2761
+C4,1,C4_s1,mean,3,log_ntaxa,0.6457004181663712,AGP only,2000
+C4,1,C4_s1,mean,3,log_depth,0.5713221008483961,AGP only,2000
+C4,1,C4_s1,mean,3,log_depth_resid,0.23430815872809357,AGP only,2000
+C4,1,C4_s1,mean,4,log_ntaxa,0.7151705679706473,pooled (E5 rows),2761
+C4,1,C4_s1,mean,4,log_depth,0.7094671836049457,pooled (E5 rows),2761
+C4,1,C4_s1,mean,4,log_depth_resid,0.7104192639615091,pooled (E5 rows),2761
+C4,1,C4_s1,mean,4,log_ntaxa,0.6518067460147131,AGP only,2000
+C4,1,C4_s1,mean,4,log_depth,0.5775504151365904,AGP only,2000
+C4,1,C4_s1,mean,4,log_depth_resid,0.23751835846009656,AGP only,2000
+C4,1,C4_s1,mean,5,log_ntaxa,0.7330644807088521,pooled (E5 rows),2761
+C4,1,C4_s1,mean,5,log_depth,0.707164591017062,pooled (E5 rows),2761
+C4,1,C4_s1,mean,5,log_depth_resid,0.7011553077139936,pooled (E5 rows),2761
+C4,1,C4_s1,mean,5,log_ntaxa,0.6617513920608571,AGP only,2000
+C4,1,C4_s1,mean,5,log_depth,0.5871741908835452,AGP only,2000
+C4,1,C4_s1,mean,5,log_depth_resid,0.23422538066124207,AGP only,2000
+C4,2,C4_s2,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C4,2,C4_s2,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C4,2,C4_s2,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C4,2,C4_s2,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C4,2,C4_s2,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C4,2,C4_s2,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C4,2,C4_s2,cls,1,log_ntaxa,0.6205294451068927,pooled (E5 rows),2761
+C4,2,C4_s2,cls,1,log_depth,0.6840207522416751,pooled (E5 rows),2761
+C4,2,C4_s2,cls,1,log_depth_resid,0.6796818631258256,pooled (E5 rows),2761
+C4,2,C4_s2,cls,1,log_ntaxa,0.528736661624645,AGP only,2000
+C4,2,C4_s2,cls,1,log_depth,0.4913405513495544,AGP only,2000
+C4,2,C4_s2,cls,1,log_depth_resid,0.20848993501388957,AGP only,2000
+C4,2,C4_s2,cls,2,log_ntaxa,0.6897446797636719,pooled (E5 rows),2761
+C4,2,C4_s2,cls,2,log_depth,0.7084610565304571,pooled (E5 rows),2761
+C4,2,C4_s2,cls,2,log_depth_resid,0.7183512356013766,pooled (E5 rows),2761
+C4,2,C4_s2,cls,2,log_ntaxa,0.6136337009421832,AGP only,2000
+C4,2,C4_s2,cls,2,log_depth,0.5559515608914972,AGP only,2000
+C4,2,C4_s2,cls,2,log_depth_resid,0.2272653648736212,AGP only,2000
+C4,2,C4_s2,cls,3,log_ntaxa,0.7217236020529326,pooled (E5 rows),2761
+C4,2,C4_s2,cls,3,log_depth,0.7305934397138224,pooled (E5 rows),2761
+C4,2,C4_s2,cls,3,log_depth_resid,0.7473910650229604,pooled (E5 rows),2761
+C4,2,C4_s2,cls,3,log_ntaxa,0.6609249257873783,AGP only,2000
+C4,2,C4_s2,cls,3,log_depth,0.5847138478717109,AGP only,2000
+C4,2,C4_s2,cls,3,log_depth_resid,0.256134589779763,AGP only,2000
+C4,2,C4_s2,cls,4,log_ntaxa,0.7464079498121011,pooled (E5 rows),2761
+C4,2,C4_s2,cls,4,log_depth,0.7322310269790199,pooled (E5 rows),2761
+C4,2,C4_s2,cls,4,log_depth_resid,0.7531726832906619,pooled (E5 rows),2761
+C4,2,C4_s2,cls,4,log_ntaxa,0.7022304838975059,AGP only,2000
+C4,2,C4_s2,cls,4,log_depth,0.6008812656818523,AGP only,2000
+C4,2,C4_s2,cls,4,log_depth_resid,0.24041234946217654,AGP only,2000
+C4,2,C4_s2,cls,5,log_ntaxa,0.7553084089482986,pooled (E5 rows),2761
+C4,2,C4_s2,cls,5,log_depth,0.7256051032454651,pooled (E5 rows),2761
+C4,2,C4_s2,cls,5,log_depth_resid,0.7418880650120857,pooled (E5 rows),2761
+C4,2,C4_s2,cls,5,log_ntaxa,0.7237477500974234,AGP only,2000
+C4,2,C4_s2,cls,5,log_depth,0.6254871879929939,AGP only,2000
+C4,2,C4_s2,cls,5,log_depth_resid,0.2503214699319044,AGP only,2000
+C4,2,C4_s2,mean,0,log_ntaxa,0.6074497468101656,pooled (E5 rows),2761
+C4,2,C4_s2,mean,0,log_depth,0.6881827716304084,pooled (E5 rows),2761
+C4,2,C4_s2,mean,0,log_depth_resid,0.6833910953084796,pooled (E5 rows),2761
+C4,2,C4_s2,mean,0,log_ntaxa,0.5168488377142226,AGP only,2000
+C4,2,C4_s2,mean,0,log_depth,0.4872390821129972,AGP only,2000
+C4,2,C4_s2,mean,0,log_depth_resid,0.21810272897712152,AGP only,2000
+C4,2,C4_s2,mean,1,log_ntaxa,0.7067201295931106,pooled (E5 rows),2761
+C4,2,C4_s2,mean,1,log_depth,0.7305428652694211,pooled (E5 rows),2761
+C4,2,C4_s2,mean,1,log_depth_resid,0.747024560926274,pooled (E5 rows),2761
+C4,2,C4_s2,mean,1,log_ntaxa,0.6417140935024328,AGP only,2000
+C4,2,C4_s2,mean,1,log_depth,0.5841087756099627,AGP only,2000
+C4,2,C4_s2,mean,1,log_depth_resid,0.23935046992846862,AGP only,2000
+C4,2,C4_s2,mean,2,log_ntaxa,0.7032447206838397,pooled (E5 rows),2761
+C4,2,C4_s2,mean,2,log_depth,0.7220944093748789,pooled (E5 rows),2761
+C4,2,C4_s2,mean,2,log_depth_resid,0.7385736193831506,pooled (E5 rows),2761
+C4,2,C4_s2,mean,2,log_ntaxa,0.6235722461566243,AGP only,2000
+C4,2,C4_s2,mean,2,log_depth,0.5682090746028912,AGP only,2000
+C4,2,C4_s2,mean,2,log_depth_resid,0.24326346178831743,AGP only,2000
+C4,2,C4_s2,mean,3,log_ntaxa,0.7082579544646012,pooled (E5 rows),2761
+C4,2,C4_s2,mean,3,log_depth,0.7183892030912112,pooled (E5 rows),2761
+C4,2,C4_s2,mean,3,log_depth_resid,0.7280285636914772,pooled (E5 rows),2761
+C4,2,C4_s2,mean,3,log_ntaxa,0.644205535351352,AGP only,2000
+C4,2,C4_s2,mean,3,log_depth,0.592956452152542,AGP only,2000
+C4,2,C4_s2,mean,3,log_depth_resid,0.23066210742122023,AGP only,2000
+C4,2,C4_s2,mean,4,log_ntaxa,0.7139354827030313,pooled (E5 rows),2761
+C4,2,C4_s2,mean,4,log_depth,0.7220222357270473,pooled (E5 rows),2761
+C4,2,C4_s2,mean,4,log_depth_resid,0.7341034136165207,pooled (E5 rows),2761
+C4,2,C4_s2,mean,4,log_ntaxa,0.6380721221098253,AGP only,2000
+C4,2,C4_s2,mean,4,log_depth,0.5893257600242909,AGP only,2000
+C4,2,C4_s2,mean,4,log_depth_resid,0.24473005493971703,AGP only,2000
+C4,2,C4_s2,mean,5,log_ntaxa,0.7109213736403897,pooled (E5 rows),2761
+C4,2,C4_s2,mean,5,log_depth,0.7259832168120008,pooled (E5 rows),2761
+C4,2,C4_s2,mean,5,log_depth_resid,0.7395997581100385,pooled (E5 rows),2761
+C4,2,C4_s2,mean,5,log_ntaxa,0.6402414387227837,AGP only,2000
+C4,2,C4_s2,mean,5,log_depth,0.5877234869166716,AGP only,2000
+C4,2,C4_s2,mean,5,log_depth_resid,0.23345053161538115,AGP only,2000
+C4,3,C4_s3,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C4,3,C4_s3,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C4,3,C4_s3,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C4,3,C4_s3,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C4,3,C4_s3,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C4,3,C4_s3,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C4,3,C4_s3,cls,1,log_ntaxa,0.5627968961154686,pooled (E5 rows),2761
+C4,3,C4_s3,cls,1,log_depth,0.6363005069045294,pooled (E5 rows),2761
+C4,3,C4_s3,cls,1,log_depth_resid,0.6239116232236747,pooled (E5 rows),2761
+C4,3,C4_s3,cls,1,log_ntaxa,0.481386987677982,AGP only,2000
+C4,3,C4_s3,cls,1,log_depth,0.4312735241481649,AGP only,2000
+C4,3,C4_s3,cls,1,log_depth_resid,0.20137115013869833,AGP only,2000
+C4,3,C4_s3,cls,2,log_ntaxa,0.6675792142380532,pooled (E5 rows),2761
+C4,3,C4_s3,cls,2,log_depth,0.6858170808993369,pooled (E5 rows),2761
+C4,3,C4_s3,cls,2,log_depth_resid,0.6888592319381417,pooled (E5 rows),2761
+C4,3,C4_s3,cls,2,log_ntaxa,0.5899100265515396,AGP only,2000
+C4,3,C4_s3,cls,2,log_depth,0.5225907560575905,AGP only,2000
+C4,3,C4_s3,cls,2,log_depth_resid,0.212074519950606,AGP only,2000
+C4,3,C4_s3,cls,3,log_ntaxa,0.7124777659610906,pooled (E5 rows),2761
+C4,3,C4_s3,cls,3,log_depth,0.6895858385796257,pooled (E5 rows),2761
+C4,3,C4_s3,cls,3,log_depth_resid,0.6794061070947149,pooled (E5 rows),2761
+C4,3,C4_s3,cls,3,log_ntaxa,0.6150234512426727,AGP only,2000
+C4,3,C4_s3,cls,3,log_depth,0.5248941077886464,AGP only,2000
+C4,3,C4_s3,cls,3,log_depth_resid,0.21477384426045149,AGP only,2000
+C4,3,C4_s3,cls,4,log_ntaxa,0.7094297989304814,pooled (E5 rows),2761
+C4,3,C4_s3,cls,4,log_depth,0.6916675895691429,pooled (E5 rows),2761
+C4,3,C4_s3,cls,4,log_depth_resid,0.6872819468832242,pooled (E5 rows),2761
+C4,3,C4_s3,cls,4,log_ntaxa,0.6542993699575799,AGP only,2000
+C4,3,C4_s3,cls,4,log_depth,0.5331126529797954,AGP only,2000
+C4,3,C4_s3,cls,4,log_depth_resid,0.20941340374167786,AGP only,2000
+C4,3,C4_s3,cls,5,log_ntaxa,0.7237977410102074,pooled (E5 rows),2761
+C4,3,C4_s3,cls,5,log_depth,0.6916555852634841,pooled (E5 rows),2761
+C4,3,C4_s3,cls,5,log_depth_resid,0.6896798132543263,pooled (E5 rows),2761
+C4,3,C4_s3,cls,5,log_ntaxa,0.6719848353660316,AGP only,2000
+C4,3,C4_s3,cls,5,log_depth,0.5570632149126433,AGP only,2000
+C4,3,C4_s3,cls,5,log_depth_resid,0.23491673624386786,AGP only,2000
+C4,3,C4_s3,mean,0,log_ntaxa,0.5376967514298447,pooled (E5 rows),2761
+C4,3,C4_s3,mean,0,log_depth,0.6409677381451324,pooled (E5 rows),2761
+C4,3,C4_s3,mean,0,log_depth_resid,0.6234693000961424,pooled (E5 rows),2761
+C4,3,C4_s3,mean,0,log_ntaxa,0.46868937769040675,AGP only,2000
+C4,3,C4_s3,mean,0,log_depth,0.43124199625195203,AGP only,2000
+C4,3,C4_s3,mean,0,log_depth_resid,0.20835384743037327,AGP only,2000
+C4,3,C4_s3,mean,1,log_ntaxa,0.6748078842381295,pooled (E5 rows),2761
+C4,3,C4_s3,mean,1,log_depth,0.6997108441535195,pooled (E5 rows),2761
+C4,3,C4_s3,mean,1,log_depth_resid,0.6931419776687162,pooled (E5 rows),2761
+C4,3,C4_s3,mean,1,log_ntaxa,0.6064688579024049,AGP only,2000
+C4,3,C4_s3,mean,1,log_depth,0.5394748776387697,AGP only,2000
+C4,3,C4_s3,mean,1,log_depth_resid,0.2249343318733509,AGP only,2000
+C4,3,C4_s3,mean,2,log_ntaxa,0.6910368819719753,pooled (E5 rows),2761
+C4,3,C4_s3,mean,2,log_depth,0.7026467698669548,pooled (E5 rows),2761
+C4,3,C4_s3,mean,2,log_depth_resid,0.7050825787986696,pooled (E5 rows),2761
+C4,3,C4_s3,mean,2,log_ntaxa,0.6293218008507685,AGP only,2000
+C4,3,C4_s3,mean,2,log_depth,0.5495180411007838,AGP only,2000
+C4,3,C4_s3,mean,2,log_depth_resid,0.21924322838291604,AGP only,2000
+C4,3,C4_s3,mean,3,log_ntaxa,0.6916170040213621,pooled (E5 rows),2761
+C4,3,C4_s3,mean,3,log_depth,0.7189279355337109,pooled (E5 rows),2761
+C4,3,C4_s3,mean,3,log_depth_resid,0.7147421067246408,pooled (E5 rows),2761
+C4,3,C4_s3,mean,3,log_ntaxa,0.641042700388329,AGP only,2000
+C4,3,C4_s3,mean,3,log_depth,0.5576178049534318,AGP only,2000
+C4,3,C4_s3,mean,3,log_depth_resid,0.22039906131145023,AGP only,2000
+C4,3,C4_s3,mean,4,log_ntaxa,0.6851815527018675,pooled (E5 rows),2761
+C4,3,C4_s3,mean,4,log_depth,0.7170625531546734,pooled (E5 rows),2761
+C4,3,C4_s3,mean,4,log_depth_resid,0.7120290118245546,pooled (E5 rows),2761
+C4,3,C4_s3,mean,4,log_ntaxa,0.62677506868025,AGP only,2000
+C4,3,C4_s3,mean,4,log_depth,0.5533966968921689,AGP only,2000
+C4,3,C4_s3,mean,4,log_depth_resid,0.2075783956082323,AGP only,2000
+C4,3,C4_s3,mean,5,log_ntaxa,0.6689581274202379,pooled (E5 rows),2761
+C4,3,C4_s3,mean,5,log_depth,0.711981824571489,pooled (E5 rows),2761
+C4,3,C4_s3,mean,5,log_depth_resid,0.7012902539411285,pooled (E5 rows),2761
+C4,3,C4_s3,mean,5,log_ntaxa,0.6272034212507706,AGP only,2000
+C4,3,C4_s3,mean,5,log_depth,0.5601363675394563,AGP only,2000
+C4,3,C4_s3,mean,5,log_depth_resid,0.20864847011769597,AGP only,2000
+C4,4,C4_s4,cls,0,log_ntaxa,-0.004780253837537307,pooled (E5 rows),2761
+C4,4,C4_s4,cls,0,log_depth,-0.043048088701043596,pooled (E5 rows),2761
+C4,4,C4_s4,cls,0,log_depth_resid,-0.04697877593621254,pooled (E5 rows),2761
+C4,4,C4_s4,cls,0,log_ntaxa,-0.007826327012500921,AGP only,2000
+C4,4,C4_s4,cls,0,log_depth,-0.008949223882408708,AGP only,2000
+C4,4,C4_s4,cls,0,log_depth_resid,-0.0073455283418581985,AGP only,2000
+C4,4,C4_s4,cls,1,log_ntaxa,0.59445094005017,pooled (E5 rows),2761
+C4,4,C4_s4,cls,1,log_depth,0.6991122773401058,pooled (E5 rows),2761
+C4,4,C4_s4,cls,1,log_depth_resid,0.6387946107061502,pooled (E5 rows),2761
+C4,4,C4_s4,cls,1,log_ntaxa,0.5491639759441914,AGP only,2000
+C4,4,C4_s4,cls,1,log_depth,0.5336826340733527,AGP only,2000
+C4,4,C4_s4,cls,1,log_depth_resid,0.24776131145599,AGP only,2000
+C4,4,C4_s4,cls,2,log_ntaxa,0.6894333554124235,pooled (E5 rows),2761
+C4,4,C4_s4,cls,2,log_depth,0.7217653396455382,pooled (E5 rows),2761
+C4,4,C4_s4,cls,2,log_depth_resid,0.6925766385765881,pooled (E5 rows),2761
+C4,4,C4_s4,cls,2,log_ntaxa,0.6405075956104657,AGP only,2000
+C4,4,C4_s4,cls,2,log_depth,0.5957700762267447,AGP only,2000
+C4,4,C4_s4,cls,2,log_depth_resid,0.2476673991479184,AGP only,2000
+C4,4,C4_s4,cls,3,log_ntaxa,0.7342982584335811,pooled (E5 rows),2761
+C4,4,C4_s4,cls,3,log_depth,0.7336616209629115,pooled (E5 rows),2761
+C4,4,C4_s4,cls,3,log_depth_resid,0.7105652487919307,pooled (E5 rows),2761
+C4,4,C4_s4,cls,3,log_ntaxa,0.6783095815235278,AGP only,2000
+C4,4,C4_s4,cls,3,log_depth,0.6197210096727409,AGP only,2000
+C4,4,C4_s4,cls,3,log_depth_resid,0.2555050727195526,AGP only,2000
+C4,4,C4_s4,cls,4,log_ntaxa,0.7478216676515939,pooled (E5 rows),2761
+C4,4,C4_s4,cls,4,log_depth,0.7370833500337804,pooled (E5 rows),2761
+C4,4,C4_s4,cls,4,log_depth_resid,0.7200744076522836,pooled (E5 rows),2761
+C4,4,C4_s4,cls,4,log_ntaxa,0.7088184679824939,AGP only,2000
+C4,4,C4_s4,cls,4,log_depth,0.6339298399748389,AGP only,2000
+C4,4,C4_s4,cls,4,log_depth_resid,0.26426853532943506,AGP only,2000
+C4,4,C4_s4,cls,5,log_ntaxa,0.7522047975014645,pooled (E5 rows),2761
+C4,4,C4_s4,cls,5,log_depth,0.7317099012963292,pooled (E5 rows),2761
+C4,4,C4_s4,cls,5,log_depth_resid,0.7180218336904888,pooled (E5 rows),2761
+C4,4,C4_s4,cls,5,log_ntaxa,0.7221753684075107,AGP only,2000
+C4,4,C4_s4,cls,5,log_depth,0.6452127687496481,AGP only,2000
+C4,4,C4_s4,cls,5,log_depth_resid,0.26617330493911334,AGP only,2000
+C4,4,C4_s4,mean,0,log_ntaxa,0.5907929597087815,pooled (E5 rows),2761
+C4,4,C4_s4,mean,0,log_depth,0.6993513880785752,pooled (E5 rows),2761
+C4,4,C4_s4,mean,0,log_depth_resid,0.641621920650287,pooled (E5 rows),2761
+C4,4,C4_s4,mean,0,log_ntaxa,0.5515350688671978,AGP only,2000
+C4,4,C4_s4,mean,0,log_depth,0.5398364593029692,AGP only,2000
+C4,4,C4_s4,mean,0,log_depth_resid,0.25936244244787254,AGP only,2000
+C4,4,C4_s4,mean,1,log_ntaxa,0.6983950520303412,pooled (E5 rows),2761
+C4,4,C4_s4,mean,1,log_depth,0.7303159386508501,pooled (E5 rows),2761
+C4,4,C4_s4,mean,1,log_depth_resid,0.7110509962400043,pooled (E5 rows),2761
+C4,4,C4_s4,mean,1,log_ntaxa,0.6442883362923195,AGP only,2000
+C4,4,C4_s4,mean,1,log_depth,0.6096866900866806,AGP only,2000
+C4,4,C4_s4,mean,1,log_depth_resid,0.27271521102129986,AGP only,2000
+C4,4,C4_s4,mean,2,log_ntaxa,0.6886050684959181,pooled (E5 rows),2761
+C4,4,C4_s4,mean,2,log_depth,0.7235968487235105,pooled (E5 rows),2761
+C4,4,C4_s4,mean,2,log_depth_resid,0.6977398933421577,pooled (E5 rows),2761
+C4,4,C4_s4,mean,2,log_ntaxa,0.6345527215374154,AGP only,2000
+C4,4,C4_s4,mean,2,log_depth,0.6042656820973902,AGP only,2000
+C4,4,C4_s4,mean,2,log_depth_resid,0.25984742846776393,AGP only,2000
+C4,4,C4_s4,mean,3,log_ntaxa,0.701101942227751,pooled (E5 rows),2761
+C4,4,C4_s4,mean,3,log_depth,0.7184190495301992,pooled (E5 rows),2761
+C4,4,C4_s4,mean,3,log_depth_resid,0.6879044395656669,pooled (E5 rows),2761
+C4,4,C4_s4,mean,3,log_ntaxa,0.6341623541960942,AGP only,2000
+C4,4,C4_s4,mean,3,log_depth,0.5904011561090332,AGP only,2000
+C4,4,C4_s4,mean,3,log_depth_resid,0.2624057007411082,AGP only,2000
+C4,4,C4_s4,mean,4,log_ntaxa,0.7064027064097598,pooled (E5 rows),2761
+C4,4,C4_s4,mean,4,log_depth,0.72511667378565,pooled (E5 rows),2761
+C4,4,C4_s4,mean,4,log_depth_resid,0.6992524750013689,pooled (E5 rows),2761
+C4,4,C4_s4,mean,4,log_ntaxa,0.6491861740495097,AGP only,2000
+C4,4,C4_s4,mean,4,log_depth,0.596463139217015,AGP only,2000
+C4,4,C4_s4,mean,4,log_depth_resid,0.2574105534641672,AGP only,2000
+C4,4,C4_s4,mean,5,log_ntaxa,0.6994915974565841,pooled (E5 rows),2761
+C4,4,C4_s4,mean,5,log_depth,0.7327469616894582,pooled (E5 rows),2761
+C4,4,C4_s4,mean,5,log_depth_resid,0.7019149346629037,pooled (E5 rows),2761
+C4,4,C4_s4,mean,5,log_ntaxa,0.6352462964919126,AGP only,2000
+C4,4,C4_s4,mean,5,log_depth,0.5930249981704726,AGP only,2000
+C4,4,C4_s4,mean,5,log_depth_resid,0.2567959871954429,AGP only,2000
+C5,,C5,mean,0,log_ntaxa,0.7721578499962959,pooled (E5 rows),2761
+C5,,C5,mean,0,log_depth,0.7450444010771944,pooled (E5 rows),2761
+C5,,C5,mean,0,log_depth_resid,0.7334618379114766,pooled (E5 rows),2761
+C5,,C5,mean,0,log_ntaxa,0.782947875758285,AGP only,2000
+C5,,C5,mean,0,log_depth,0.7232859312629623,AGP only,2000
+C5,,C5,mean,0,log_depth_resid,0.4219051305965925,AGP only,2000
