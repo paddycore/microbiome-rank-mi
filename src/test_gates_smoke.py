@@ -1,0 +1,156 @@
+"""End-to-end smoke test of the gate scripts (G0-G3) on a tiny synthetic copy of the data layout.
+
+It checks that every script runs and writes its summary, not what the numbers are. The fixture mirrors the real
+layout: 9 pretrained checkpoints' worth of names (epoch0 a byte copy of epoch105, as found on disk), 10 fine-tuned
+classifiers whose transformer blocks equal epoch120's, four cohorts with repeated samples per patient, and E5-style
+caches. Takes about a minute on a laptop CPU.
+
+    python -m pytest -q src/test_gates_smoke.py
+"""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+torch = pytest.importorskip("torch")
+transformers = pytest.importorskip("transformers")
+
+SRC = Path(__file__).resolve().parent
+N_VOCAB = 26726
+
+
+def _samples(rng, n_patients, per, pos_frac, n_taxa=(15, 120), shift=0):
+    """(arr (n,512,2), y, patient) with samples of one patient sharing most taxa; IBD samples are less rich."""
+    arr, y, pid = [], [], []
+    for p in range(n_patients):
+        lab = int(rng.random() < pos_frac) if p > 1 else p
+        base = rng.choice(np.arange(shift, shift + 3000), size=n_taxa[1], replace=False)
+        for _ in range(rng.integers(per[0], per[1] + 1)):
+            k = int(rng.integers(*n_taxa)) // (2 if lab else 1) + 5
+            taxa = np.unique(np.r_[base[:k], rng.integers(0, N_VOCAB, 3)])[:512]
+            counts = np.sort(rng.integers(1, 500, len(taxa)))[::-1].astype(float)
+            s = np.zeros((512, 2))
+            s[:len(taxa), 0], s[:len(taxa), 1] = taxa, counts
+            arr.append(s)
+            y.append(lab)
+            pid.append(p)
+    return np.array(arr), np.array(y), np.array(pid)
+
+
+def _save(model, d):
+    """save_pretrained, then store the weights as pytorch_model.bin like the Dryad checkpoints."""
+    model.save_pretrained(d)
+    (d / "model.safetensors").unlink(missing_ok=True)
+    torch.save(model.state_dict(), d / "pytorch_model.bin")
+
+
+def build(root):
+    from transformers import ElectraConfig, ElectraForPreTraining, ElectraForSequenceClassification
+
+    shutil.copytree(SRC, root / "src", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy(SRC.parent / "config.yaml", root / "config.yaml")
+    rng = np.random.default_rng(0)
+    torch.manual_seed(0)
+    raw, proc, res = root / "data/raw", root / "data/processed", root / "results"
+    for d in (raw / "microbiomedata/microbiomedata", proc / "features", res, root / "data/subjects/inferred"):
+        d.mkdir(parents=True, exist_ok=True)
+    np.save(raw / "vocab_embeddings.npy", rng.normal(0, 0.3, (N_VOCAB, 8)).astype(np.float32))
+    cfg = ElectraConfig(vocab_size=10, embedding_size=8, hidden_size=16, num_hidden_layers=5, num_attention_heads=4,
+                        intermediate_size=32, max_position_embeddings=520, hidden_dropout_prob=0.1)
+    pre_dir = raw / "pretrainedmodels/pretrainedmodels"
+    for e in (15, 105, 120):
+        _save(ElectraForPreTraining(cfg), pre_dir / f"5head5layer_epoch{e}_disc")
+    shutil.copytree(pre_dir / "5head5layer_epoch105_disc", pre_dir / "5head5layer_epoch0_disc")
+    base = ElectraForPreTraining.from_pretrained(pre_dir / "5head5layer_epoch120_disc").electra.state_dict()
+    for i in range(1, 11):
+        m = ElectraForSequenceClassification(ElectraConfig(**{**cfg.to_dict(), "num_labels": 2}))
+        sd = {k: v.clone() for k, v in base.items()}
+        for k in sd:
+            if "embeddings_project" in k or "embeddings.LayerNorm" in k:
+                sd[k] += 0.05 * torch.randn_like(sd[k])
+        m.electra.load_state_dict(sd)
+        _save(m, raw / f"ensemble/ensemble/run{i}_epoch0_disc")
+
+    cohorts = {"agp_ibd": _samples(rng, 200, (1, 2), 0.2), "hmp2": _samples(rng, 25, (1, 4), 0.7, shift=500),
+               "hv": _samples(rng, 25, (1, 4), 0.7, shift=900), "risk": _samples(rng, 70, (1, 1), 0.6, shift=1300)}
+    files = {"agp_ibd": ("total_IBD_512.npy", "total_IBD_label.npy"), "hmp2": ("schirmer_IBD_512_otu.npy",
+             "schirmer_IBD_labels.npy"), "hv": ("halfvarson_512_otu.npy", "halfvarson_IBD_labels.npy")}
+    meta = []
+    for c, (arr, y, pid) in cohorts.items():
+        if c == "risk":
+            np.save(proc / "risk_512.npy", arr)
+            n = len(y)
+            sets = np.array(["ileum", "rectum"] * n)[:n]
+            pd.DataFrame({"sample_name": [f"r{i}" for i in range(n)], "subject": pid, "y": y,
+                          "set_ileum": (sets == "ileum").astype(int), "set_rectum": (sets == "rectum").astype(int),
+                          "set_stool": 0, "depth": arr[:, :, 1].sum(1)}).to_csv(res / "e11_meta.csv", index=False)
+            continue
+        np.save(raw / "microbiomedata/microbiomedata" / files[c][0], arr)
+        np.save(raw / "microbiomedata/microbiomedata" / files[c][1], y)
+        np.save(proc / f"{c}_y.npy", y)
+        depth = arr[:, :, 1].sum(1) + rng.integers(0, 1000, len(y))
+        n_taxa = (arr[:, :, 1] > 0).sum(1)
+        meta += [{"cohort": c, "index": i, "y": int(y[i]), "depth": int(depth[i]),
+                  "log10_depth": float(np.log10(depth[i])), "n_taxa": int(n_taxa[i])} for i in range(len(y))]
+        if c in ("hmp2", "hv"):
+            out = root / ("data/subjects/hv_subjects.csv" if c == "hv" else "data/subjects/inferred/hmp2_subjects_calibrated.csv")
+            pd.DataFrame({"row": np.arange(len(y)), "sample_id": np.arange(len(y)),
+                          "subject_id": [f"{y[i]}:{pid[i]}" for i in range(len(y))], "label": y}).to_csv(out, index=False)
+    pd.DataFrame(meta).to_csv(res / "e5_meta.csv", index=False)
+    pd.DataFrame([{"cohort": "hv", "level": "calibrated", "t": 0.687, "clusters": 25, "control_clusters": 5,
+                   "max_size": 4}]).to_csv(root / "data/subjects/inferred/levels.csv", index=False)
+
+    sys.path.insert(0, str(root / "src"))
+    try:
+        import importlib
+        import pope_model as pm
+        importlib.reload(pm)
+        assert pm.ROOT == root
+        table = pm.input_table()
+        bodies = {"pre0": pm.load_encoder(pre_dir / "5head5layer_epoch0_disc"), "pre120": pm.load_encoder()}
+        for i, d in enumerate(pm.ensemble_dirs(), start=1):
+            bodies[f"ens{i}"] = pm.load_classifier(d).electra
+        for name, body in bodies.items():
+            for c, (arr, y, _) in cohorts.items():
+                cls, mean = pm.all_layer_features(body.eval(), pm.pope_order(arr)[0], table)
+                extra = {} if c == "risk" else {"y": y}
+                np.savez_compressed(proc / f"features/e5_{name}_{c}.npz", cls=cls.astype(np.float16),
+                                    mean=mean.astype(np.float16), **extra)
+    finally:
+        sys.path.remove(str(root / "src"))
+        for mod in ("pope_model", "tokens"):
+            sys.modules.pop(mod, None)
+
+
+def _run(root, *args):
+    r = subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True)
+    assert r.returncode == 0, f"{args}\nSTDOUT\n{r.stdout[-3000:]}\nSTDERR\n{r.stderr[-3000:]}"
+    return r.stdout
+
+
+def test_gates_end_to_end(tmp_path):
+    build(tmp_path)
+    out = tmp_path / "results/gates"
+    _run(tmp_path, "src/g0_infra.py")
+    g0 = json.loads((out / "g0_summary.json").read_text())
+    assert g0["item1_hash"]["pass"] is False                       # epoch0 == epoch105 is caught
+    assert ["5head5layer_epoch0_disc", "5head5layer_epoch105_disc"] in g0["item1_hash"]["duplicate_groups"]
+    assert g0["item2_diff"]["blocks_identical_all_10"] is True
+    assert g0["item3_subjects"]["pass"] is True
+    assert g0["item4_cache"]["pass"] is True
+    assert g0["item5_evaluate"]["pass"] is True
+    _run(tmp_path, "src/g1_random_init.py", "--extract", "--probe", "--report", "--jobs", "2")
+    g1 = json.loads((out / "g1_summary.json").read_text())
+    assert set(g1["per_target"]) == {"log_ntaxa", "log_depth", "log_depth_resid"}
+    _run(tmp_path, "src/g2_heads.py", "--train", "--report", "--jobs", "2")
+    g2 = json.loads((out / "g2_summary.json").read_text())
+    assert "verdict" in g2 and len(g2["primary"]["delta_pre"]) == 10
+    _run(tmp_path, "src/g3_whitening.py", "--jobs", "2", "--smoke-test-all-parts")
+    g3 = json.loads((out / "g3_summary.json").read_text())
+    assert len(g3["part_a"]) == 11
+    assert "verdict" in g3 and "part_c" in g3

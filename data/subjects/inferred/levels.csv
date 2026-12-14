@@ -1,0 +1,7 @@
+cohort,level,t,clusters,control_clusters,max_size
+hv,calibrated,0.687,118,6,24
+hv,coarse70,0.7,101,5,53
+hv,matched,,118,9,29
+hmp2,calibrated,0.687,81,17,12
+hmp2,coarse70,0.7,75,16,14
+hmp2,matched,0.687,81,17,12
