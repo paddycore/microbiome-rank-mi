@@ -8,10 +8,13 @@ diagnosis. No AUROC is computed on Zhou until prereg-v2 is locked; the scoring k
 Steps (each resumable, each writes only label-free tables):
   fetch    ENA run table of PRJEB22028 cut to the 95 runs -> <work>/runs.tsv; paired FASTQs -> <work>/fastq/, MD5s
            checked (a file whose MD5 matches is skipped)
-  primers  per run, the share of the first 2,000 read pairs whose R1 starts with 515F and R2 with 806R (<= 2
-           mismatches), and read lengths -> results/w3/zhou_primers.csv. Decides cutadapt's settings for DADA2.
-  trim     cutadapt: anchored 515F on R1 and 806R on R2, pairs without both primers dropped -> <work>/trimmed/
-           (--no-primers if the primers step shows the provider already removed them: the reads are linked as-is)
+  primers  per run, over the first 2,000 read pairs: share in forward orientation (515F in R1, 806R in R2, within
+           the first 30 nt, <= 2 mismatches), in reversed orientation, neither, the commonest primer offsets (inline
+           barcodes) and read lengths -> results/w3/zhou_primers.csv
+  trim     cutadapt, both orientations, primers found anywhere near the start (so inline barcodes go with them):
+           -> <work>/trimmed/fwd and <work>/trimmed/rev (rev pairs swapped so _1 starts after 515F); pairs with
+           neither layout dropped. Zhou's reads carry fixed barcodes (515F at R1 offset 7, 806R at R2 offset 11) and
+           about 27% of pairs are reversed.
   map      DADA2 sequence table (src/w3_zhou_dada2.R) -> Pope's vocabulary: the first 140 nt after 515F, exact match,
            counts of ASVs with the same token summed; the prereg's QC (>= 5,000 mapped pairs, mapped fraction >= 0.50;
            cohort stops if the median over the 95 runs, failed runs as 0, is < 0.60); top 512 tokens by count, ties
@@ -142,26 +145,47 @@ def fastq_pairs(work):
             yield r["run_accession"], work / "fastq" / r1, work / "fastq" / r2
 
 
-def starts_with(seqs, primer):
-    return float(np.mean([len(s) >= len(primer) and primer_mismatches(s[:len(primer)], primer) <= 2
-                          for s in seqs])) if seqs else 0.0
+def primer_offset(seq, primer, window=30, max_mismatch=2):
+    """Start of the best match of primer within the first `window` + len(primer) bases, or -1."""
+    best, pos = max_mismatch + 1, -1
+    for i in range(min(window, len(seq) - len(primer)) + 1):
+        mm = primer_mismatches(seq[i:i + len(primer)], primer)
+        if mm < best:
+            best, pos = mm, i
+            if mm == 0:
+                break
+    return pos
 
 
-def primers(work, n=2000):
+def orientation_table(s1, s2, fwd, rev):
+    """Shares of pairs in forward (fwd in R1, rev in R2) and reversed orientation, and the commonest offsets."""
+    f = [(primer_offset(a, fwd), primer_offset(b, rev)) for a, b in zip(s1, s2)]
+    r = [(primer_offset(a, rev), primer_offset(b, fwd)) for a, b in zip(s1, s2)]
+    isf = np.array([x >= 0 and y >= 0 for x, y in f])
+    isr = np.array([x >= 0 and y >= 0 for x, y in r]) & ~isf
+    mode = lambda v: int(np.bincount(v).argmax()) if len(v) else -1
+    return {"forward": round(float(isf.mean()), 4), "reversed": round(float(isr.mean()), 4),
+            "neither": round(float(1 - isf.mean() - isr.mean()), 4),
+            "fwd_r1_offset": mode(np.array([x for (x, _), k in zip(f, isf) if k])),
+            "fwd_r2_offset": mode(np.array([y for (_, y), k in zip(f, isf) if k])),
+            "rev_r1_offset": mode(np.array([x for (x, _), k in zip(r, isr) if k])),
+            "rev_r2_offset": mode(np.array([y for (_, y), k in zip(r, isr) if k])),
+            "r1_len_median": int(np.median([len(x) for x in s1])) if s1 else 0,
+            "r2_len_median": int(np.median([len(x) for x in s2])) if s2 else 0}
+
+
+def primers(work, n=2000, fwd=PRIMER_515F, rev=PRIMER_806R, name="zhou"):
+    """Primer layout per run: orientation shares and primer offsets (inline barcodes or pads before the primer)."""
     rows = []
     for run, f1, f2 in fastq_pairs(work):
         s1, s2 = read_fastq(f1, n), read_fastq(f2, n)
-        rows.append({"run": run, "reads_checked": len(s1),
-                     "r1_515F": round(starts_with(s1, PRIMER_515F), 4), "r2_806R": round(starts_with(s2, PRIMER_806R), 4),
-                     "r1_806R": round(starts_with(s1, PRIMER_806R), 4), "r2_515F": round(starts_with(s2, PRIMER_515F), 4),
-                     "r1_len_median": int(np.median([len(s) for s in s1])) if s1 else 0,
-                     "r2_len_median": int(np.median([len(s) for s in s2])) if s2 else 0})
-    path = out("zhou_primers.csv")
+        rows.append({"run": run, "reads_checked": len(s1), **orientation_table(s1, s2, fwd, rev)})
+    path = out(f"{name}_primers.csv")
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    for k in ("r1_515F", "r2_806R", "r1_806R", "r2_515F", "r1_len_median", "r2_len_median"):
+    for k in list(rows[0])[2:]:
         v = np.array([r[k] for r in rows], dtype=float)
         print(f"{k:14s} median {np.median(v):.3f}  min {v.min():.3f}  max {v.max():.3f}")
     print(f"-> {path}")
@@ -169,29 +193,45 @@ def primers(work, n=2000):
 
 # --- trim -----------------------------------------------------------------------------------------------------
 
-def trim(work, no_primers=False, cores=0):
-    dest = work / "trimmed"
-    dest.mkdir(parents=True, exist_ok=True)
-    log = []
+def cutadapt(args):
+    return subprocess.run([shutil.which("cutadapt") or "cutadapt", *map(str, args)], capture_output=True, text=True,
+                          check=True).stdout
+
+
+def trim(work, no_primers=False, cores=0, fwd=PRIMER_515F, rev=PRIMER_806R):
+    """Both orientations. Primers are searched anywhere near the read start (regular 5' adapters, full-length overlap,
+    cutadapt's default 10% errors), so a fixed inline barcode before them is removed with them.
+      pass 1  fwd primer in R1 and rev primer in R2           -> trimmed/fwd/<run>_1, _2
+      pass 2  on the pairs pass 1 left: rev in R1, fwd in R2   -> trimmed/rev/<run>_1 (from R2), _2 (from R1),
+              swapped so that _1 always starts after the forward primer
+    Pairs with neither layout are dropped. DADA2 learns errors separately for fwd and rev (src/w3_zhou_dada2.R)."""
+    root = work / "trimmed"
+    dirs = {k: root / k for k in ("fwd", "rev", "tmp")}
+    for d in dirs.values():
+        d.mkdir(parents=True, exist_ok=True)
+    ov = min(len(fwd), len(rev))
     for run, f1, f2 in fastq_pairs(work):
-        o1, o2 = dest / f"{run}_1.fastq.gz", dest / f"{run}_2.fastq.gz"
-        if o1.exists() and o2.exists():
+        a1, a2 = dirs["fwd"] / f"{run}_1.fastq.gz", dirs["fwd"] / f"{run}_2.fastq.gz"
+        b1, b2 = dirs["rev"] / f"{run}_1.fastq.gz", dirs["rev"] / f"{run}_2.fastq.gz"
+        if all(p.exists() for p in (a1, a2, b1, b2)):
             continue
         if no_primers:
-            for src, dst in ((f1, o1), (f2, o2)):
-                dst.symlink_to(src.resolve())
+            a1.symlink_to(f1.resolve())
+            a2.symlink_to(f2.resolve())
             continue
-        cmd = [shutil.which("cutadapt") or "cutadapt", "-g", f"^{PRIMER_515F}", "-G", f"^{PRIMER_806R}",
-               "--discard-untrimmed", "-j", str(cores), "-o", str(o1) + ".part.gz", "-p", str(o2) + ".part.gz",
-               str(f1), str(f2)]
-        r = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        Path(str(o1) + ".part.gz").rename(o1)
-        Path(str(o2) + ".part.gz").rename(o2)
-        log.append(f"## {run}\n{r.stdout}")
-    if log:
+        u1, u2 = dirs["tmp"] / f"{run}_u1.fastq.gz", dirs["tmp"] / f"{run}_u2.fastq.gz"
+        pa1, pa2, pb1, pb2 = (Path(str(p) + ".part.gz") for p in (a1, a2, b1, b2))
+        log1 = cutadapt(["-g", fwd, "-G", rev, "-O", ov, "--pair-filter=any", "-j", cores,
+                         "--untrimmed-output", u1, "--untrimmed-paired-output", u2, "-o", pa1, "-p", pa2, f1, f2])
+        log2 = cutadapt(["-g", rev, "-G", fwd, "-O", ov, "--pair-filter=any", "--discard-untrimmed", "-j", cores,
+                         "-o", pb2, "-p", pb1, u1, u2])
+        for p, q in ((pa1, a1), (pa2, a2), (pb1, b1), (pb2, b2)):
+            p.rename(q)
+        u1.unlink()
+        u2.unlink()
         with open(work / "cutadapt.log", "a") as f:
-            f.write("\n".join(log))
-    print(f"-> {dest} ({'linked, no trimming' if no_primers else 'cutadapt log in ' + str(work / 'cutadapt.log')})")
+            f.write(f"## {run} forward\n{log1}\n## {run} reversed\n{log2}\n")
+    print(f"-> {root}/fwd, {root}/rev ({'linked, no trimming' if no_primers else 'log in ' + str(work / 'cutadapt.log')})")
 
 
 # --- map ------------------------------------------------------------------------------------------------------
@@ -258,6 +298,10 @@ def map_runs(work, fasta=None):
           f"{counts[:, hit].sum() / max(counts.sum(), 1):.1%} of reads map to Pope's vocabulary")
     print(f"median mapped fraction over the {len(ids)} runs (failed = 0): {med:.3f}; "
           f"pass (>= {MIN_MAPPED_PAIRS} mapped pairs and >= {MIN_MAPPED_FRAC:.2f}): {len(kept)}")
+    mp = np.array([r["mapped_pairs"] for r in rows])
+    ok = frac >= MIN_MAPPED_FRAC
+    print("runs passing at other mapped-pair floors (fraction >= 0.50; label-blind, for setting the floor): " +
+          ", ".join(f"{fl:,}: {int((ok & (mp >= fl)).sum())}" for fl in (1000, 2000, 3000, 5000)))
     if med < MIN_COHORT_MEDIAN_FRAC:
         print(f"STOP: median mapped fraction below {MIN_COHORT_MEDIAN_FRAC:.2f}: the prereg ends the primary analysis "
               f"here (report feasibility)")

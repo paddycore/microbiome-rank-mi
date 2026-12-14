@@ -9,13 +9,14 @@ reused), so the spread is the sampling error of a 95-person external cohort.
 Estimands (each computed exactly as on the full set, perhead, paired seeds):
     D                  D on raw features with Pope's head (w1 T0/pope/paired), the replication target
     lr10x - lr1        D(pope_lr10x) - D(pope), week 1's learning-speed contrast (if w1's lr cells exist)
+    M(cov)             D(raw) - D(scores residualised on log n_taxa and log depth within the set), w3_shortcut.py
     M(<cell>)          D(raw) - D(cell) for week 3's direction interventions (if w3_direction.py has run)
 Per cohort and estimand: the full-cohort value and its CI, the mean and SD over simulated studies, the expected
 half-width of a 95% CI (1.96 SD), and two power figures for a one-sided claim in the full-cohort direction:
     power_approx   share of studies whose estimate lies more than 1.96 SD from 0 in that direction (all studies)
     power_nested   share of studies whose own percentile CI (class-stratified bootstrap within the study, n_inner
                    draws, as the draft Zhou prereg specifies) excludes 0 in that direction (first n_nested studies;
-                   D, the lr contrast and M of pre_up, ens_down and swap only)
+                   D, the lr contrast and M of cov, pre_up, ens_down and swap only)
 Caveats in the summary: the stand-in cohorts are biopsies or stool, CD and UC mixed; Zhou is adult stool, CD only,
 on another continent and through another pipeline. The SD is the part that transfers, the means do not.
 
@@ -29,11 +30,12 @@ import pandas as pd
 import gates_common as gc
 import w1_mechanism as w1
 import w3_direction as w3
+import w3_shortcut as ws
 from gate_eval import patient_resamples, patient_table
 
 N_POS, N_NEG = 50, 45
 SEED = 2026
-NESTED = ["D", "lr10x - lr1", "M(pre_up)", "M(ens_down)", "M(swap)"]      # the nested bootstrap is the slow part
+NESTED = ["D", "lr10x - lr1", "M(cov)", "M(pre_up)", "M(ens_down)", "M(swap)"]      # the nested bootstrap is the slow part
 
 
 def sources():
@@ -48,6 +50,10 @@ def sources():
     lr = w1.score_file("T0", "pope_lr10x", "paired")
     if lr.exists():
         out["lr10x - lr1"] = (load(lr), base)
+    res = dict(base)
+    for set_name in w1.TEST_SETS:
+        res[set_name] = ws.residualise(base[set_name], ws.covariates(set_name)).astype(np.float32)
+    out["M(cov)"] = (base, res)
     if raw_path.exists():
         for c in w3.CELLS:
             if c != "raw" and w3.score_file(c).exists():
@@ -93,8 +99,10 @@ def inner(study, n_inner, rng):
     return np.stack([np.r_[rng.choice(p, N_POS), rng.choice(q, N_NEG)] for _ in range(n_inner)])
 
 
-def run(n_studies, n_nested, n_inner, n_boot):
+def run(n_studies, n_nested, n_inner, n_boot, only=None):
     srcs = sources()
+    if only:
+        srcs = {k: v for k, v in srcs.items() if k in only}
     rows = []
     for set_name in w1.TEST_SETS:
         y, g = gc.set_labels_groups(set_name)
@@ -125,11 +133,11 @@ def run(n_studies, n_nested, n_inner, n_boot):
             print(f"{set_name:12s} {name:18s} full {full:+.3f}  SD at 50/45 {sd:.3f}  "
                   f"power ~ {rows[-1]['power_approx']:.2f}", flush=True)
     d = pd.DataFrame(rows)
-    d.to_csv(w1.out("w3p_precision.csv"), index=False)
+    d.to_csv(w1.out(f"w3p_precision{'_sub' if only else ''}.csv"), index=False)
     return d
 
 
-def summary(d, n_studies, n_nested, n_inner):
+def summary(d, n_studies, n_nested, n_inner, suffix=""):
     L = ["# Week 3 (EXPLORATORY): precision at Zhou's size (50 CD + 45 HC)", "",
          f"{n_studies:,} simulated studies per cohort (class-stratified, with replacement, heads fixed); nested "
          f"bootstrap ({n_inner:,} draws) on the first {n_nested}. Half-width = 1.96 x SD across studies. Power is for "
@@ -142,7 +150,7 @@ def summary(d, n_studies, n_nested, n_inner):
                  f"{'' if np.isnan(r.power_nested) else f'{r.power_nested:.2f}'} |")
     L += ["", "Caveat: the stand-in cohorts are not Zhou (tissue, CD + UC, country, pipeline). Read the SD and "
           "half-width; the means and power hold only if Zhou's true effect equals the stand-in's."]
-    w1.out("w3p_summary.md").write_text("\n".join(L) + "\n")
+    w1.out(f"w3p_summary{suffix}.md").write_text("\n".join(L) + "\n")
 
 
 def main():
@@ -151,10 +159,12 @@ def main():
     ap.add_argument("--nested", type=int, default=100)
     ap.add_argument("--inner", type=int, default=500)
     ap.add_argument("--n-boot", type=int, default=gc.G["n_boot"])
+    ap.add_argument("--estimands", nargs="+", help="only these (e.g. D 'M(cov)'); output files get a _sub suffix")
     a = ap.parse_args()
-    d = run(a.studies, a.nested, a.inner, a.n_boot)
-    summary(d, a.studies, a.nested, a.inner)
-    print(w1.out("w3p_summary.md").read_text())
+    d = run(a.studies, a.nested, a.inner, a.n_boot, a.estimands)
+    suffix = "_sub" if a.estimands else ""
+    summary(d, a.studies, a.nested, a.inner, suffix)
+    print(w1.out(f"w3p_summary{suffix}.md").read_text())
 
 
 if __name__ == "__main__":

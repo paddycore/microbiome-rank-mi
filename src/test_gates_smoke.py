@@ -301,9 +301,9 @@ def test_w3_precision(root):
     """Week-3 precision at Zhou's size, on the w1 and w3 heads already trained above."""
     _run(root, "src/w3_precision.py", "--studies", "60", "--nested", "3", "--inner", "40", "--n-boot", "50")
     d = pd.read_csv(root / "results/mech/w3p_precision.csv")
-    assert {"D", "lr10x - lr1", "M(pre_up)", "M(ens_down)"} <= set(d.estimand)
+    assert {"D", "lr10x - lr1", "M(cov)", "M(pre_up)", "M(ens_down)"} <= set(d.estimand)
     assert (d.sim_sd > 0).all() and d.power_approx.between(0, 1).all()
-    nested = d.estimand.isin(["D", "lr10x - lr1", "M(pre_up)", "M(ens_down)", "M(swap)"])
+    nested = d.estimand.isin(["D", "lr10x - lr1", "M(cov)", "M(pre_up)", "M(ens_down)", "M(swap)"])
     assert (d[nested].n_nested == 3).all() and (d[~nested].n_nested == 0).all()
     assert (root / "results/mech/w3p_summary.md").exists()
 
@@ -344,3 +344,31 @@ def test_w3_shortcut(root):
     finally:
         sys.path.remove(str(root / "src"))
         sys.modules.pop("w3_shortcut", None)
+
+
+def test_w4_confirm(root, tmp_path):
+    """prereg-v2 confirmation on a synthetic cohort: blind scoring reproduces w1's heads, then a one-time join."""
+    rng = np.random.default_rng(4)
+    work = tmp_path / "zhou"
+    work.mkdir()
+    arr, y, _ = _samples(rng, 50, (1, 1), 0.5)
+    runs = [f"ERR{i}" for i in range(len(arr))]
+    np.save(work / "zhou2018_512.npy", arr)
+    (work / "zhou2018_runs.txt").write_text("".join(f"{r}\n" for r in runs))
+    (root / "prereg").mkdir(exist_ok=True)
+    shutil.copy(SRC.parent / "prereg" / "zhou_run_ids.txt", root / "prereg" / "zhou_run_ids.txt")
+    _run(root, "src/w3_zhou.py", "states", "--work", str(work))
+    (root / "results/w3").mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"run": runs, "mapped_pairs": arr[:, :, 1].sum(1)}).to_csv(root / "results/w3/zhou_qc.csv", index=False)
+    _run(root, "src/w4_confirm.py", "score", "--work", str(work), "--seeds", "2", "--jobs", "2")
+    chk = json.loads((root / "results/w4/score_check.json").read_text())
+    assert chk["reproducibility_max_abs_diff"] <= 1e-6 and chk["n_heads"] == 2 * 11 * 2
+    key = tmp_path / "key.tsv"
+    key.write_text("".join(f"{r}\t{'CD' if v else 'HC'}\n" for r, v in sorted(zip(runs, y))))
+    _run(root, "src/w4_confirm.py", "join", "--work", str(work), "--key", str(key), "--no-hash-check", "--n-boot", "50")
+    res = json.loads((root / "results/w4/confirm_result.json").read_text())
+    assert set(res["decision"]) == {"H1", "reversal", "H2", "H3"}
+    assert res["retention"]["CD"]["after_qc"] == int(y.sum()) and "M_cov" in res and "C_lr" in res
+    lo, hi = res["pope"]["D_ci"]
+    assert lo <= res["pope"]["D"] <= hi
+    assert len(pd.read_csv(root / "results/w4/confirm_bodies.csv")) == 2 * 11
