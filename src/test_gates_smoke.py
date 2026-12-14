@@ -258,3 +258,69 @@ def test_w2_micro16s(root):
     assert d[d.mult == 1].valid.all()                                  # lr x1 is its own reference
     assert len(pd.read_csv(out / "w2m_geometry.csv")) == 6
     assert (out / "w2m_summary.md").exists() and (root / "figures/fig_w2m_lr.png").exists()
+
+
+def test_w3_direction(root):
+    """Week-3 direction interventions: the maps hit their target variance, raw heads are w1's T0/pope/paired heads."""
+    _run(root, "src/w3_direction.py", "--train", "--analyze", "--jobs", "2", "--seeds", "2", "--n-boot", "50")
+    out = root / "results/mech"
+    maps = pd.read_csv(out / "w3_maps.csv")
+    cfg = json.loads((out / "w3_config.json").read_text())
+    up = maps[(maps.cell == "pre_up")].iloc[0]
+    assert np.isclose(up.v_dmu_after, cfg["v_ens_geomean"], rtol=1e-6)
+    down = maps[maps.cell == "ens_down"]
+    assert len(down) == 10 and np.allclose(down.v_dmu_after, cfg["v_pre"], rtol=1e-6)
+    ctrl = maps[maps.cell.isin(["pre_rand", "ens_pc"])]
+    assert (ctrl.cos_w_u < 1e-8).all() and np.allclose(ctrl.v_dmu_after, ctrl.v_dmu_before, rtol=1e-6)
+    m = pd.read_csv(out / "w3_m.csv")
+    assert set(m.cell) == set(maps.cell) and m.M.notna().all()
+    assert (out / "w3_summary.md").exists() and (root / "figures/fig_w3_direction.png").exists()
+    import importlib
+    sys.path.insert(0, str(root / "src"))
+    mods = ("gates_common", "w1_mechanism", "w3_direction", "e5b_head", "pope_model", "tokens")
+    try:
+        for mod in mods:
+            sys.modules.pop(mod, None)
+        w1 = importlib.import_module("w1_mechanism")
+        w3 = importlib.import_module("w3_direction")
+        a, b = np.load(w3.score_file("raw")), np.load(w1.score_file("T0", "pope", "paired"))
+        ia = {(str(x), int(s)): i for i, (x, s) in enumerate(zip(a["bodies"], a["seeds"]))}
+        for i, (x, s) in enumerate(zip(b["bodies"], b["seeds"])):
+            assert np.allclose(a["hmp2"][ia[(str(x), int(s))]], b["hmp2"][i], atol=1e-6)
+        # unchanged bodies keep the raw heads inside a cell
+        z = w3.merged("pre_up", {k: a[k] for k in a.files})
+        j = [i for i, x in enumerate(a["bodies"]) if x == "ens2"][0]
+        assert np.array_equal(z["risk_ileum"][j], a["risk_ileum"][j])
+    finally:
+        sys.path.remove(str(root / "src"))
+        for mod in mods:
+            sys.modules.pop(mod, None)
+
+
+def test_w3_precision(root):
+    """Week-3 precision at Zhou's size, on the w1 and w3 heads already trained above."""
+    _run(root, "src/w3_precision.py", "--studies", "60", "--nested", "3", "--inner", "40", "--n-boot", "50")
+    d = pd.read_csv(root / "results/mech/w3p_precision.csv")
+    assert {"D", "lr10x - lr1", "M(pre_up)", "M(ens_down)"} <= set(d.estimand)
+    assert (d.sim_sd > 0).all() and d.power_approx.between(0, 1).all()
+    nested = d.estimand.isin(["D", "lr10x - lr1", "M(pre_up)", "M(ens_down)", "M(swap)"])
+    assert (d[nested].n_nested == 3).all() and (d[~nested].n_nested == 0).all()
+    assert (root / "results/mech/w3p_summary.md").exists()
+
+
+def test_w3_zhou_states(root, tmp_path):
+    """Zhou hidden states for the 12 bodies from a mapped (n, 512, 2) array, in e5_states' format."""
+    rng = np.random.default_rng(3)
+    work = tmp_path / "zhou"
+    work.mkdir()
+    arr, _, _ = _samples(rng, 6, (1, 1), 0.5)
+    np.save(work / "zhou2018_512.npy", arr)
+    (work / "zhou2018_runs.txt").write_text("".join(f"ERR{i}\n" for i in range(len(arr))))
+    (root / "prereg").mkdir(exist_ok=True)
+    shutil.copy(SRC.parent / "prereg" / "zhou_run_ids.txt", root / "prereg" / "zhou_run_ids.txt")
+    _run(root, "src/w3_zhou.py", "states", "--work", str(work))
+    files = sorted((work / "features").glob("e5_*_zhou2018.npz"))
+    assert len(files) == 12
+    z = np.load(work / "features/e5_ens3_zhou2018.npz")
+    assert z["cls"].shape[:2] == (len(arr), 6) and "y" not in z.files
+    assert len((root / "results/w3/zhou_digests.txt").read_text().splitlines()) == 3 + 12
