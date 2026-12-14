@@ -1,0 +1,41 @@
+{
+ "head": {
+  "kind": "mlp",
+  "loss": "mse",
+  "balance": "sampler",
+  "init_std": 0.02,
+  "dropout": 0.2,
+  "lr": 0.01,
+  "momentum": 0.9,
+  "batch_size": 32,
+  "epochs": 20
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "bodies": [
+  "pre120",
+  "ens1",
+  "ens2",
+  "ens3",
+  "ens4",
+  "ens5",
+  "ens6",
+  "ens7",
+  "ens8",
+  "ens9",
+  "ens10"
+ ],
+ "torch_seed": "1000 * index(model in e5b_head.ALL_MODELS) + seed",
+ "features": "E5 cache, CLS of hidden state 5",
+ "train_rows": "gate_common.agp_split()[0] (AGP 80%, grouped by inferred patient)"
+}
