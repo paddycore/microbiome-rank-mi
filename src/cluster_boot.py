@@ -23,12 +23,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SUBJECTS = ROOT / "data" / "subjects"
 
 
-def load_groups(cohort, n=None):
+def load_groups(cohort, n=None, path=None):
     """Integer subject codes (0..G-1, by first appearance) for each row of `cohort` ('hmp2' or 'hv').
 
     Raises FileNotFoundError when the linking table is missing, so a caller never silently falls back to samples.
     """
-    t = pd.read_csv(SUBJECTS / f"{cohort}_subjects.csv")
+    t = pd.read_csv(path or SUBJECTS / f"{cohort}_subjects.csv")
     assert (t["row"].to_numpy() == np.arange(len(t))).all(), "subject table must list every row in order"
     assert t["subject_id"].notna().all(), f"{cohort}: unlinked rows"
     if n is not None:
