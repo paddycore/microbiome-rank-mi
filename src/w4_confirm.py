@@ -26,6 +26,7 @@ Two steps, run in this order and never the other way round:
             H2  C_lr < 0, read only if H1 is supported
             H3  M_cov > 0 (richness and depth carry D), read only if H1 is supported
           Feasibility: fewer than MIN_PER_CLASS persons in either class after QC -> report counts only.
+          Sensitivity: the same analysis on the runs with >= 5,000 mapped pairs (the codex draft's floor).
 
     python src/w4_confirm.py score --jobs 6
     python src/w4_confirm.py join --key <key.tsv>
@@ -52,6 +53,7 @@ HEADS = ["pope", "pope_lr10x"]
 KEY_SHA256 = "1223eaf593209baa5f30089a53b9c26012e0758bb2b6b07d6a1268481a383f36"
 N_BOOT, BOOT_SEED = 5000, 2026
 MIN_PER_CLASS = 20
+SENSITIVITY_FLOOR = 5000           # the codex draft's mapped-pair floor; prereg-v2's primary floor is w3_zhou's 3,000
 OUT = gc.ROOT / "results" / "w4"
 
 
@@ -175,28 +177,10 @@ def estimands(A, bodies, seeds):
     return pre, ens, single
 
 
-def join(work, key_path, check_hash=True, n_boot=N_BOOT):
-    pred_path = work / "w4_predictions.npz"
-    committed = out("predictions.sha256").read_text().split()[0]
-    if check_hash and sha256(pred_path) != committed:
-        raise SystemExit("predictions changed since their SHA-256 was recorded")
-    key = read_key(key_path, check_hash)
-    z = np.load(pred_path)
-    runs = z["runs"].astype(str)
-    missing = [r for r in runs if r not in key]
-    assert not missing, f"{len(missing)} scored runs are not in the key: {missing[:5]}"
-    y = np.array([key[r] for r in runs])
-    retention = {"CD": {"key": sum(v == 1 for v in key.values()), "after_qc": int((y == 1).sum())},
-                 "HC": {"key": sum(v == 0 for v in key.values()), "after_qc": int((y == 0).sum())}}
-    result = {"retention": retention, "n_boot": n_boot, "boot_seed": BOOT_SEED}
-    if min(retention["CD"]["after_qc"], retention["HC"]["after_qc"]) < MIN_PER_CLASS:
-        result["feasibility"] = f"fewer than {MIN_PER_CLASS} persons in a class after QC: no estimands reported"
-        out("confirm_result.json").write_text(json.dumps(result, indent=2))
-        print(result["feasibility"])
-        return result
+def analyse(y, heads, bodies, seeds, S, X, n_boot):
+    """Every estimand and the decisions for one analysis population. Returns (result dict, per-body rows)."""
     draws = class_draws(y, n_boot, BOOT_SEED)
-    heads, bodies, seeds, S = z["heads"].astype(str), z["bodies"].astype(str), z["seeds"], z["scores"]
-    rows, est = [], {}
+    result, rows, est = {"n_cd": int((y == 1).sum()), "n_hc": int((y == 0).sum())}, [], {}
     for h in HEADS:
         sel = heads == h
         A, Ab = aurocs(S[sel], y, draws)
@@ -219,11 +203,10 @@ def join(work, key_path, check_hash=True, n_boot=N_BOOT):
             rows.append({"head": h, "body": body, "auroc_e1": float(A[m, 0].mean()), "auroc_e10": float(A[m, 1].mean()),
                          "e1_ci": ci(Ab[:, m, 0].mean(-1)), "e10_ci": ci(Ab[:, m, 1].mean(-1)),
                          "delta": float((A[m, 1] - A[m, 0]).mean()), "delta_ci": ci((Ab[:, m, 1] - Ab[:, m, 0]).mean(-1))})
-    c_lr = result["pope_lr10x"]["D"] - result["pope"]["D"]
-    result["C_lr"] = {"value": float(c_lr), "ci": ci(est["pope_lr10x"] - est["pope"])}
+    result["C_lr"] = {"value": float(result["pope_lr10x"]["D"] - result["pope"]["D"]),
+                      "ci": ci(est["pope_lr10x"] - est["pope"])}
     sel = heads == "pope"
-    R = residualise(S[sel], confirm_covariates(work, runs))
-    A, Ab = aurocs(R, y, draws)
+    A, Ab = aurocs(residualise(S[sel], X), y, draws)
     pre, ens, _ = estimands(A, bodies[sel], seeds[sel])
     bpre, bens, _ = estimands(Ab, bodies[sel], seeds[sel])
     Dr, bDr = pre.mean() - ens.mean(), bpre.mean(-1) - bens.mean(-1)
@@ -238,9 +221,40 @@ def join(work, key_path, check_hash=True, n_boot=N_BOOT):
     h3 = ("not read (H1 not supported)" if h1 != "supported" else
           "supported" if result["M_cov"]["ci"][0] > 0 else "not supported")
     result["decision"] = {"H1": h1, "reversal": bool(reversal), "H2": h2, "H3": h3}
+    return result, rows
+
+
+def join(work, key_path, check_hash=True, n_boot=N_BOOT):
+    pred_path = work / "w4_predictions.npz"
+    committed = out("predictions.sha256").read_text().split()[0]
+    if check_hash and sha256(pred_path) != committed:
+        raise SystemExit("predictions changed since their SHA-256 was recorded")
+    key = read_key(key_path, check_hash)
+    z = np.load(pred_path)
+    runs = z["runs"].astype(str)
+    missing = [r for r in runs if r not in key]
+    assert not missing, f"{len(missing)} scored runs are not in the key: {missing[:5]}"
+    y = np.array([key[r] for r in runs])
+    X = confirm_covariates(work, runs)
+    mapped = np.exp(X[:, 1])
+    deep = mapped >= SENSITIVITY_FLOOR - 0.5
+    retention = {lab: {"key": sum(v == k for v in key.values()), "after_qc": int((y == k).sum()),
+                       f"at_{SENSITIVITY_FLOOR}": int(((y == k) & deep).sum())} for lab, k in (("CD", 1), ("HC", 0))}
+    result = {"retention": retention, "n_boot": n_boot, "boot_seed": BOOT_SEED}
+    if min(retention["CD"]["after_qc"], retention["HC"]["after_qc"]) < MIN_PER_CLASS:
+        result["feasibility"] = f"fewer than {MIN_PER_CLASS} persons in a class after QC: no estimands reported"
+        out("confirm_result.json").write_text(json.dumps(result, indent=2))
+        print(result["feasibility"])
+        return result
+    args = (z["heads"].astype(str), z["bodies"].astype(str), z["seeds"], z["scores"])
+    result["primary"], rows = analyse(y, *args, X, n_boot)
     pd.DataFrame(rows).to_csv(out("confirm_bodies.csv"), index=False)
+    if min(retention["CD"][f"at_{SENSITIVITY_FLOOR}"], retention["HC"][f"at_{SENSITIVITY_FLOOR}"]) >= MIN_PER_CLASS:
+        h, b, s, S = args
+        result[f"sensitivity_floor_{SENSITIVITY_FLOOR}"], _ = analyse(y[deep], h, b, s, S[..., deep], X[deep], n_boot)
     out("confirm_result.json").write_text(json.dumps(result, indent=2))
-    print(json.dumps(result["decision"]), f"D = {result['pope']['D']:+.3f} {result['pope']['D_ci']}")
+    p = result["primary"]
+    print(json.dumps(p["decision"]), f"D = {p['pope']['D']:+.3f} {p['pope']['D_ci']}")
     return result
 
 

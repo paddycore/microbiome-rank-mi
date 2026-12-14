@@ -367,8 +367,11 @@ def test_w4_confirm(root, tmp_path):
     key.write_text("".join(f"{r}\t{'CD' if v else 'HC'}\n" for r, v in sorted(zip(runs, y))))
     _run(root, "src/w4_confirm.py", "join", "--work", str(work), "--key", str(key), "--no-hash-check", "--n-boot", "50")
     res = json.loads((root / "results/w4/confirm_result.json").read_text())
-    assert set(res["decision"]) == {"H1", "reversal", "H2", "H3"}
-    assert res["retention"]["CD"]["after_qc"] == int(y.sum()) and "M_cov" in res and "C_lr" in res
-    lo, hi = res["pope"]["D_ci"]
-    assert lo <= res["pope"]["D"] <= hi
+    p = res["primary"]
+    assert set(p["decision"]) == {"H1", "reversal", "H2", "H3"}
+    assert res["retention"]["CD"]["after_qc"] == int(y.sum()) and "M_cov" in p and "C_lr" in p
+    lo, hi = p["pope"]["D_ci"]
+    assert lo <= p["pope"]["D"] <= hi
+    deep = arr[:, :, 1].sum(1) >= 5000
+    assert res["retention"]["CD"]["at_5000"] == int((y.astype(bool) & deep).sum())
     assert len(pd.read_csv(root / "results/w4/confirm_bodies.csv")) == 2 * 11

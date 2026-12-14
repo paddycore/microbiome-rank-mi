@@ -16,7 +16,7 @@ Steps (each resumable, each writes only label-free tables):
            neither layout dropped. Zhou's reads carry fixed barcodes (515F at R1 offset 7, 806R at R2 offset 11) and
            about 27% of pairs are reversed.
   map      DADA2 sequence table (src/w3_zhou_dada2.R) -> Pope's vocabulary: the first 140 nt after 515F, exact match,
-           counts of ASVs with the same token summed; the prereg's QC (>= 5,000 mapped pairs, mapped fraction >= 0.50;
+           counts of ASVs with the same token summed; the prereg's QC (>= 3,000 mapped pairs, mapped fraction >= 0.50;
            cohort stops if the median over the 95 runs, failed runs as 0, is < 0.60); top 512 tokens by count, ties
            by ascending vocab ID -> <work>/zhou2018_512.npy (+ _runs.txt), results/w3/zhou_qc.csv
   states   every hidden state of the 12 bodies (ens1..10, pre120, pre0) for the QC-passing runs, as e5_states.py
@@ -59,7 +59,8 @@ RUN_LIST_SHA256 = "5800dbd2bde63afe0829a61b5d1bf28a4883ee9e68766bbdeac23c63ced61
 PRIMER_806R = "GGACTACNVGGGTWTCTAAT"           # Apprill et al. 2015, the EMP reverse primer
 ENA_API = "https://www.ebi.ac.uk/ena/portal/api/filereport"
 ENA_FIELDS = "run_accession,library_layout,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes"
-MIN_MAPPED_PAIRS = 5000                         # prereg: mapped read pairs, before the 512-token cap
+MIN_MAPPED_PAIRS = 3000      # prereg-v2 draft: mapped read pairs before the 512-token cap (codex draft: 5,000; lowered
+                             # after the label-blind depth check, where every run had >= 3,319; 5,000 is a sensitivity)
 MIN_COHORT_MEDIAN_FRAC = 0.60
 K = 512
 COHORT = "zhou2018"
