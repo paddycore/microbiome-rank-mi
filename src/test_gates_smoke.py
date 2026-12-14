@@ -221,3 +221,39 @@ def test_w1_speed(root):
         sys.path.remove(str(root / "src"))
         for mod in mods:
             sys.modules.pop(mod, None)
+
+
+def test_w2_swap(root):
+    """Week-2 component swap: groups cover every differing parameter, all four groups reproduce ens<i>."""
+    _run(root, "src/w2_swap.py", "--extract", "--heads", "--analyze", "--ens", "1", "2", "--seeds", "2", "--jobs", "2",
+         "--n-boot", "50")
+    out = root / "results/mech"
+    chk = json.loads((out / "w2_checks.json").read_text())
+    assert chk["all_differing_params_in_groups"] is True
+    assert all(r["pass"] for r in chk["reproduction"]) and len(chk["reproduction"]) == 2
+    geo = pd.read_csv(out / "w2_geometry.csv")
+    assert len(geo) == (1 + 2 + 2 * 8) * 6                     # pre120, ens1-2, 16 hybrids; 6 layers each
+    d = pd.read_csv(out / "w2_d.csv")
+    assert set(d.model) == set(geo.model)
+    # hybrids that take only groups the fixture never changed (pos, tt) are pre120 itself
+    g5 = geo[geo.layer == 5].set_index("model")
+    assert np.isclose(g5.loc["add_pos_ens1", "var_dmu"], g5.loc["pre120", "var_dmu"], rtol=1e-3)
+    assert (out / "w2_summary.md").exists() and (root / "figures/fig_w2_swap.png").exists()
+
+
+def test_w2_micro16s(root):
+    """Week-2 Micro16S check on synthetic E9-style features (three bodies, 256-d is not needed: 12-d here)."""
+    rng = np.random.default_rng(1)
+    feats = root / "data/processed/features"
+    for b in ("pre", "rand", "bag"):
+        for c in ("agp_ibd", "hmp2", "hv"):
+            y = np.load(root / f"data/processed/{c}_y.npy").ravel().astype(int)
+            X = rng.normal(0, 1, (len(y), 12)) + 0.5 * y[:, None] * rng.normal(0, 1, 12)
+            np.savez_compressed(feats / f"e9_{b}_{c}.npz", X=X.astype(np.float32), y=y)
+    _run(root, "src/w2_micro16s.py", "--train", "--analyze", "--jobs", "2", "--seeds", "2", "--epochs", "12",
+         "--n-boot", "50")
+    out = root / "results/mech"
+    d = pd.read_csv(out / "w2m_d.csv")
+    assert set(d.mult) == {1, 3, 10} and set(d.body) == {"pre", "rand", "bag"}
+    assert len(pd.read_csv(out / "w2m_geometry.csv")) == 6
+    assert (out / "w2m_summary.md").exists() and (root / "figures/fig_w2m_lr.png").exists()
