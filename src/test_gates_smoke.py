@@ -255,5 +255,6 @@ def test_w2_micro16s(root):
     out = root / "results/mech"
     d = pd.read_csv(out / "w2m_d.csv")
     assert set(d.mult) == {1, 3, 10} and set(d.body) == {"pre", "rand", "bag"}
+    assert d[d.mult == 1].valid.all()                                  # lr x1 is its own reference
     assert len(pd.read_csv(out / "w2m_geometry.csv")) == 6
     assert (out / "w2m_summary.md").exists() and (root / "figures/fig_w2m_lr.png").exists()

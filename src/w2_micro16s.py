@@ -133,7 +133,20 @@ def deltas(n_boot):
                     r["D_pre_vs_body"] = dl[j["pre"]] - dl[j[b]]
                     r["ci_lo"], r["ci_hi"] = np.percentile(dlb[:, j["pre"]] - dlb[:, j[b]], [2.5, 97.5])
                 rows.append(r)
-    return pd.DataFrame(rows)
+    d = pd.DataFrame(rows)
+    # validity (w1's rule): in-domain AGP hold-out patient AUROC at epoch 10 may not fall by more than 0.05 against
+    # lr x1 on the same body; otherwise Δ and D at that lr are not read
+    c = curves_cache()
+    e10 = c[(c["set"] == "agp_holdout") & (c.epoch == w1.E10)].groupby(["body", "mult"]).auroc.mean()
+    d["agp_e10"] = [e10[(b, m)] for b, m in zip(d.body, d.mult)]
+    d["agp_drop_vs_x1"] = [e10[(b, 1)] - e10[(b, m)] for b, m in zip(d.body, d.mult)]
+    d["valid"] = d.agp_drop_vs_x1 <= 0.05
+    return d
+
+
+@lru_cache(maxsize=None)
+def curves_cache():
+    return curves()
 
 
 def geometry():
@@ -211,11 +224,14 @@ def summary(c, d, geo, n_boot):
         g = g.set_index("epoch").auroc
         L.append(f"| {gc.SET_NAMES[st]} | {b} | x{mult} | {int(g.idxmax())} | " + " | ".join(f"{g.loc[e]:.3f}" for e in ep) + " |")
     L += ["", "## C. Δ = AUROC(e10) − AUROC(e1), and D(pre vs body)", "",
-          "| set | lr | body | Δ | AUROC e1 → e10 | D(pre vs body) |", "|---|---|---|---|---|---|"]
+          "| set | lr | body | Δ | AUROC e1 → e10 | D(pre vs body) | AGP hold-out e10 (drop vs x1) | valid |",
+          "|---|---|---|---|---|---|---|---|"]
     for _, r in d.iterrows():
         dd = "" if r.body == "pre" else f"{r.D_pre_vs_body:+.3f} [{r.ci_lo:+.3f}, {r.ci_hi:+.3f}]"
         L.append(f"| {gc.SET_NAMES[r['set']]} | x{r.mult} | {r.body} | {r.delta:+.3f} | {r.auroc_e1:.3f} → "
-                 f"{r.auroc_e10:.3f} | {dd} |")
+                 f"{r.auroc_e10:.3f} | {dd} | {r.agp_e10:.3f} ({r.agp_drop_vs_x1:+.3f}) | {'yes' if r.valid else 'NO'} |")
+    L += ["", "valid: the AGP hold-out AUROC at epoch 10 fell by at most 0.05 against lr x1 on the same body "
+          "(w1's rule); Δ and D on rows marked NO are not read."]
     L += ["", "![Micro16S](../../figures/fig_w2m_lr.png)", ""]
     w1.out("w2m_summary.md").write_text("\n".join(L) + "\n")
 
@@ -232,7 +248,7 @@ def main():
     if a.train:
         train(list(range(a.seeds)), a.epochs, a.jobs)
     if a.analyze:
-        c = curves()
+        c = curves_cache()
         c.to_csv(w1.out("w2m_curves.csv"), index=False)
         d = deltas(a.n_boot)
         d.to_csv(w1.out("w2m_d.csv"), index=False)
