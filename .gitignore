@@ -34,3 +34,6 @@ docs/
 
 # Tataru & David per-sample tables (src/link_subjects.py), if obtained
 data/tataru/
+
+# gate checks (prereg/gates_v1.md): cached features and head weights
+data/gates/
