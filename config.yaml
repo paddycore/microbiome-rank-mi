@@ -65,3 +65,39 @@ e5c:
   seed: 0
   n_bins: 3                              # richness tertiles for the stratified AUROC
   e5b_epochs: [1, 50]                    # extension: E5b heads stopped early vs trained long (results/preds/e5b_pope_80.npz)
+
+# Gate checks before choosing the next research direction (prereg/gates_v1.md). Frozen at tag prereg-v1:
+# change nothing here after a gate has been run.
+gates:
+  out_dir: results/gates
+  heavy_dir: data/processed/features/gates      # git-ignored: random-encoder states, head weights
+  risk_meta: results/e11_meta.csv               # E11's RISK table (rows of data/processed/risk_512.npy)
+  risk_samples: risk_512.npy                    # in data/processed/
+  risk_sets: [set_ileum, set_rectum]            # secondary cohorts; set_stool has 6 controls and is reported only
+  subjects:                                     # one table per cohort: row, sample_id, subject_id, label (+ id_type)
+    agp_ibd: data/subjects/inferred/agp_ibd_subjects_calibrated.csv   # inferred by G0 (same method as infer_clusters.py)
+    hmp2: data/subjects/inferred/hmp2_subjects_calibrated.csv         # inferred (Tataru tables offline)
+    hv: data/subjects/hv_subjects.csv                                 # real: Qiita 1629 patientnumber
+    risk: data/subjects/risk_subjects.csv                             # real: Qiita 1939 host_subject_id (via E11)
+  id_type: {agp_ibd: inferred, hmp2: inferred, hv: real, risk: real}
+  n_boot: 2000
+  boot_seed: 0
+  agp_holdout_fold: 0                           # StratifiedGroupKFold(5, shuffle, random_state=0) on AGP subjects
+  g0:
+    cache_samples: 20
+    cache_atol: 1.0e-4
+  g1:
+    seeds: [0, 1, 2, 3, 4]
+    probe_alphas_log10: [-3, 5, 17]             # np.logspace(-3, 5, 17)
+    n_folds: 5
+    lr_C: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0]
+  g2:
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    epochs: 20
+    delta_epochs: [1, 10]
+    layer: 5
+  g3:
+    zca_eps: 1.0e-3                             # x mean eigenvalue
+    zca_fallback_eps: [1.0e-2, 1.0e-1]
+    pca_var: 0.95
+    ridge_C_log10: [-5, 2, 36]                  # np.logspace(-5, 2, 36)
