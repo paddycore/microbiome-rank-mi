@@ -2,7 +2,7 @@
 
   figures/fig_e5b_epochs.png     Figure 5, AUROC vs epochs of head training (Pope's recipe, head on 80% of AGP-IBD):
                                  A ensemble of 10 heads on Pope's bodies, B single heads on those bodies,
-                                 C single heads on pre120, D single heads on pre0.
+                                 C single heads on pre120, D single heads on pre105.
                                  If HB1 holds, the hold-out line rises while the cross-study lines fall.
   figures/fig_e5b_lr.png         the same four panels against C, with (solid) and without (dashed) a scaler (HB2, HB3)
   figures/fig_e5b_ablation.png   each ablation against Pope's recipe, ensemble level (HB4)
@@ -34,7 +34,7 @@ SURFACE, INK, INK2, GRID = p0.SURFACE, p0.INK, p0.INK2, p0.GRID
 COLORS = {"HMP2": "#2a78d6", "Halfvarson": "#eb6834", SET_NAMES[HOLDOUT]: "#1baf7a"}     # validated all-pairs, light mode
 CONFIG_COLORS = dict(zip(CONFIGS, ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]))  # validated, lines
 PANELS = {"ensemble": "A  Ensemble of 10 heads, Pope's bodies", "members": "B  Single heads, Pope's bodies",
-          "pre120": "C  Single heads, pretrained body (pre120)", "pre0": "D  Single heads, untrained body (pre0)"}
+          "pre120": "C  Single heads, pretrained body (pre120)", "pre105": "D  Single heads, pretrained body, epoch 105 (pre105)"}
 DASHED = (0, (4, 2))
 EPOCH_TICKS = [0, 1, 2, 5, 10, 20, 50]
 

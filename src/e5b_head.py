@@ -2,7 +2,7 @@
 
 Every head here is trained on frozen features: the cached [CLS] of hidden state 5 (src/e5_states.py), the vector
 Pope's head reads. Bodies: ens1..ens10 (Pope's fine-tuned models), pre120 (the pretrained checkpoint they were
-fine-tuned from), pre0 (untrained).
+fine-tuned from), pre105 (the epoch-105 pretrained checkpoint; was 'pre0', not untrained).
 
 Pope's recipe, read from finetune_discriminator/ (begin.py, pretrain_hf.py, dataset.py, run_agp_HF_SH_cross_gen_*.sh):
   head      transformers' ElectraClassificationHead: dropout, dense 200 -> 200, GELU, dropout, dense 200 -> 2

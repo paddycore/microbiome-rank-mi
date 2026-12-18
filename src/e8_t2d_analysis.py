@@ -87,7 +87,7 @@ def main():
     classifiers = [pm.load_classifier(d) for d in pm.ensemble_dirs()]
     bodies = {f"ens{i}": c.electra for i, c in enumerate(classifiers, 1)}
     bodies["pre120"] = pm.load_encoder()
-    bodies["pre0"] = pm.load_encoder(pm.path("pretrained_dir") / pm.CFG["e5"]["untrained_checkpoint"])
+    bodies["pre105"] = pm.load_encoder(pm.path("pretrained_dir") / pm.CFG["e5"]["epoch105_checkpoint"])
     rows, per_sample = [], []
     for v in VARIANTS:
         counts = [p[4][v] for p in profiles]

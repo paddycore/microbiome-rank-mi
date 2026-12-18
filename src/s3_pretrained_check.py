@@ -13,7 +13,10 @@ finetune_discriminator/dataset.py) and passes `inputs_embeds` to the ELECTRA mod
 
 Functional test (verifies loading AND row alignment at once): replace 15% of each sample's taxa with random vocab
 IDs and ask the pretrained replaced-token head to find them (AUROC over token positions). Controls: the same
-with vocab_embeddings rows shuffled, and the epoch-0 checkpoint.
+with vocab_embeddings rows shuffled, and the earliest genuine checkpoint (epoch 15).
+
+Correction (Dec 2026): 5head5layer_epoch0_disc is byte-identical to epoch 105 (G0), so it is skipped here; this script
+used to report it as "epoch 0 (saved after 1st epoch)" and compare epoch 0 with 120 through it.
 
 Writes reports/s3_pretrained_feasibility.md.
 """
@@ -78,6 +81,7 @@ def main():
     vocab_emb = np.load(RAW / "vocab_embeddings.npy")
     assert [int(x) for x in (ROOT / "data" / "processed" / "vocab.txt").read_text().split()] == list(range(N_VOCAB))
     ckpts = sorted(CKPT_ROOT.glob("5head5layer_epoch*_disc"), key=lambda p: int(p.name.split("epoch")[1].split("_")[0]))
+    ckpts = [c for c in ckpts if c.name != "5head5layer_epoch0_disc"]   # a copy of epoch 105, not epoch 0 (G0)
 
     # 1. state dicts
     sds = {c.name: torch.load(c / "pytorch_model.bin", map_location="cpu", weights_only=True) for c in ckpts}
@@ -93,7 +97,7 @@ def main():
           f"{all(torch.equal(sd['electra.embeddings.word_embeddings.weight'], W) for sd in sds.values())}. "
           f"Max |diff| to `vocab_embeddings.npy` rows: {np.abs(W[:N_VOCAB].double().numpy() - vocab_emb).max():.2f}. "
           "**It is an unused random init** - Pope feeds `inputs_embeds` from a separate embedding layer.",
-          f"- Trained between epoch 0 and 120: position embeddings {changed('electra.embeddings.position_embeddings.weight')}, "
+          f"- Changed between epoch {ckpts[0].name.split('epoch')[1].split('_')[0]} and 120: position embeddings {changed('electra.embeddings.position_embeddings.weight')}, "
           f"embeddings_project {changed('electra.embeddings_project.weight')}, encoder layer 0 query "
           f"{changed('electra.encoder.layer.0.attention.self.query.weight')}, replaced-token head "
           f"{changed('discriminator_predictions.dense.weight')}.",
@@ -120,12 +124,12 @@ def main():
     table = input_table(vocab_emb)
     shuffled = input_table(vocab_emb[np.random.default_rng(1).permutation(N_VOCAB)])
     m120, loading = ElectraForPreTraining.from_pretrained(CKPT_ROOT / ckpts[-1].name, output_loading_info=True)
-    m0 = ElectraForPreTraining.from_pretrained(CKPT_ROOT / ckpts[0].name)
+    m_first = ElectraForPreTraining.from_pretrained(CKPT_ROOT / ckpts[0].name)
     torch.manual_seed(SEED)
     mrand = ElectraForPreTraining(ElectraConfig(**{k: v for k, v in cfg_for_init(ckpts[-1]).items()}))
     conds = [("epoch 120", m120, "vocab_embeddings.npy, row j = ID j", table),
              ("epoch 120", m120, "rows shuffled (control)", shuffled),
-             ("epoch 0 (saved after 1st epoch)", m0, "vocab_embeddings.npy, row j = ID j", table),
+             (f"{ckpts[0].name.split('_')[1]} (earliest genuine checkpoint)", m_first, "vocab_embeddings.npy, row j = ID j", table),
              ("random init, same config (control)", mrand, "vocab_embeddings.npy, row j = ID j", table)]
     res = {}
     for mname, model, tname, tab in conds:

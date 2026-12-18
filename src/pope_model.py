@@ -85,8 +85,23 @@ def load_classifier(ckpt_dir):
     return ElectraForSequenceClassification.from_pretrained(ckpt_dir).eval().to(device())
 
 
+# Dryad's pretrainedmodels/5head5layer_epoch0_disc is byte-identical to 5head5layer_epoch105_disc (G0, Dec 2026): it is
+# not an untrained model, and loading it under that name is what made "pre0" look like an untrained control.
+MISLABELLED_CHECKPOINTS = {"5head5layer_epoch0_disc": "5head5layer_epoch105_disc"}
+
+
+def check_checkpoint(ckpt_dir):
+    """Refuse a checkpoint whose name misstates what it holds; return the path otherwise."""
+    name = Path(ckpt_dir).name
+    if name in MISLABELLED_CHECKPOINTS:
+        raise ValueError(f"{name} is a byte-identical copy of {MISLABELLED_CHECKPOINTS[name]}, not an untrained model. "
+                         f"Load {MISLABELLED_CHECKPOINTS[name]} by its own name; for an untrained control build a fresh "
+                         f"ElectraModel(config) with a fixed seed.")
+    return ckpt_dir
+
+
 def load_encoder(ckpt_dir=None):
-    ckpt_dir = ckpt_dir or path("pretrained_dir") / CFG["e4"]["encoder_checkpoint"]
+    ckpt_dir = check_checkpoint(ckpt_dir or path("pretrained_dir") / CFG["e4"]["encoder_checkpoint"])
     return ElectraModel.from_pretrained(ckpt_dir).eval().to(device())
 
 

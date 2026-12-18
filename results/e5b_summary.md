@@ -1,6 +1,6 @@
 # E5b summary
 
-_Generated 2026-11-02 14:52 by `src/e5b_report.py`._
+_Generated 2026-12-18 11:10 by `src/e5b_report.py`._
 
 CIs ignore repeated samples per patient (no subject IDs ship with the data), so they are too narrow. The AGP-IBD hold-out shares patients with the training rows, so in-domain numbers are an upper bound.
 
@@ -83,7 +83,7 @@ Head trained on 6856 AGP-IBD rows. Mean [min–max]: over seeds for the ensemble
 | 40 | 8600 | 0.538 [0.489–0.596] | 0.641 [0.573–0.701] | 0.738 [0.727–0.745] |
 | 50 | 10750 | 0.483 [0.449–0.513] | 0.617 [0.569–0.663] | 0.733 [0.731–0.735] |
 
-**D  Single heads, untrained body (pre0)**
+**D  Single heads, pretrained body, epoch 105 (pre105)**
 
 | Epoch | Steps | HMP2 | Halfvarson | AGP-IBD hold-out |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ Trained on 6856 AGP-IBD rows. Ensemble: mean P(IBD) over the 10 bodies, with a b
 | 100.0 | raw | 0.475 | 0.473 | 0.714 |
 | 100.0 | scaled | 0.442 | 0.432 | 0.707 |
 
-**D  Single heads, untrained body (pre0)**
+**D  Single heads, pretrained body, epoch 105 (pre105)**
 
 | C | Features | HMP2 | Halfvarson | AGP-IBD hold-out |
 |---|---|---|---|---|

@@ -27,8 +27,8 @@ batch,unique,probe ens10 cls L5,0.0605,0.2173,0.1568,0.2246
 batch,unique,probe ens10 mean L5,0.0514,0.2077,0.1563,0.1974
 batch,unique,probe pre120 cls L5,0.0339,0.1865,0.1525,0.1962
 batch,unique,probe pre120 mean L5,0.0253,0.1799,0.1546,0.2054
-batch,unique,probe pre0 cls L5,0.0205,0.1747,0.1542,0.1907
-batch,unique,probe pre0 mean L5,0.0045,0.1614,0.1569,0.2133
+batch,unique,probe pre105 cls L5,0.0205,0.1747,0.1542,0.1907
+batch,unique,probe pre105 mean L5,0.0045,0.1614,0.1569,0.2133
 specificity,em,"rho(P(IBD), richness)",-0.4726,-0.6278,-0.3014,
 specificity,em,"rho(P(IBD), log10 V4 reads)",-0.1107,-0.3156,0.0877,
 specificity,em,"rho(P(IBD), log10 read pairs)",0.0986,-0.1035,0.2919,
@@ -57,8 +57,8 @@ batch,em,probe ens10 cls L5,0.051,0.1926,0.1417,0.1815
 batch,em,probe ens10 mean L5,0.0705,0.2267,0.1562,0.2105
 batch,em,probe pre120 cls L5,0.0215,0.1737,0.1521,0.2147
 batch,em,probe pre120 mean L5,0.0362,0.1933,0.1571,0.1922
-batch,em,probe pre0 cls L5,0.0389,0.1878,0.1489,0.1913
-batch,em,probe pre0 mean L5,0.0649,0.2277,0.1628,0.2015
+batch,em,probe pre105 cls L5,0.0389,0.1878,0.1489,0.1913
+batch,em,probe pre105 mean L5,0.0649,0.2277,0.1628,0.2015
 specificity,em_min2,"rho(P(IBD), richness)",-0.3156,-0.4713,-0.1433,
 specificity,em_min2,"rho(P(IBD), log10 V4 reads)",0.1117,-0.1035,0.2935,
 specificity,em_min2,"rho(P(IBD), log10 read pairs)",0.2047,0.0091,0.3934,
@@ -87,5 +87,5 @@ batch,em_min2,probe ens10 cls L5,0.0366,0.1864,0.1498,0.2162
 batch,em_min2,probe ens10 mean L5,0.0738,0.2334,0.1596,0.2337
 batch,em_min2,probe pre120 cls L5,0.0356,0.2008,0.1653,0.1763
 batch,em_min2,probe pre120 mean L5,0.0762,0.2343,0.1582,0.2196
-batch,em_min2,probe pre0 cls L5,0.0216,0.1946,0.1731,0.1956
-batch,em_min2,probe pre0 mean L5,0.0869,0.2424,0.1554,0.241
+batch,em_min2,probe pre105 cls L5,0.0216,0.1946,0.1731,0.1956
+batch,em_min2,probe pre105 mean L5,0.0869,0.2424,0.1554,0.241

@@ -5,7 +5,8 @@ entries, relative abundance renormalised within them, each ASV replaced by its M
 (src/e9_micro16s_embed.py). Three frozen bodies, 256-d each:
 
   pre    the pretrained Micro16S transformer (checkpoint_epoch_016), mean of its token outputs
-  rand   the same architecture, randomly initialised (seed 0): the counterpart of pre0
+  rand   the same architecture, randomly initialised (seed 0): a genuine random init (Pope's
+         release has none: its 'epoch0' file is epoch 105)
   bag    the abundance-weighted mean of the ASV embeddings, no transformer
 
 Heads: Pope's recipe (e5b_head.train_head, POPE) on features standardised with the AGP 80% statistics (the three bodies

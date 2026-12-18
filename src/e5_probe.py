@@ -1,6 +1,6 @@
 """E5 step 2: linear probes on every layer -- where is cohort identity, and how much is just depth / taxa count?
 
-For each model (ens1..ens10, pre120, pre0; src/e5_states.py), hidden state 0..5, pooling ([CLS] or mean over
+For each model (ens1..ens10, pre120, pre105; src/e5_states.py), hidden state 0..5, pooling ([CLS] or mean over
 taxa) and probe capacity C:
 
   cohort          which cohort (AGP / HMP2 / Halfvarson) a sample came from; AGP subsampled (config e5.agp_subsample)
@@ -36,7 +36,7 @@ from e5_states import load_states
 
 E5 = pm.CFG["e5"]
 CSV_PATH = RESULTS / "e5.csv"
-MODELS = [f"ens{i}" for i in range(1, 11)] + ["pre120", "pre0"]
+MODELS = [f"ens{i}" for i in range(1, 11)] + ["pre120", "pre105"]
 LAYERS = range(6)
 POOLINGS = ("cls", "mean")
 COLUMNS = ["model", "layer", "pooling", "C", "task", "score", "control", "selectivity", "n", "seconds", "timestamp"]
@@ -161,10 +161,10 @@ def main():
     meta = load_meta()
     rows = cohort_rows(meta)
     if args.quick:
-        grid = [(m, l, p, E5["C_main"]) for m in ("ens1", "pre0") for l in (0, 5) for p in POOLINGS]
+        grid = [(m, l, p, E5["C_main"]) for m in ("ens1", "pre105") for l in (0, 5) for p in POOLINGS]
     else:
         grid = [(m, l, p, E5["C_main"]) for m in MODELS for l in LAYERS for p in POOLINGS]
-        grid += [(m, l, p, C) for m in ("ens1", "pre120", "pre0") for l in LAYERS for p in POOLINGS
+        grid += [(m, l, p, C) for m in ("ens1", "pre120", "pre105") for l in LAYERS for p in POOLINGS
                  for C in E5["C"] if C != E5["C_main"]]
     t0 = time.time()
     results = Parallel(n_jobs=args.jobs, verbose=5)(delayed(cell)(*g, meta, rows) for g in grid)

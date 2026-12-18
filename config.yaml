@@ -33,7 +33,9 @@ e4:
 
 e5:
   cohorts: [agp_ibd, hmp2, hv]           # the probe's classes for "which cohort"
-  untrained_checkpoint: 5head5layer_epoch0_disc   # random-embedding control (Bendidi et al. 2024)
+  epoch105_checkpoint: 5head5layer_epoch105_disc  # 'pre105'. Was 'pre0' (5head5layer_epoch0_disc), used as an untrained
+                                                  # control until G0 (Dec 2026) found that file byte-identical to epoch 105:
+                                                  # Dryad ships no untrained checkpoint. See README, Correction.
   C: [0.01, 0.1, 1.0]                    # probe capacity sweep (guide: report all three)
   C_main: 0.1
   n_folds: 5
@@ -42,7 +44,7 @@ e5:
 
 e5b:
   layer: 5                               # hidden state Pope's head reads ([CLS] of the last encoder layer)
-  control_models: [pre120, pre0]         # the same heads on bodies that never met Pope's head
+  control_models: [pre120, pre105]       # the same heads on bodies that never met Pope's head (both pretrained)
   seeds: [0, 1, 2, 3, 4]                 # per model: init, dropout, batch order
   epochs: 50                             # epoch sweep (the shipped models stopped after 1)
   checkpoints: [0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 30, 40, 50]   # epochs scored; 0 = untrained head

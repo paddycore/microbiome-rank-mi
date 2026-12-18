@@ -3,7 +3,9 @@
 Models (one cache file per model x cohort):
   ens1..ens10  the bodies of Pope's 10 fine-tuned classifiers (ensemble.zip), the model that transfers
   pre120       the pretrained checkpoint they were fine-tuned from (E4b: does not transfer with a linear head)
-  pre0         the epoch-0 checkpoint, the untrained "random embedding" control (Bendidi et al. 2024)
+  pre105       the epoch-105 pretrained checkpoint. Until Dec 2026 this was "pre0", loaded from
+               5head5layer_epoch0_disc and called untrained; that file is byte-identical to epoch 105 (README,
+               Correction). It is a second pretrained body, not an untrained control.
 Inputs: AGP-IBD, HMP2, Halfvarson in Pope's order (src/pope_model.py). Stored: [CLS] and mean-over-taxa vectors of
 hidden states 0..5, float16, in data/processed/features/e5_<model>_<cohort>.npz (cls, mean: n x 6 x 200).
 
@@ -43,7 +45,7 @@ def models():
     """name -> (loader, classifier or None). Loaders are lazy so skipped models cost nothing."""
     out = {f"ens{i}": (lambda d=d: pm.load_classifier(d)) for i, d in enumerate(pm.ensemble_dirs(), start=1)}
     out["pre120"] = lambda: pm.load_encoder()
-    out["pre0"] = lambda: pm.load_encoder(pm.path("pretrained_dir") / E5["untrained_checkpoint"])
+    out["pre105"] = lambda: pm.load_encoder(pm.path("pretrained_dir") / E5["epoch105_checkpoint"])
     return out
 
 

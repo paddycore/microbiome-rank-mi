@@ -20,9 +20,9 @@
 | Pope fine-tuned | AGP-IBD hold-out | 0.95 [0.86–0.99] | 100% | 0.693 | 0.756 |
 | Pope fine-tuned | HMP2 | 0.50 [-0.08–0.71] | 15% | 0.700 | 0.552 |
 | Pope fine-tuned | Halfvarson | 0.30 [-0.33–0.58] | 8% | 0.746 | 0.486 |
-| Pope pretrained / untrained | AGP-IBD hold-out | 0.86 [0.66–0.88] | 100% | 0.627 | 0.756 |
-| Pope pretrained / untrained | HMP2 | 0.22 [-0.13–0.29] | 0% | 0.606 | 0.548 |
-| Pope pretrained / untrained | Halfvarson | 0.13 [-0.11–0.28] | 0% | 0.663 | 0.471 |
+| Pope pretrained (epochs 105 and 120) | AGP-IBD hold-out | 0.86 [0.66–0.88] | 100% | 0.627 | 0.756 |
+| Pope pretrained (epochs 105 and 120) | HMP2 | 0.22 [-0.13–0.29] | 0% | 0.606 | 0.548 |
+| Pope pretrained (epochs 105 and 120) | Halfvarson | 0.13 [-0.11–0.28] | 0% | 0.663 | 0.471 |
 
 ## Micro16S spaces
 

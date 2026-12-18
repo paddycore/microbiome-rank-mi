@@ -9,8 +9,10 @@ Micro16S bodies), standardised with the AGP 80% statistics:
                      the C -> 0 limit of L2 logistic regression), (b) LR at C = 1e-4, (c) LR at C = 1, all fitted on AGP 80%
   separation         |Δμ_test|: how far apart the test classes are in this space, whatever the direction
 
-Usage: python src/e10_alignment.py     (-> results/e10.csv, results/e10_summary.md, figures/fig_e10_alignment.png)
+Usage: python src/e10_alignment.py            (-> results/e10.csv, results/e10_summary.md, figures/fig_e10_alignment.png)
+       python src/e10_alignment.py --report   (summary and figure again from results/e10.csv; needs no cached features)
 """
+import argparse
 import textwrap
 
 import matplotlib.pyplot as plt
@@ -32,7 +34,7 @@ COHORTS = pm.CFG["e5"]["cohorts"]
 FEATURES = pm.path("features_dir")
 CSV, SUMMARY = RESULTS / "e10.csv", RESULTS / "e10_summary.md"
 N_NULL = 200
-FAMILY_COLORS = {"Pope fine-tuned": "#2a78d6", "Pope pretrained / untrained": "#eb6834", "Micro16S": "#1baf7a"}  # validated all-pairs
+FAMILY_COLORS = {"Pope fine-tuned": "#2a78d6", "Pope pretrained (epochs 105 and 120)": "#eb6834", "Micro16S": "#1baf7a"}  # validated all-pairs
 
 
 def cosine(a, b):
@@ -65,7 +67,7 @@ def analyse(feats, seed=0):
 
 
 def pope_model_rows(model):
-    family = "Pope fine-tuned" if model.startswith("ens") else "Pope pretrained / untrained"
+    family = "Pope fine-tuned" if model.startswith("ens") else "Pope pretrained (epochs 105 and 120)"
     e5 = {c: np.load(state_path(model, c)) for c in COHORTS}
     e7 = {c: np.load(FEATURES / f"e7_{model}_{c}.npz") for c in COHORTS}
     spaces = [(f"{pooling} L{layer}", {c: (e5[c][pooling][:, layer].astype(np.float32), e5[c]["y"].astype(int)) for c in COHORTS})
@@ -134,10 +136,15 @@ def summary(d):
 
 
 def main():
-    jobs = [delayed(pope_model_rows)(m) for m in h.ALL_MODELS] + [delayed(micro16s_rows)(b) for b in ("pre", "rand", "bag")]
-    rows = [r for part in Parallel(n_jobs=4, verbose=0)(jobs) for r in part]
-    d = pd.DataFrame(rows)
-    d.round(4).to_csv(CSV, index=False)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--report", action="store_true", help="rebuild the summary and figure from results/e10.csv")
+    if ap.parse_args().report:
+        d = pd.read_csv(CSV)
+    else:
+        jobs = [delayed(pope_model_rows)(m) for m in h.ALL_MODELS] + [delayed(micro16s_rows)(b) for b in ("pre", "rand", "bag")]
+        rows = [r for part in Parallel(n_jobs=4, verbose=0)(jobs) for r in part]
+        d = pd.DataFrame(rows)
+        d.round(4).to_csv(CSV, index=False)
     figure(d[d.test_set != h.SET_NAMES[h.HOLDOUT]], FIGURES / "fig_e10_alignment.png")
     summary(d)
 

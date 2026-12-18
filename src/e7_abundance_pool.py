@@ -8,7 +8,7 @@ better with only its most abundant taxa. Here abundance goes in directly, as wei
   abund           mean weighted by relative abundance
   abund_shuffled  control: the same weights shuffled among the sample's taxa (same weight shape, wrong taxa)
 
-Heads: Pope's recipe from E5b (train_head, POPE, AGP 80%, 5 seeds, the same checkpoints), on ens1..ens10, pre120, pre0.
+Heads: Pope's recipe from E5b (train_head, POPE, AGP 80%, 5 seeds, the same checkpoints), on ens1..ens10, pre120, pre105.
 
 Usage: python src/e7_abundance_pool.py --extract     (forward passes, ~25 min on CPU; existing files are skipped)
        python src/e7_abundance_pool.py --heads       (-> results/e7.csv, results/preds/e5b_e7_<pooling>_80.npz)

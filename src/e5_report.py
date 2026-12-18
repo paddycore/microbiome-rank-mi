@@ -9,7 +9,8 @@
   results/e5_summary.md       every number, both poolings, and the probe-capacity sweep (C)
 
 Ensemble = Pope's 10 fine-tuned models: line = mean over the 10, band = their min-max. pre120 = the pretrained
-checkpoint they were fine-tuned from; pre0 = untrained (random-embedding control).
+checkpoint they were fine-tuned from; pre105 = the epoch-105 pretrained checkpoint (shipped as 'epoch0', once
+mistaken for an untrained control: README, Correction).
 """
 import textwrap
 from datetime import datetime
@@ -25,9 +26,9 @@ from _paths import FIGURES, RESULTS
 
 E5 = pm.CFG["e5"]
 SURFACE, INK, INK2, GRID = p0.SURFACE, p0.INK, p0.INK2, p0.GRID
-GROUPS = {"ensemble": "#2a78d6", "pre120": "#eb6834", "pre0": "#1baf7a"}   # validated categorical order (Phase 0)
-LABELS = {"ensemble": "Pope ensemble (fine-tuned, n=10)", "pre120": "pretrained, before fine-tuning",
-          "pre0": "untrained (control)"}
+GROUPS = {"ensemble": "#2a78d6", "pre120": "#eb6834", "pre105": "#1baf7a"}   # validated categorical order (Phase 0)
+LABELS = {"ensemble": "Pope ensemble (fine-tuned, n=10)", "pre120": "pretrained, epoch 120 (before fine-tuning)",
+          "pre105": "pretrained, epoch 105"}
 
 
 def load():
@@ -131,7 +132,7 @@ def summary_md(d, base, path):
                     L.append(f"| {LABELS[group]} | " + " | ".join(rng(x, key) for _, x in r.iterrows()) + " |")
     L.append("\n## Probe capacity (mean pooling): cohort selectivity by C\n")
     L += ["| Model | C | " + " | ".join(["input"] + [f"L{i}" for i in range(1, 6)]) + " |", "|---|---|" + "---|" * 6]
-    for group in ("ensemble", "pre120", "pre0"):
+    for group in ("ensemble", "pre120", "pre105"):
         for C in E5["C"]:
             sub = d[(d.pooling == "mean") & (d.task == "cohort") & (d.C == C) &
                     ((d.model == "ens1") if group == "ensemble" else (d.model == group))].sort_values("layer")
